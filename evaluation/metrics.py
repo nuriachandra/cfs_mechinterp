@@ -106,9 +106,8 @@ def roc_auc_acdc_style(fpr, tpr):
 def ranking_roc_points(scores, positives):
     """(FPR, TPR) of 'score >= s' for every distinct score s: the ROC of a method that ranks components."""
     scores, positives = np.asarray(scores, dtype=float), np.asarray(positives, dtype=bool)
-    fpr, tpr = [], []
-    for s in np.unique(scores)[::-1]:
-        pred = scores >= s
-        fpr.append((pred & ~positives).sum() / (~positives).sum())
-        tpr.append((pred & positives).sum() / positives.sum())
-    return fpr, tpr
+    order = np.argsort(-scores, kind="stable")
+    s, pos = scores[order], positives[order]
+    tp, fp = np.cumsum(pos), np.cumsum(~pos)
+    last = np.r_[s[1:] != s[:-1], True]            # last item of each run of equal scores
+    return list(fp[last] / (~positives).sum()), list(tp[last] / positives.sum())

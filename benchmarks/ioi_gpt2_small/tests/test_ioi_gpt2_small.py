@@ -4,6 +4,7 @@ import pytest
 import torch as t
 
 from benchmarks.ioi_gpt2_small import ioi_gpt2_small as ioi
+from acdc.ioi.utils import IOI_CIRCUIT
 from methods.cf_shapley import cf_shapley
 
 
@@ -106,3 +107,27 @@ def test_component_helpers_and_acdc_auc():
         r = r["trained"]["random_ablation"]["ioi"][metric]["ACDC"]
         pts = [(x, y) for x, y in zip(r["node_fpr"], r["node_tpr"]) if np.isfinite(x) and np.isfinite(y)]
         assert roc_auc_acdc_style(*zip(*pts))[0] == pytest.approx(expected, abs=5e-4)
+
+
+def test_eap_on_ioi_matches_paper_fig10(model, data):
+    """EAP on GPT-2 small IOI (Syed et al. 2023, App. E / Fig. 10): edges out of the name mover heads have mostly
+    negative scores ("ablating these edges removes the model's ability to output the indirect object, lowering the
+    logit difference") and edges out of the negative name movers mostly positive ("ablating these edges improves the
+    logit difference"). Edge roles are those of the sending head; edges of Wang et al.'s circuit as encoded by ACDC.
+    Also a loose check that EAP recovers ACDC's ground-truth edges well (the paper reports AUC 0.904 on its data)."""
+    from acdc.ioi.utils import get_ioi_true_edges
+    from benchmarks.ioi_gpt2_small.run_eap import logit_diff_metric
+    from evaluation.metrics import ranking_roc_points, roc_auc_acdc_style
+    from methods.eap import eap
+    r = eap.edge_attribution_scores(model, data.clean, data.corrupt, logit_diff_metric(data.io, data.s), batch_size=25)
+    keys = [e[:4] for e in r["edges"]]
+    gt = set(get_ioi_true_edges(model)) & set(keys)
+    assert len(gt) == 1041
+
+    def role_mean(role):
+        heads = {(f"blocks.{l}.attn.hook_result", (None, None, h)) for l, h in IOI_CIRCUIT[role]}
+        return np.mean([s for k, s in zip(keys, r["scores"]) if k in gt and k[2:] in heads])
+
+    assert role_mean("name mover") < 0 < role_mean("negative")
+    auc = roc_auc_acdc_style(*ranking_roc_points(np.abs(r["scores"]), [k in gt for k in keys]))[0]
+    assert auc > 0.8, auc

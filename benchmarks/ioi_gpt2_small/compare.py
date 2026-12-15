@@ -1,12 +1,14 @@
 #!/usr/bin/env python
-"""Compare ACDC and CF Shapley on IOI in GPT-2 small, against Wang et al.'s circuit and by faithfulness.
+"""Compare ACDC, EAP and CF Shapley on IOI in GPT-2 small, against Wang et al.'s circuit and by faithfulness.
 
 Each method is scored from its own output, converted by one fixed rule:
-  ACDC        a circuit per threshold. Heads: touched by a kept edge. Head inputs: with a kept incoming edge.
+  ACDC        a circuit per threshold. Heads: touched by a kept edge. Head inputs: their own edge into the head kept.
+  EAP         the top-k edges by |score|, every k; heads and head inputs read off exactly as for ACDC.
   CF Shapley  a ranking by |phi|. Heads: the whole-head run. Head inputs: the q/k/v run.
 
 1. Reproduction check: our ACDC runs' node TPR / FPR against ACDC's released points, threshold by threshold.
-2. ROC and pessimistic AUC (ACDC's procedure) at two levels: heads (26 of 144) and head inputs (74 of 432).
+2. ROC and pessimistic AUC (ACDC's procedure) at heads (26 of 144) and head inputs (74 of 432) for all methods,
+   and, for the two edge methods (ACDC, EAP), at ACDC's own edge (1,041 of 32,923) and node (196 of 1,022) levels.
    CF Shapley AUCs get a 95% bootstrap interval over prompt pairs.
 3. Faithfulness on the 100 test prompts (not used by either method): keep the circuit, resample-ablate everything
    else; logit difference recovered and KL to the full model, against circuit size.
@@ -30,7 +32,7 @@ sys.path.insert(0, ROOT)
 os.environ.setdefault("WANDB_MODE", "disabled")
 from benchmarks.ioi_gpt2_small import ioi_gpt2_small as ioi  # noqa: E402
 from benchmarks.ioi_gpt2_small.faithfulness import CircuitEvaluator  # noqa: E402
-from evaluation.components import all_components  # noqa: E402
+from evaluation.components import all_components, component_of, head_input_of  # noqa: E402
 from evaluation.metrics import ranking_roc_points, roc_auc_acdc_style  # noqa: E402
 
 RES = os.path.join(HERE, "results")
@@ -51,6 +53,54 @@ def load_acdc(metric, acdc_dir):
     for r in runs:
         r["head_inputs"] = acdc_head_inputs(r["edges"])
     return sorted(runs, key=lambda r: -r["threshold"])
+
+
+def node_label(name, index):
+    """ACDC node (hook name, index) as the string that component_of / head_input_of read."""
+    return name + (f"[{index[2]}]" if len(index) == 3 else "")
+
+
+def acdc_node(name, index):
+    """The node ACDC's node statistics count for an edge endpoint (acdc_utils.filter_nodes): a head's q/k/v input
+    becomes blocks.L.hook_q (without .attn), MLP inputs are dropped."""
+    if name.endswith("hook_mlp_in"):
+        return None
+    for x in "qkv":
+        name = name.replace(f"hook_{x}_input", f"hook_{x}")
+    return (name, tuple(index))
+
+
+def edge_labels(edge):
+    """Everything an edge (receiver, receiver index, sender, sender index) touches, at each level we score."""
+    ends = [(edge[0], edge[1]), (edge[2], edge[3])]
+    return {"heads": {c for n, i in ends if (c := component_of(node_label(n, i))) and not c.startswith("MLP")},
+            "mlps": {c for n, i in ends if (c := component_of(node_label(n, i))) and c.startswith("MLP")},
+            "head_inputs": {h for n, i in ends if (h := head_input_of(node_label(n, i)))},
+            "acdc_nodes": {a for n, i in ends if (a := acdc_node(n, i))}}
+
+
+def load_eap(path):
+    """EAP's signed edge scores, and for every label (head, MLP, head input, ACDC node) the smallest k at which the
+    top-k edges by |score| touch it. Top-k circuits are nested, so these ranks give every k's circuit."""
+    from methods.eap.eap import entry_ranks
+    r = json.load(open(path))
+    edges = [(e[0], tuple(e[1]), e[2], tuple(e[3])) for e in r["edges"]]
+    labels = [edge_labels(e) for e in edges]
+    ranks = {level: entry_ranks(list(range(len(edges))), r["scores"], lambda i, lv=level: labels[i][lv])
+             for level in ("heads", "mlps", "head_inputs", "acdc_nodes")}
+    return {"run": r, "edges": edges, "scores": np.array(r["scores"]), "ranks": ranks}
+
+
+def eap_circuit(eap_r, k, level):
+    """Components of EAP's top-k-edge circuit: heads + MLPs, or head inputs + MLPs."""
+    inside = lambda lv: {c for c, kk in eap_r["ranks"][lv].items() if kk <= k}
+    return inside(level) | inside("mlps")
+
+
+def ranked_roc(rank_of, universe, gt):
+    """ROC of including labels in order of rank (labels never included come last)."""
+    worst = max(rank_of.values(), default=0) + 1
+    return ranking_roc_points([-rank_of.get(u, worst) for u in universe], [u in gt for u in universe])
 
 
 def load_cf(stem):
@@ -102,6 +152,7 @@ def main():
     p.add_argument("--n-bootstrap", type=int, default=1000)
     p.add_argument("--acdc-dir", default=os.path.join(RES, "acdc_h100"),
                    help="folder of ACDC results (<acdc-dir>/<metric>/threshold_*.json)")
+    p.add_argument("--eap", default=os.path.join(RES, "eap", "eap_logit_diff.json"), help="EAP scores (run_eap.py)")
     p.add_argument("--out-dir", default=os.path.join(RES, "compare"))
     p.add_argument("--skip-faithfulness", action="store_true")
     a = p.parse_args()
@@ -113,6 +164,7 @@ def main():
     qkv_r, qkv_pairs = load_cf(f"cf_shapley_qkv_m{a.m}")
     gt_inputs = set(qkv_r["path_ground_truth"])
     acdc = {m: load_acdc(m, a.acdc_dir) for m in METRICS}
+    eap_r = load_eap(a.eap) if os.path.exists(a.eap) else None
     out = {"m": a.m, "ground_truth": {"heads": len(gt_heads), "head_inputs": len(gt_inputs)}}
 
     # 1. Reproduction of ACDC's published node points.
@@ -132,6 +184,35 @@ def main():
                 fpr, tpr = zip(*[rate(r[acdc_key], gt, universe) for r in acdc[m]])
                 auc, pts = roc_auc_acdc_style(fpr, tpr)
                 roc[level][f"ACDC ({m})"] = {"auc": auc, "points": pts, "n_thresholds": len(acdc[m])}
+    if eap_r:
+        for level, universe, gt in (("heads", HEADS, gt_heads), ("head_inputs", INPUTS, gt_inputs)):
+            auc, pts = roc_auc_acdc_style(*ranked_roc(eap_r["ranks"][level], universe, gt))
+            roc[level]["EAP"] = {"auc": auc, "points": pts}
+
+    # ACDC's own edge and node levels, for the two edge methods.
+    if eap_r:
+        from acdc.ioi.utils import get_ioi_true_edges
+        true_edges = set(get_ioi_true_edges(ioi.load_model("cpu")))
+        all_edges = set(eap_r["edges"])
+        gt_edges = true_edges & all_edges                                   # without ACDC's placeholder edges
+        all_nodes = set().union(*(edge_labels(e)["acdc_nodes"] for e in all_edges))
+        gt_nodes = set().union(*(edge_labels(e)["acdc_nodes"] for e in gt_edges))
+        assert (len(all_edges), len(gt_edges), len(all_nodes), len(gt_nodes)) == (32923, 1041, 1022, 196)
+        out["ground_truth"].update({"acdc_edges": len(gt_edges), "acdc_nodes": len(gt_nodes)})
+        edge_list_ = eap_r["edges"]
+        auc, pts = roc_auc_acdc_style(*ranking_roc_points(np.abs(eap_r["scores"]), [e in gt_edges for e in edge_list_]))
+        roc["acdc_edges"] = {"EAP": {"auc": auc, "points": pts}}
+        auc, pts = roc_auc_acdc_style(*ranked_roc(eap_r["ranks"]["acdc_nodes"], sorted(all_nodes), gt_nodes))
+        roc["acdc_nodes"] = {"EAP": {"auc": auc, "points": pts}}
+        for m in METRICS:
+            if acdc[m]:
+                for level, key in (("acdc_edges", "acdc_edge_stats"), ("acdc_nodes", "acdc_node_stats")):
+                    st = [r[key] for r in acdc[m]]
+                    fpr = [x["false positive"] / (x["false positive"] + x["true negative"]) for x in st]
+                    tpr = [x["true positive"] / (x["true positive"] + x["false negative"]) for x in st]
+                    auc, pts = roc_auc_acdc_style(fpr, tpr)
+                    roc[level][f"ACDC ({m})"] = {"auc": auc, "points": pts, "n_thresholds": len(acdc[m])}
+
     # Secondary: the q/k/v run rolled up to heads (sum of |phi_q|, |phi_k|, |phi_v|).
     qphi = dict(zip(qkv_r["players"], np.abs(qkv_r["phi"])))
     fpr, tpr = ranking_roc_points([sum(qphi[f"{h}.{c}"] for c in "qkv") for h in HEADS], [h in gt_heads for h in HEADS])
@@ -158,6 +239,16 @@ def main():
                     key = "heads" if level == "heads" else "head_inputs"
                     faith[level][f"ACDC ({m})"] = [{**ev.summary(set(r[key]) | set(r["mlps"])),
                                                     "threshold": r["threshold"]} for r in acdc[m]]
+        if eap_r:
+            ks = np.unique(np.geomspace(1, len(eap_r["edges"]), 80).astype(int))
+            for level in ("heads", "head_inputs"):
+                seen, pts = set(), []
+                for k in ks:
+                    circuit = frozenset(eap_circuit(eap_r, k, level))
+                    if circuit not in seen:
+                        seen.add(circuit)
+                        pts.append({**ev.summary(set(circuit)), "k_edges": int(k)})
+                faith[level]["EAP"] = pts
         out["faithfulness"] = faith
 
     # 4. Cost.
@@ -167,6 +258,8 @@ def main():
         **{f"ACDC ({m})": {"metric_evals": sum(r["n_metric_evals"] for r in acdc[m]),
                            "runtime_s": round(sum(r["runtime_s"] for r in acdc[m]), 1), "n_thresholds": len(acdc[m])}
            for m in METRICS if acdc[m]},
+        **({"EAP": {"forward_passes": eap_r["run"]["n_forward"], "backward_passes": eap_r["run"]["n_backward"],
+                    "runtime_s": eap_r["run"]["runtime_s"]}} if eap_r else {}),
     }
 
     with open(os.path.join(a.out_dir, "compare.json"), "w") as f:
@@ -183,6 +276,7 @@ STYLE = {"CF Shapley": dict(color="#1baf7a", ls="-"),
          "CF Shapley, q/k/v run summed per head": dict(color="#1baf7a", ls=":"),
          "ACDC (logit_diff)": dict(color="#2a78d6", ls="--", marker="o"),
          "ACDC (kl_div)": dict(color="#eb6834", ls="--", marker="s"),
+         "EAP": dict(color="#eda100", ls="-."),
          "Wang et al. heads + all MLPs": dict(color=INK, marker="*"),
          "Wang et al. heads only": dict(color=MUTED, marker="X"),
          "Wang et al. inputs + all MLPs": dict(color=INK, marker="*")}
@@ -205,9 +299,16 @@ def style_axes(ax):
 def plot(out, out_dir):
     plt = setup_plt()
     titles = {"heads": "Heads (26 of 144 in Wang et al.'s circuit)",
-              "head_inputs": "Head inputs q/k/v (74 of 432 in ACDC's encoding of the circuit)"}
-    fig, axes = plt.subplots(1, 2, figsize=(12.5, 6))
-    for ax, level in zip(axes, ("heads", "head_inputs")):
+              "head_inputs": "Head inputs q/k/v (74 of 432 in ACDC's encoding of the circuit)",
+              "acdc_edges": "ACDC's edges (1,041 of 32,923): edge methods only",
+              "acdc_nodes": "ACDC's nodes (196 of 1,022): edge methods only"}
+    levels = [lv for lv in titles if lv in out["roc"]]
+    rows = (len(levels) + 1) // 2
+    fig, axes = plt.subplots(rows, 2, figsize=(12.5, 6 * rows), squeeze=False)
+    axes = axes.ravel()
+    for ax in axes[len(levels):]:
+        ax.set_visible(False)
+    for ax, level in zip(axes, levels):
         for name, r in out["roc"][level].items():
             st = STYLE[name]
             xs, ys = zip(*r["points"])
@@ -269,15 +370,18 @@ def write_summary(out, out_dir):
             L.append(f"| {m} | {r['n_thresholds_compared']} | {f(r['max_abs_diff'])} | {f(r['node_auc_ours_same_thresholds'])} "
                      f"| {f(r['node_auc_released_same_thresholds'])} | {f(r['node_auc_released_all_thresholds'])} |")
         L.append("")
-    L += ["## Recovery of Wang et al.'s circuit (pessimistic AUC)", "", "| method | heads (26/144) | head inputs (74/432) |",
-          "|---|---|---|"]
-    names = list(dict.fromkeys(list(out["roc"]["heads"]) + list(out["roc"]["head_inputs"])))
+    levels = [lv for lv in ("heads", "head_inputs", "acdc_edges", "acdc_nodes") if lv in out["roc"]]
+    header = {"heads": "heads (26/144)", "head_inputs": "head inputs (74/432)", "acdc_edges": "ACDC edges (1041/32923)",
+              "acdc_nodes": "ACDC nodes (196/1022)"}
+    L += ["## Recovery of Wang et al.'s circuit (pessimistic AUC)", "",
+          "| method | " + " | ".join(header[lv] for lv in levels) + " |", "|---" * (len(levels) + 1) + "|"]
+    names = list(dict.fromkeys(n for lv in levels for n in out["roc"][lv]))
     for n in names:
         cells = []
-        for level in ("heads", "head_inputs"):
+        for level in levels:
             r = out["roc"][level].get(n)
             cells.append("–" if r is None else f"{r['auc']:.3f}" + (f" [{r['ci95'][0]:.3f}, {r['ci95'][1]:.3f}]" if "ci95" in r else ""))
-        L.append(f"| {n} | {cells[0]} | {cells[1]} |")
+        L.append(f"| {n} | " + " | ".join(cells) + " |")
     L.append("")
     if "faithfulness" in out:
         fa = out["faithfulness"]
