@@ -13,7 +13,7 @@ Each method is scored from its own output, converted by one fixed rule:
 4. Cost: forward passes and wall time.
 
 Writes <out-dir>/compare.json, roc.png, faithfulness.png, summary.md.
-Usage: compare.py [--m 10] [--device mps]
+Usage: compare.py [--m 10] [--acdc-dir results/acdc_h100] [--device cuda]
 """
 import argparse
 import glob
@@ -44,10 +44,10 @@ def rate(pred, gt, universe):
     return len(pred - gt) / (len(universe) - len(gt)), len(pred & gt) / len(gt)
 
 
-def load_acdc(metric):
+def load_acdc(metric, acdc_dir):
     """ACDC runs, largest threshold first; head inputs recomputed from the saved edges with the current rule."""
     from benchmarks.ioi_gpt2_small.run_acdc import acdc_head_inputs
-    runs = [json.load(open(f)) for f in glob.glob(os.path.join(RES, "acdc", metric, "threshold_*.json"))]
+    runs = [json.load(open(f)) for f in glob.glob(os.path.join(acdc_dir, metric, "threshold_*.json"))]
     for r in runs:
         r["head_inputs"] = acdc_head_inputs(r["edges"])
     return sorted(runs, key=lambda r: -r["threshold"])
@@ -100,6 +100,8 @@ def main():
     p.add_argument("--m", type=int, default=10, help="CF Shapley samples per component of the runs to compare")
     p.add_argument("--device", default=ioi.default_device())
     p.add_argument("--n-bootstrap", type=int, default=1000)
+    p.add_argument("--acdc-dir", default=os.path.join(RES, "acdc_h100"),
+                   help="folder of ACDC results (<acdc-dir>/<metric>/threshold_*.json)")
     p.add_argument("--out-dir", default=os.path.join(RES, "compare"))
     p.add_argument("--skip-faithfulness", action="store_true")
     a = p.parse_args()
@@ -110,7 +112,7 @@ def main():
     head_r, head_pairs = load_cf(f"cf_shapley_m{a.m}")
     qkv_r, qkv_pairs = load_cf(f"cf_shapley_qkv_m{a.m}")
     gt_inputs = set(qkv_r["path_ground_truth"])
-    acdc = {m: load_acdc(m) for m in METRICS}
+    acdc = {m: load_acdc(m, a.acdc_dir) for m in METRICS}
     out = {"m": a.m, "ground_truth": {"heads": len(gt_heads), "head_inputs": len(gt_inputs)}}
 
     # 1. Reproduction of ACDC's published node points.
