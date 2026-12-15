@@ -6,7 +6,11 @@ the 100 ABC validation pairs (the same prompts as ACDC and CF Shapley).
 Score > 0: patching the edge to its corrupted value is estimated to raise the logit difference.
 Writes <out-dir>/eap_logit_diff.json: every edge (receiver, receiver index, sender, sender index, kind) and its
 signed score, plus run time and passes. Circuits (top-k edges by |score|) are read off in compare.py.
-Usage: run_eap.py [--n-pairs 100] [--batch-size 25] [--device cuda]
+
+With --ig-steps m: EAP-IG (Hanna et al. 2024, Eq. 3, k = 1..m), the gradient averaged over m runs on embeddings
+blended from corrupted to clean. --metric kl (EAP-IG only) scores with the KL from the clean model's next-token
+distribution instead of the logit difference (EAP-IG-KL). Writes results/eap_ig/eap_ig_{metric}_m{m}.json.
+Usage: run_eap.py [--n-pairs 100] [--batch-size 25] [--device cuda] [--ig-steps 5] [--metric {logit_diff,kl}]
 """
 import argparse
 import json
@@ -39,26 +43,47 @@ def main():
     p.add_argument("--n-pairs", type=int, default=ioi.N_EXAMPLES)
     p.add_argument("--batch-size", type=int, default=25, help="prompt pairs per forward/backward pass")
     p.add_argument("--device", default=ioi.default_device())
-    p.add_argument("--out-dir", default=os.path.join(HERE, "results", "eap"))
+    p.add_argument("--ig-steps", type=int, default=None, help="EAP-IG with this many steps m (default: plain EAP)")
+    p.add_argument("--metric", choices=("logit_diff", "kl"), default="logit_diff", help="kl needs --ig-steps")
+    p.add_argument("--out-dir", default=None, help="default results/eap (EAP) or results/eap_ig (EAP-IG)")
     a = p.parse_args()
+    if a.metric == "kl" and a.ig_steps is None:
+        p.error("--metric kl needs --ig-steps (the KL and its gradient are zero at the clean input, so EAP gives 0)")
+    a.out_dir = a.out_dir or os.path.join(HERE, "results", "eap" if a.ig_steps is None else "eap_ig")
     os.makedirs(a.out_dir, exist_ok=True)
 
     model = ioi.load_model(a.device)
     data = ioi.get_data("validation")
     clean, corrupt = data.clean[:a.n_pairs].to(a.device), data.corrupt[:a.n_pairs].to(a.device)
     start = time.time()
-    r = eap.edge_attribution_scores(model, clean, corrupt, logit_diff_metric(data.io, data.s), batch_size=a.batch_size)
+    if a.metric == "kl":
+        with t.no_grad():   # the clean model's last-position logits, the KL's reference distribution
+            ref = t.cat([model(clean[i:i + a.batch_size])[:, -1:] for i in range(0, len(clean), a.batch_size)])
+        metric_fn = eap.kl_to_clean_metric(ref)
+    else:
+        metric_fn = logit_diff_metric(data.io, data.s)
+    r = eap.edge_attribution_scores(model, clean, corrupt, metric_fn, batch_size=a.batch_size, ig_steps=a.ig_steps)
     runtime = time.time() - start
 
-    res = {
-        "method": "EAP (Syed et al. 2023), reimplemented in methods/eap", "metric": "logit difference IO - S, last position",
-        "score": "mean over pairs of (corrupt - clean) . dL/d(edge) at the clean input; > 0 means patching raises L",
+    if a.ig_steps is None:
+        res = {"method": "EAP (Syed et al. 2023), reimplemented in methods/eap",
+               "metric": "logit difference IO - S, last position",
+               "score": "mean over pairs of (corrupt - clean) . dL/d(edge) at the clean input; > 0 means patching raises L"}
+        path = os.path.join(a.out_dir, "eap_logit_diff.json")
+    else:
+        res = {"method": "EAP-IG (Hanna et al. 2024, Eq. 3), reimplemented in methods/eap",
+               "metric": ("logit difference IO - S, last position" if a.metric == "logit_diff" else
+                          "KL(clean model || model) of the next-token distribution at the last position"),
+               "score": "mean over pairs of (corrupt - clean) . (1/m) sum_k dL/d(edge) on the embedding "
+                        "z' + (k/m)(z - z'); > 0 means patching raises L",
+               "ig_steps": a.ig_steps, "k_range": "1..m"}
+        path = os.path.join(a.out_dir, f"eap_ig_{a.metric}_m{a.ig_steps}.json")
+    res.update({
         "n_pairs": r["n_pairs"], "batch_size": a.batch_size, "device": a.device, "runtime_s": round(runtime, 2),
         "n_forward": r["n_forward"], "n_backward": r["n_backward"],
         "edges": [[e.receiver, list(e.receiver_index), e.sender, list(e.sender_index), e.kind] for e in r["edges"]],
         "scores": r["scores"].tolist(),
-    }
-    path = os.path.join(a.out_dir, "eap_logit_diff.json")
+    })
     with open(path, "w") as f:
         json.dump(res, f)
 

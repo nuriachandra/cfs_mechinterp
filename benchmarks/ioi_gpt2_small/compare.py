@@ -4,6 +4,7 @@
 Each method is scored from its own output, converted by one fixed rule:
   ACDC        a circuit per threshold. Heads: touched by a kept edge. Head inputs: their own edge into the head kept.
   EAP         the top-k edges by |score|, every k; heads and head inputs read off exactly as for ACDC.
+  EAP-IG      the same, from EAP-IG's scores (m = 5; logit difference, and KL as EAP-IG-KL).
   CF Shapley  a ranking by |phi|. Heads: the whole-head run. Head inputs: the q/k/v run.
 
 1. Reproduction check: our ACDC runs' node TPR / FPR against ACDC's released points, threshold by threshold.
@@ -80,7 +81,7 @@ def edge_labels(edge):
 
 
 def load_eap(path):
-    """EAP's signed edge scores, and for every label (head, MLP, head input, ACDC node) the smallest k at which the
+    """An edge-scoring run's (EAP, EAP-IG) signed edge scores, and for every label (head, MLP, head input, ACDC node) the smallest k at which the
     top-k edges by |score| touch it. Top-k circuits are nested, so these ranks give every k's circuit."""
     from methods.eap.eap import entry_ranks
     r = json.load(open(path))
@@ -153,6 +154,10 @@ def main():
     p.add_argument("--acdc-dir", default=os.path.join(RES, "acdc_h100"),
                    help="folder of ACDC results (<acdc-dir>/<metric>/threshold_*.json)")
     p.add_argument("--eap", default=os.path.join(RES, "eap", "eap_logit_diff.json"), help="EAP scores (run_eap.py)")
+    p.add_argument("--eap-ig", default=os.path.join(RES, "eap_ig", "eap_ig_logit_diff_m5.json"),
+                   help="EAP-IG scores (run_eap.py --ig-steps 5)")
+    p.add_argument("--eap-ig-kl", default=os.path.join(RES, "eap_ig", "eap_ig_kl_m5.json"),
+                   help="EAP-IG-KL scores (run_eap.py --ig-steps 5 --metric kl)")
     p.add_argument("--out-dir", default=os.path.join(RES, "compare"))
     p.add_argument("--skip-faithfulness", action="store_true")
     a = p.parse_args()
@@ -164,7 +169,9 @@ def main():
     qkv_r, qkv_pairs = load_cf(f"cf_shapley_qkv_m{a.m}")
     gt_inputs = set(qkv_r["path_ground_truth"])
     acdc = {m: load_acdc(m, a.acdc_dir) for m in METRICS}
-    eap_r = load_eap(a.eap) if os.path.exists(a.eap) else None
+    # Edge-scoring methods, each read off by the same top-k rule.
+    eaps = {name: load_eap(path) for name, path in (("EAP", a.eap), ("EAP-IG", a.eap_ig), ("EAP-IG-KL", a.eap_ig_kl))
+            if os.path.exists(path)}
     out = {"m": a.m, "ground_truth": {"heads": len(gt_heads), "head_inputs": len(gt_inputs)}}
 
     # 1. Reproduction of ACDC's published node points.
@@ -184,26 +191,29 @@ def main():
                 fpr, tpr = zip(*[rate(r[acdc_key], gt, universe) for r in acdc[m]])
                 auc, pts = roc_auc_acdc_style(fpr, tpr)
                 roc[level][f"ACDC ({m})"] = {"auc": auc, "points": pts, "n_thresholds": len(acdc[m])}
-    if eap_r:
+    for name, eap_r in eaps.items():
         for level, universe, gt in (("heads", HEADS, gt_heads), ("head_inputs", INPUTS, gt_inputs)):
             auc, pts = roc_auc_acdc_style(*ranked_roc(eap_r["ranks"][level], universe, gt))
-            roc[level]["EAP"] = {"auc": auc, "points": pts}
+            roc[level][name] = {"auc": auc, "points": pts}
 
-    # ACDC's own edge and node levels, for the two edge methods.
-    if eap_r:
+    # ACDC's own edge and node levels, for the edge methods.
+    if eaps:
         from acdc.ioi.utils import get_ioi_true_edges
         true_edges = set(get_ioi_true_edges(ioi.load_model("cpu")))
-        all_edges = set(eap_r["edges"])
+        all_edges = set(next(iter(eaps.values()))["edges"])
+        assert all(set(r["edges"]) == all_edges for r in eaps.values())
         gt_edges = true_edges & all_edges                                   # without ACDC's placeholder edges
         all_nodes = set().union(*(edge_labels(e)["acdc_nodes"] for e in all_edges))
         gt_nodes = set().union(*(edge_labels(e)["acdc_nodes"] for e in gt_edges))
         assert (len(all_edges), len(gt_edges), len(all_nodes), len(gt_nodes)) == (32923, 1041, 1022, 196)
         out["ground_truth"].update({"acdc_edges": len(gt_edges), "acdc_nodes": len(gt_nodes)})
-        edge_list_ = eap_r["edges"]
-        auc, pts = roc_auc_acdc_style(*ranking_roc_points(np.abs(eap_r["scores"]), [e in gt_edges for e in edge_list_]))
-        roc["acdc_edges"] = {"EAP": {"auc": auc, "points": pts}}
-        auc, pts = roc_auc_acdc_style(*ranked_roc(eap_r["ranks"]["acdc_nodes"], sorted(all_nodes), gt_nodes))
-        roc["acdc_nodes"] = {"EAP": {"auc": auc, "points": pts}}
+        roc["acdc_edges"], roc["acdc_nodes"] = {}, {}
+        for name, eap_r in eaps.items():
+            is_gt = [e in gt_edges for e in eap_r["edges"]]
+            auc, pts = roc_auc_acdc_style(*ranking_roc_points(np.abs(eap_r["scores"]), is_gt))
+            roc["acdc_edges"][name] = {"auc": auc, "points": pts}
+            auc, pts = roc_auc_acdc_style(*ranked_roc(eap_r["ranks"]["acdc_nodes"], sorted(all_nodes), gt_nodes))
+            roc["acdc_nodes"][name] = {"auc": auc, "points": pts}
         for m in METRICS:
             if acdc[m]:
                 for level, key in (("acdc_edges", "acdc_edge_stats"), ("acdc_nodes", "acdc_node_stats")):
@@ -239,7 +249,7 @@ def main():
                     key = "heads" if level == "heads" else "head_inputs"
                     faith[level][f"ACDC ({m})"] = [{**ev.summary(set(r[key]) | set(r["mlps"])),
                                                     "threshold": r["threshold"]} for r in acdc[m]]
-        if eap_r:
+        for name, eap_r in eaps.items():
             ks = np.unique(np.geomspace(1, len(eap_r["edges"]), 80).astype(int))
             for level in ("heads", "head_inputs"):
                 seen, pts = set(), []
@@ -248,7 +258,7 @@ def main():
                     if circuit not in seen:
                         seen.add(circuit)
                         pts.append({**ev.summary(set(circuit)), "k_edges": int(k)})
-                faith[level]["EAP"] = pts
+                faith[level][name] = pts
         out["faithfulness"] = faith
 
     # 4. Cost.
@@ -258,8 +268,8 @@ def main():
         **{f"ACDC ({m})": {"metric_evals": sum(r["n_metric_evals"] for r in acdc[m]),
                            "runtime_s": round(sum(r["runtime_s"] for r in acdc[m]), 1), "n_thresholds": len(acdc[m])}
            for m in METRICS if acdc[m]},
-        **({"EAP": {"forward_passes": eap_r["run"]["n_forward"], "backward_passes": eap_r["run"]["n_backward"],
-                    "runtime_s": eap_r["run"]["runtime_s"]}} if eap_r else {}),
+        **{name: {"forward_passes": r["run"]["n_forward"], "backward_passes": r["run"]["n_backward"],
+                  "runtime_s": r["run"]["runtime_s"]} for name, r in eaps.items()},
     }
 
     with open(os.path.join(a.out_dir, "compare.json"), "w") as f:
@@ -277,6 +287,8 @@ STYLE = {"CF Shapley": dict(color="#1baf7a", ls="-"),
          "ACDC (logit_diff)": dict(color="#2a78d6", ls="--", marker="o"),
          "ACDC (kl_div)": dict(color="#eb6834", ls="--", marker="s"),
          "EAP": dict(color="#eda100", ls="-."),
+         "EAP-IG": dict(color="#e87ba4", ls=(0, (6, 2))),
+         "EAP-IG-KL": dict(color="#008300", ls=(0, (1, 1.5))),
          "Wang et al. heads + all MLPs": dict(color=INK, marker="*"),
          "Wang et al. heads only": dict(color=MUTED, marker="X"),
          "Wang et al. inputs + all MLPs": dict(color=INK, marker="*")}
