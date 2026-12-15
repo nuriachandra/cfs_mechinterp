@@ -1,0 +1,50 @@
+Shapley: mean accuracy / #cases exactly right, per share threshold (post hoc)
+                 mean_acc  n_exact
+share_threshold                   
+0.005            0.586667        3
+0.010            0.706667        4
+0.020            0.800000        6
+0.030            0.826667        7
+0.050            0.853333        9
+0.075            0.893333        9
+0.100            0.966667       11
+0.150            0.973333       13
+0.200            0.966667       12
+feasible single threshold needs > max non-GT share 0.1356 (case 20) and <= min GT share 0.0589 (case 13)
+
+ACDC: mean accuracy / #cases exactly right, per grid threshold (post hoc)
+           mean_acc  n_exact   n
+threshold                       
+0.00000    0.166667        0  15
+0.00001    0.513333        0  15
+0.00010    0.560000        1  15
+0.00100    0.633333        3  15
+0.01000    0.686667        4  15
+0.02500    0.706667        4  15
+0.05000    0.713333        5  15
+0.10000    0.746667        4  15
+0.20000    0.720000        3  15
+0.50000    0.713333        3  15
+0.80000    0.733333        3  15
+1.00000    0.746667        3  15
+10.00000   0.826667        6  15
+20.00000   0.840000        5  15
+50.00000   0.820000        3  15
+100.00000  0.833333        4  15
+
+   case            task     v_all  acdc_t_over_v_all  v_gt_over_v_all  v_nongt_over_v_all  max_nongt_singleton_over_v_all  acdc_FP  shapley_FP
+0     3      regression    0.2068            0.04836           0.9939            0.001349                       0.0003066        0           0
+1     4      regression    0.3182            0.03142            1.067           0.0009997                       0.0003099        0           1
+2     8  classification     147.6          6.776e-05            1.001           2.615e-05                       2.108e-05        0           0
+3    11  classification     114.7          8.716e-05                1           1.927e-07                       2.049e-07        1           0
+4    13  classification     49.56          0.0002018                1           3.125e-06                       8.583e-07        0           0
+5    18  classification     22.36          0.0004471           0.9819              0.9917                       0.0009528        3           3
+6    19  classification     39.58          0.0002526           0.9832              0.4586                        5.84e-09        4           1
+7    20  classification     263.3          3.798e-05           0.9136              0.9898                        8.02e-08        4           5
+8    26  classification     289.7          3.452e-05           0.9946             0.01455                       2.051e-24        2           0
+9    29  classification 7.765e+05          1.288e-08           0.9604              0.9993                               0        3           4
+10   33  classification     35.21           0.000284           0.8743               0.934                       7.636e-06        8           5
+11   34  classification 1.636e+05          6.111e-08           0.9696              0.9992                               0        4           4
+12   35  classification     49.82          0.0002007           0.9354              0.1889                       1.074e-07        6           0
+13   36  classification     123.2          8.117e-05           0.8947              0.9266                       7.514e-09        5           3
+14   37  classification      72.2          0.0001385           0.9865             0.08774                       1.058e-09        7           0

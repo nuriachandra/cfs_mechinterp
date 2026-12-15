@@ -1,0 +1,120 @@
+{
+ "case": "make_sum_digits",
+ "task": "classification",
+ "mode": "exact",
+ "pairing": "index",
+ "n_pairs": 1000,
+ "players": [
+  "L0H0",
+  "MLP0",
+  "L1H0",
+  "MLP1"
+ ],
+ "gt_components": [
+  "MLP0",
+  "MLP1"
+ ],
+ "gt_constant_components": [],
+ "gt_ops": {
+  "MLP0": [
+   [
+    "tens_place_86",
+    "Map"
+   ],
+   [
+    "ones_place_87",
+    "Map"
+   ]
+  ],
+  "MLP1": [
+   [
+    "sum_digits_85",
+    "SequenceMap"
+   ]
+  ]
+ },
+ "gt_edges": [
+  [
+   "MLP0",
+   "MLP1"
+  ],
+  [
+   "MLP1",
+   "output"
+  ],
+  [
+   "embed",
+   "MLP0"
+  ]
+ ],
+ "no_op_components": [
+  "L0H0",
+  "L1H0"
+ ],
+ "phi": [
+  0.0,
+  0.0658380303196609,
+  1.349614864309956e-18,
+  0.0658380303196609
+ ],
+ "phi_ci95": [
+  [
+   0.0,
+   0.06537595426654444,
+   1.0407473494122854e-18,
+   0.06537595426654444
+  ],
+  [
+   0.0,
+   0.06627059625228866,
+   1.6757428777935956e-18,
+   0.06627059625228866
+  ]
+ ],
+ "share": [
+  0.0,
+  0.5,
+  1.0249508207924978e-17,
+  0.5
+ ],
+ "v_all": 0.1316760606393218,
+ "singleton_values": {
+  "L0H0": 0.0,
+  "MLP0": 0.1316760606393218,
+  "L1H0": 0.0,
+  "MLP1": 0.1316760606393218
+ },
+ "share_threshold": 0.03,
+ "predicted_nodes": [
+  "MLP0",
+  "MLP1"
+ ],
+ "confusion": {
+  "TP": 2,
+  "FP": 0,
+  "FN": 0,
+  "TN": 2,
+  "precision": 1.0,
+  "recall": 1.0,
+  "FPR": 0.0,
+  "accuracy": 1.0
+ },
+ "confusion_observable_gt": {
+  "TP": 2,
+  "FP": 0,
+  "FN": 0,
+  "TN": 2,
+  "precision": 1.0,
+  "recall": 1.0,
+  "FPR": 0.0,
+  "accuracy": 1.0
+ },
+ "node_auroc": 1.0,
+ "node_auroc_observable_gt": 1.0,
+ "top_k_equals_gt": true,
+ "top_k": [
+  "MLP0",
+  "MLP1"
+ ],
+ "runtime_s": 0.1
+}

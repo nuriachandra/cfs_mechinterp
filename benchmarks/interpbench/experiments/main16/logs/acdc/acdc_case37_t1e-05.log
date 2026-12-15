@@ -1,0 +1,31 @@
+
+Running acdc on /Users/alina/columbia_research/causal_mech_interp/InterpBench/circuits-benchmark/circuits_benchmark/benchmark/cases/case_37.py
+Running ACDC evaluation for case 37 (interp_bench)
+Output directory: /Users/alina/columbia_research/causal_mech_interp/eval_main16/results/acdc/case_37/t_1e-05/acdc/37/interp_bench/threshold_1e-05
+Moving model to device:  cpu
+          | 0/1 [00:00<?, ?it/s]ACDC τ=0.0000100          | 0/1 [00:00<?, ?it/s]
+          | 0/110 [00:00<?, ?it/s][A
+Removed: 7, Left: 6, Current:'A0.0->MLP 1'█▏        | 13/110 [00:00<00:00, 127.64it/s][A
+Removed: 21, Left: 6, Current:'A0.3->A1.1.Q'██▍       | 27/110 [00:00<00:00, 129.61it/s][A
+Removed: 32, Left: 9, Current:'A0.3->A1.2.K'███▋      | 41/110 [00:00<00:00, 130.38it/s][A
+Removed: 45, Left: 10, Current:'A0.3->A1.0.K'█████     | 55/110 [00:00<00:00, 132.08it/s][A
+Removed: 58, Left: 11, Current:'Resid Start->A1.0.V'██████▎   | 69/110 [00:00<00:00, 130.69it/s][A
+Removed: 71, Left: 12, Current:'Resid Start->A1.3.V'███████▌  | 83/110 [00:00<00:00, 123.76it/s][A
+Removed: 78, Left: 18, Current:'A0.1->MLP 0'████████▋ | 96/110 [00:00<00:00, 117.16it/s]        [A
+Removed: 85, Left: 23, Current:'Resid Start->A0.1.K'█████████▊| 108/110 [00:00<00:00, 99.53it/s][A
+                                                                                                [AACDC τ=0.0000100██████████| 1/1 [00:01<00:00,  1.03s/it]ACDC τ=0.0000100██████████| 1/1 [00:01<00:00,  1.03s/it]
+Done running acdc: 
+[blocks.0.hook_mlp_out, blocks.1.hook_q_input[3], blocks.0.hook_resid_pre, blocks.0.hook_q_input[3], blocks.1.hook_k_input[0], blocks.1.hook_resid_post, blocks.1.attn.hook_result[2], blocks.1.hook_v_input[1], blocks.0.attn.hook_result[2], blocks.0.hook_mlp_in, blocks.1.hook_k_input[2], blocks.1.attn.hook_result[3], blocks.0.hook_q_input[2], blocks.0.hook_v_input[2], blocks.1.hook_q_input[1], blocks.1.hook_v_input[2], blocks.1.attn.hook_result[1], blocks.1.attn.hook_result[0], blocks.0.hook_k_input[3], blocks.1.hook_v_input[0], blocks.1.hook_q_input[0], blocks.0.hook_q_input[0], blocks.0.attn.hook_result[0], blocks.1.hook_k_input[1], blocks.0.attn.hook_result[3], blocks.1.hook_q_input[2]] [(blocks.0.hook_mlp_out, blocks.1.hook_q_input[3]), (blocks.0.hook_mlp_out, blocks.1.hook_k_input[0]), (blocks.0.hook_mlp_out, blocks.1.hook_resid_post), (blocks.0.hook_mlp_out, blocks.1.hook_v_input[1]), (blocks.0.hook_mlp_out, blocks.1.hook_k_input[2]), (blocks.0.hook_mlp_out, blocks.1.hook_q_input[1]), (blocks.0.hook_mlp_out, blocks.1.hook_v_input[2]), (blocks.0.hook_mlp_out, blocks.1.hook_v_input[0]), (blocks.0.hook_mlp_out, blocks.1.hook_q_input[0]), (blocks.0.hook_mlp_out, blocks.1.hook_k_input[1]), (blocks.0.hook_mlp_out, blocks.1.hook_q_input[2]), (blocks.0.hook_resid_pre, blocks.0.hook_q_input[3]), (blocks.0.hook_resid_pre, blocks.0.hook_mlp_in), (blocks.0.hook_resid_pre, blocks.0.hook_q_input[2]), (blocks.0.hook_resid_pre, blocks.0.hook_v_input[2]), (blocks.0.hook_resid_pre, blocks.0.hook_k_input[3]), (blocks.0.hook_resid_pre, blocks.0.hook_q_input[0]), (blocks.1.attn.hook_result[2], blocks.1.hook_resid_post), (blocks.0.attn.hook_result[2], blocks.0.hook_mlp_in), (blocks.1.attn.hook_result[3], blocks.1.hook_resid_post), (blocks.1.attn.hook_result[1], blocks.1.hook_resid_post), (blocks.1.attn.hook_result[0], blocks.1.hook_resid_post), (blocks.0.attn.hook_result[0], blocks.0.hook_mlp_in), (blocks.0.attn.hook_result[3], blocks.0.hook_mlp_in)]
+hl_ll_corr: {TracrHLNode(name: blocks.0.mlp.hook_post,
+ label: map_1,
+ classes: 0,
+ index: [:]
+): {LLNode(name='blocks.0.mlp.hook_post', index=[:], subspace=None)}}
+Calculating FPR and TPR for threshold 1e-05
+
+Summary:
+ - Nodes TP rate: 1.0
+ - Nodes FP rate: 0.7777777777777778
+ - Edges TP rate: 1.0
+ - Edges FP rate: 0.27450980392156865
+Saved result to /Users/alina/columbia_research/causal_mech_interp/eval_main16/results/acdc/case_37/t_1e-05/acdc/37/interp_bench/threshold_1e-05/result.txt and /Users/alina/columbia_research/causal_mech_interp/eval_main16/results/acdc/case_37/t_1e-05/acdc/37/interp_bench/threshold_1e-05/result.pkl

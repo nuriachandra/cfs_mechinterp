@@ -1,0 +1,47 @@
+
+Running acdc on /Users/alina/columbia_research/causal_mech_interp/InterpBench/circuits_benchmark/benchmark/cases/case_13.py
+Running ACDC evaluation for case 13 (interp_bench)
+Output directory: /Users/alina/columbia_research/causal_mech_interp/acdc_run/results/case_13/t_0.001/acdc/13/interp_bench/threshold_0.001
+Moving model to device:  cpu
+          | 0/1 [00:00<?, ?it/s]ACDC τ=0.0010000          | 0/1 [00:00<?, ?it/s]
+          | 0/110 [00:00<?, ?it/s][A
+Removed: 4, Left: 1, Current:'A0.2->Resid End'▍         | 5/110 [00:00<00:02, 47.99it/s][A
+Removed: 9, Left: 1, Current:'MLP 1->Resid End'▉         | 10/110 [00:00<00:02, 48.79it/s][A
+Removed: 13, Left: 2, Current:'MLP 0->MLP 1'█▎        | 15/110 [00:00<00:01, 49.21it/s]   [A
+Removed: 18, Left: 3, Current:'A1.1->MLP 1'█▉        | 21/110 [00:00<00:01, 50.12it/s] [A
+Removed: 24, Left: 3, Current:'Resid Start->A1.3.K'██▍       | 27/110 [00:00<00:01, 52.29it/s][A
+Removed: 30, Left: 3, Current:'A0.3->A1.0.V'███       | 33/110 [00:00<00:01, 52.42it/s]       [A
+Removed: 36, Left: 3, Current:'MLP 0->A1.0.Q'███▌      | 39/110 [00:00<00:01, 48.97it/s][A
+Removed: 41, Left: 3, Current:'Resid Start->A1.3.Q'████      | 44/110 [00:00<00:01, 47.72it/s][A
+Removed: 46, Left: 3, Current:'MLP 0->A1.2.Q'████▍     | 49/110 [00:00<00:01, 47.98it/s]      [A
+Removed: 52, Left: 3, Current:'Resid Start->A1.0.Q'█████     | 55/110 [00:01<00:01, 49.15it/s][A
+Removed: 58, Left: 3, Current:'A0.1->A1.1.Q'█████▌    | 61/110 [00:01<00:00, 50.36it/s]       [A
+Removed: 64, Left: 3, Current:'A0.3->A1.0.Q'██████    | 67/110 [00:01<00:00, 50.93it/s][A
+Removed: 70, Left: 3, Current:'A0.0->A1.3.K'██████▋   | 73/110 [00:01<00:00, 50.75it/s][A
+Removed: 76, Left: 3, Current:'A0.3->A1.3.V'███████▏  | 79/110 [00:01<00:00, 50.99it/s][A
+Removed: 82, Left: 3, Current:'A0.1->A1.1.K'███████▋  | 85/110 [00:01<00:00, 50.98it/s][A
+Removed: 88, Left: 3, Current:'A0.1->A1.0.Q'████████▎ | 91/110 [00:01<00:00, 50.51it/s][A
+Removed: 92, Left: 5, Current:'A0.1->MLP 0'████████▊ | 97/110 [00:02<00:00, 43.07it/s] [A
+Removed: 95, Left: 7, Current:'Resid Start->A0.2.V'█████████▎| 102/110 [00:02<00:00, 37.35it/s][A
+Removed: 98, Left: 8, Current:'Resid Start->A0.3.Q'█████████▋| 106/110 [00:02<00:00, 34.65it/s][A
+Removed: 101, Left: 9, Current:'Resid Start->A0.2.K'██████████| 110/110 [00:02<00:00, 32.84it/s][A
+                                                                                                [AACDC τ=0.0010000██████████| 1/1 [00:02<00:00,  2.61s/it]ACDC τ=0.0010000██████████| 1/1 [00:02<00:00,  2.61s/it]
+Done running acdc: 
+[blocks.0.hook_resid_pre, blocks.0.hook_v_input[0], blocks.0.hook_mlp_out, blocks.1.hook_mlp_in, blocks.0.hook_k_input[0], blocks.0.hook_v_input[1], blocks.0.attn.hook_result[0], blocks.0.hook_mlp_in, blocks.1.hook_mlp_out, blocks.1.hook_resid_post, blocks.0.attn.hook_result[1]] [(blocks.0.hook_resid_pre, blocks.0.hook_v_input[0]), (blocks.0.hook_resid_pre, blocks.0.hook_k_input[0]), (blocks.0.hook_resid_pre, blocks.0.hook_v_input[1]), (blocks.0.hook_resid_pre, blocks.0.hook_mlp_in), (blocks.0.hook_mlp_out, blocks.1.hook_mlp_in), (blocks.0.attn.hook_result[0], blocks.0.hook_mlp_in), (blocks.1.hook_mlp_out, blocks.1.hook_resid_post), (blocks.0.attn.hook_result[1], blocks.0.hook_mlp_in)]
+hl_ll_corr: {TracrHLNode(name: blocks.0.attn.hook_result,
+ label: shift_by(-1)_2,
+ classes: 0,
+ index: [:, :, 0, :]
+): {LLNode(name='blocks.0.attn.hook_result', index=[:, :, 0, :], subspace=None)}, TracrHLNode(name: blocks.0.mlp.hook_post,
+ label: sequence_map_1,
+ classes: 0,
+ index: [:]
+): {LLNode(name='blocks.0.mlp.hook_post', index=[:], subspace=None)}}
+Calculating FPR and TPR for threshold 0.001
+
+Summary:
+ - Nodes TP rate: 1.0
+ - Nodes FP rate: 0.25
+ - Edges TP rate: 0.6666666666666666
+ - Edges FP rate: 0.1
+Saved result to /Users/alina/columbia_research/causal_mech_interp/acdc_run/results/case_13/t_0.001/acdc/13/interp_bench/threshold_0.001/result.txt and /Users/alina/columbia_research/causal_mech_interp/acdc_run/results/case_13/t_0.001/acdc/13/interp_bench/threshold_0.001/result.pkl

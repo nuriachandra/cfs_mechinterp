@@ -1,0 +1,141 @@
+{
+ "case": "make_check_multiple_of_first",
+ "task": "classification",
+ "mode": "exact",
+ "pairing": "index",
+ "n_pairs": 1000,
+ "players": [
+  "L0H0",
+  "MLP0",
+  "L1H0",
+  "MLP1"
+ ],
+ "gt_components": [
+  "L1H0",
+  "MLP0",
+  "MLP1"
+ ],
+ "gt_constant_components": [
+  "MLP0"
+ ],
+ "gt_ops": {
+  "MLP0": [
+   [
+    "map_11",
+    "Map"
+   ]
+  ],
+  "L1H0": [
+   [
+    "aggregate_9",
+    "Aggregate"
+   ]
+  ],
+  "MLP1": [
+   [
+    "sequence_map_8",
+    "SequenceMap"
+   ]
+  ]
+ },
+ "gt_edges": [
+  [
+   "L1H0",
+   "MLP1"
+  ],
+  [
+   "MLP0",
+   "L1H0"
+  ],
+  [
+   "MLP1",
+   "output"
+  ],
+  [
+   "embed",
+   "L1H0"
+  ],
+  [
+   "embed",
+   "MLP1"
+  ],
+  [
+   "pos_embed",
+   "L1H0"
+  ],
+  [
+   "pos_embed",
+   "MLP0"
+  ]
+ ],
+ "no_op_components": [
+  "L0H0"
+ ],
+ "phi": [
+  7.723063295956606e-21,
+  4.663720872817707e-18,
+  0.09008970243483781,
+  0.10039490932971239
+ ],
+ "phi_ci95": [
+  [
+   1.5184772751070672e-21,
+   4.336948456514961e-18,
+   0.08625413145339117,
+   0.0960735377104953
+  ],
+  [
+   1.5248065470841838e-20,
+   4.985935563680974e-18,
+   0.09399459073245525,
+   0.10488148696962744
+  ]
+ ],
+ "share": [
+  4.054428976920588e-20,
+  2.4483452125688403e-17,
+  0.4729500278279371,
+  0.5270499721720628
+ ],
+ "v_all": 0.1904846117645502,
+ "singleton_values": {
+  "L0H0": 0.0,
+  "MLP0": 0.0,
+  "L1H0": 0.18017940486967562,
+  "MLP1": 0.1904846117645502
+ },
+ "share_threshold": 0.03,
+ "predicted_nodes": [
+  "L1H0",
+  "MLP1"
+ ],
+ "confusion": {
+  "TP": 2,
+  "FP": 0,
+  "FN": 1,
+  "TN": 1,
+  "precision": 1.0,
+  "recall": 0.6666666666666666,
+  "FPR": 0.0,
+  "accuracy": 0.75
+ },
+ "confusion_observable_gt": {
+  "TP": 2,
+  "FP": 0,
+  "FN": 0,
+  "TN": 2,
+  "precision": 1.0,
+  "recall": 1.0,
+  "FPR": 0.0,
+  "accuracy": 1.0
+ },
+ "node_auroc": 1.0,
+ "node_auroc_observable_gt": 1.0,
+ "top_k_equals_gt": true,
+ "top_k": [
+  "L1H0",
+  "MLP0",
+  "MLP1"
+ ],
+ "runtime_s": 0.3
+}

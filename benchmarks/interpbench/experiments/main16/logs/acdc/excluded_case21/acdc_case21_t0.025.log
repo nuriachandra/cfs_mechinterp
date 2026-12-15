@@ -1,0 +1,377 @@
+
+Running acdc on /Users/alina/columbia_research/causal_mech_interp/InterpBench/circuits-benchmark/circuits_benchmark/benchmark/cases/case_21.py
+Running ACDC evaluation for case 21 (interp_bench)
+Output directory: /Users/alina/columbia_research/causal_mech_interp/eval_main16/results/acdc/case_21/t_0.025/acdc/21/interp_bench/threshold_0.025
+Moving model to device:  cpu
+          | 0/1 [00:00<?, ?it/s]ACDC τ=0.0250000          | 0/1 [00:00<?, ?it/s]
+          | 0/479 [00:00<?, ?it/s][A
+Removed: 1, Left: 1, Current:'MLP 3->Resid End'          | 2/479 [00:00<00:28, 16.51it/s][A
+Removed: 3, Left: 1, Current:'MLP 1->Resid End'          | 4/479 [00:00<00:27, 17.34it/s][A
+Removed: 5, Left: 1, Current:'A0.1->Resid End'▏         | 6/479 [00:00<00:26, 17.65it/s] [A
+Removed: 7, Left: 1, Current:'A1.2->Resid End'▏         | 8/479 [00:00<00:27, 17.22it/s][A
+Removed: 9, Left: 1, Current:'A2.1->Resid End'▏         | 10/479 [00:00<00:31, 15.05it/s][A
+Removed: 10, Left: 2, Current:'A2.3->Resid End'▎         | 12/479 [00:00<00:30, 15.26it/s][A
+Removed: 11, Left: 3, Current:'A3.3->Resid End'▎         | 14/479 [00:00<00:30, 15.01it/s][A
+Removed: 13, Left: 3, Current:'Resid Start->Resid End'▎         | 16/479 [00:01<00:30, 15.21it/s][A
+Removed: 15, Left: 3, Current:'A0.3->Resid End'▍         | 18/479 [00:01<00:28, 15.98it/s]       [A
+Removed: 16, Left: 4, Current:'A3.2->Resid End'▍         | 20/479 [00:01<00:28, 16.27it/s][A
+Removed: 17, Left: 5, Current:'A0.2->MLP 3'▍         | 22/479 [00:01<00:27, 16.57it/s]    [A
+Removed: 19, Left: 5, Current:'A2.1->MLP 3'▌         | 24/479 [00:01<00:27, 16.51it/s][A
+Removed: 21, Left: 5, Current:'MLP 2->MLP 3'▌         | 26/479 [00:01<00:30, 14.93it/s][A
+Removed: 23, Left: 5, Current:'A3.3->MLP 3'▌         | 28/479 [00:01<00:29, 15.37it/s] [A
+Removed: 25, Left: 5, Current:'A1.1->MLP 3'▋         | 30/479 [00:01<00:28, 15.80it/s][A
+Removed: 27, Left: 5, Current:'Resid Start->MLP 3'▋         | 32/479 [00:02<00:27, 16.20it/s][A
+Removed: 29, Left: 5, Current:'A0.3->MLP 3'▋         | 34/479 [00:02<00:27, 16.37it/s]       [A
+Removed: 31, Left: 5, Current:'A3.2->MLP 3'▊         | 36/479 [00:02<00:27, 16.19it/s][A
+Removed: 33, Left: 5, Current:'A1.2->MLP 3'▊         | 38/479 [00:02<00:26, 16.49it/s][A
+Removed: 35, Left: 5, Current:'A0.1->MLP 3'▊         | 40/479 [00:02<00:26, 16.62it/s][A
+Removed: 37, Left: 5, Current:'A2.0->A3.0.Q'▉         | 42/479 [00:02<00:26, 16.78it/s][A
+Removed: 39, Left: 5, Current:'A0.2->A3.3.K'▉         | 44/479 [00:02<00:25, 17.24it/s][A
+Removed: 41, Left: 5, Current:'A0.1->A3.0.Q'▉         | 46/479 [00:02<00:25, 17.20it/s][A
+Removed: 43, Left: 5, Current:'A2.0->A3.1.Q'█         | 48/479 [00:02<00:25, 17.23it/s][A
+Removed: 45, Left: 5, Current:'A0.3->A3.0.K'█         | 50/479 [00:03<00:24, 17.21it/s][A
+Removed: 47, Left: 5, Current:'A1.1->A3.0.K'█         | 52/479 [00:03<00:24, 17.26it/s][A
+Removed: 49, Left: 5, Current:'A2.1->A3.3.K'█▏        | 54/479 [00:03<00:24, 17.47it/s][A
+Removed: 51, Left: 5, Current:'A2.2->A3.0.Q'█▏        | 56/479 [00:03<00:24, 17.00it/s][A
+Removed: 52, Left: 6, Current:'MLP 2->A3.3.K'█▏        | 58/479 [00:03<00:24, 17.07it/s][A
+Removed: 54, Left: 6, Current:'A2.2->A3.1.Q'█▎        | 60/479 [00:03<00:24, 17.22it/s] [A
+Removed: 56, Left: 6, Current:'A1.0->A3.0.V'█▎        | 62/479 [00:03<00:24, 16.82it/s][A
+Removed: 58, Left: 6, Current:'A0.2->A3.3.V'█▎        | 64/479 [00:03<00:24, 16.88it/s][A
+Removed: 60, Left: 6, Current:'A0.2->A3.3.Q'█▍        | 66/479 [00:04<00:24, 16.71it/s][A
+Removed: 61, Left: 7, Current:'Resid Start->A3.2.Q'█▍        | 68/479 [00:04<00:24, 16.78it/s][A
+Removed: 63, Left: 7, Current:'Resid Start->A3.1.V'█▍        | 70/479 [00:04<00:24, 16.69it/s][A
+Removed: 65, Left: 7, Current:'A1.2->A3.1.Q'█▌        | 72/479 [00:04<00:24, 16.64it/s]       [A
+Removed: 67, Left: 7, Current:'A2.1->A3.3.Q'█▌        | 74/479 [00:04<00:24, 16.58it/s][A
+Removed: 69, Left: 7, Current:'MLP 1->A3.1.K'█▌        | 76/479 [00:04<00:24, 16.32it/s][A
+Removed: 71, Left: 7, Current:'A1.3->A3.1.V'█▋        | 78/479 [00:04<00:24, 16.22it/s] [A
+Removed: 73, Left: 7, Current:'A0.1->A3.1.K'█▋        | 80/479 [00:04<00:24, 16.10it/s][A
+Removed: 75, Left: 7, Current:'A0.0->A3.3.K'█▋        | 82/479 [00:04<00:24, 16.06it/s][A
+Removed: 77, Left: 7, Current:'Resid Start->A3.2.K'█▊        | 84/479 [00:05<00:24, 16.06it/s][A
+Removed: 79, Left: 7, Current:'A1.0->A3.2.V'█▊        | 86/479 [00:05<00:24, 16.27it/s]       [A
+Removed: 80, Left: 8, Current:'A2.3->A3.3.Q'█▊        | 88/479 [00:05<00:24, 16.22it/s][A
+Removed: 82, Left: 8, Current:'MLP 0->A3.1.Q'█▉        | 90/479 [00:05<00:24, 15.68it/s][A
+Removed: 84, Left: 8, Current:'MLP 1->A3.0.V'█▉        | 92/479 [00:05<00:23, 16.13it/s][A
+Removed: 85, Left: 9, Current:'A2.3->A3.2.Q'█▉        | 94/479 [00:05<00:23, 16.05it/s] [A
+Removed: 87, Left: 9, Current:'A2.0->A3.0.V'██        | 96/479 [00:05<00:23, 16.39it/s][A
+Removed: 88, Left: 10, Current:'MLP 2->A3.1.Q'██        | 98/479 [00:05<00:22, 16.57it/s][A
+Removed: 90, Left: 10, Current:'A2.3->A3.3.V'██        | 100/479 [00:06<00:22, 16.62it/s][A
+Removed: 92, Left: 10, Current:'A1.1->A3.2.K'██▏       | 102/479 [00:06<00:22, 16.47it/s][A
+Removed: 94, Left: 10, Current:'A0.3->A3.2.Q'██▏       | 104/479 [00:06<00:22, 16.56it/s][A
+Removed: 96, Left: 10, Current:'A0.0->A3.3.Q'██▏       | 106/479 [00:06<00:21, 17.10it/s][A
+Removed: 98, Left: 10, Current:'A1.1->A3.3.Q'██▎       | 108/479 [00:06<00:21, 17.12it/s][A
+Removed: 99, Left: 11, Current:'MLP 1->A3.2.V'██▎       | 110/479 [00:06<00:23, 15.68it/s][A
+Removed: 101, Left: 11, Current:'A1.1->A3.2.Q'██▎       | 112/479 [00:06<00:22, 16.24it/s][A
+Removed: 103, Left: 11, Current:'A0.1->A3.2.V'██▍       | 114/479 [00:06<00:21, 16.77it/s][A
+Removed: 105, Left: 11, Current:'A2.3->A3.1.K'██▍       | 116/479 [00:07<00:24, 15.11it/s][A
+Removed: 107, Left: 11, Current:'A0.0->A3.2.K'██▍       | 118/479 [00:07<00:24, 14.55it/s][A
+Removed: 108, Left: 12, Current:'A2.2->A3.2.V'██▌       | 120/479 [00:07<00:23, 15.20it/s][A
+Removed: 110, Left: 12, Current:'A0.0->A3.3.V'██▌       | 122/479 [00:07<00:23, 15.06it/s][A
+Removed: 111, Left: 13, Current:'A2.0->A3.0.K'██▌       | 124/479 [00:07<00:23, 15.43it/s][A
+Removed: 113, Left: 13, Current:'A0.1->A3.0.K'██▋       | 126/479 [00:07<00:22, 15.96it/s][A
+Removed: 115, Left: 13, Current:'MLP 2->A3.1.K'██▋       | 128/479 [00:07<00:21, 15.98it/s][A
+Removed: 117, Left: 13, Current:'A0.2->A3.1.Q'██▋       | 130/479 [00:07<00:21, 16.09it/s] [A
+Removed: 119, Left: 13, Current:'MLP 0->A3.1.K'██▊       | 132/479 [00:08<00:21, 16.26it/s][A
+Removed: 120, Left: 14, Current:'A1.2->A3.2.V'██▊       | 134/479 [00:08<00:21, 15.89it/s] [A
+Removed: 122, Left: 14, Current:'A1.3->A3.2.Q'██▊       | 136/479 [00:08<00:21, 16.06it/s][A
+Removed: 124, Left: 14, Current:'Resid Start->A3.3.Q'██▉       | 138/479 [00:08<00:21, 15.92it/s][A
+Removed: 126, Left: 14, Current:'A2.1->A3.1.Q'██▉       | 140/479 [00:08<00:21, 16.01it/s]       [A
+Removed: 128, Left: 14, Current:'MLP 2->A3.0.Q'██▉       | 142/479 [00:08<00:20, 16.24it/s][A
+Removed: 129, Left: 15, Current:'A1.3->A3.2.K'███       | 144/479 [00:08<00:20, 16.22it/s] [A
+Removed: 130, Left: 16, Current:'A1.3->A3.3.V'███       | 146/479 [00:08<00:20, 16.26it/s][A
+Removed: 132, Left: 16, Current:'Resid Start->A3.3.V'███       | 148/479 [00:09<00:20, 16.17it/s][A
+Removed: 134, Left: 16, Current:'A2.3->A3.0.Q'███▏      | 150/479 [00:09<00:20, 16.10it/s]       [A
+Removed: 136, Left: 16, Current:'A2.3->A3.2.V'███▏      | 152/479 [00:09<00:19, 16.47it/s][A
+Removed: 137, Left: 17, Current:'A1.0->A3.3.Q'███▏      | 154/479 [00:09<00:19, 16.38it/s][A
+Removed: 139, Left: 17, Current:'A1.0->A3.2.Q'███▎      | 156/479 [00:09<00:19, 16.62it/s][A
+Removed: 140, Left: 18, Current:'A1.1->A3.0.Q'███▎      | 158/479 [00:09<00:18, 16.91it/s][A
+Removed: 141, Left: 19, Current:'MLP 0->A3.2.K'███▎      | 160/479 [00:09<00:18, 16.86it/s][A
+Removed: 143, Left: 19, Current:'A1.0->A3.3.V'███▍      | 162/479 [00:09<00:18, 17.08it/s] [A
+Removed: 145, Left: 19, Current:'A0.3->A3.1.Q'███▍      | 164/479 [00:10<00:18, 16.99it/s][A
+Removed: 146, Left: 20, Current:'A0.1->A3.1.V'███▍      | 166/479 [00:10<00:18, 16.86it/s][A
+Removed: 148, Left: 20, Current:'A0.0->A3.2.V'███▌      | 168/479 [00:10<00:18, 16.72it/s][A
+Removed: 150, Left: 20, Current:'MLP 2->A3.0.K'███▌      | 170/479 [00:10<00:17, 17.17it/s][A
+Removed: 151, Left: 21, Current:'A2.1->A3.1.K'███▌      | 172/479 [00:10<00:18, 16.77it/s] [A
+Removed: 153, Left: 21, Current:'MLP 1->A3.2.Q'███▋      | 174/479 [00:10<00:18, 16.59it/s][A
+Removed: 155, Left: 21, Current:'A2.0->A3.2.Q'███▋      | 176/479 [00:10<00:18, 16.46it/s] [A
+Removed: 156, Left: 22, Current:'A0.1->A3.2.Q'███▋      | 178/479 [00:10<00:18, 16.64it/s][A
+Removed: 158, Left: 22, Current:'A1.2->A3.3.K'███▊      | 180/479 [00:11<00:18, 16.40it/s][A
+Removed: 160, Left: 22, Current:'A0.0->A3.0.K'███▊      | 182/479 [00:11<00:18, 16.02it/s][A
+Removed: 160, Left: 24, Current:'A2.2->A3.2.Q'███▊      | 184/479 [00:11<00:18, 16.22it/s][A
+Removed: 162, Left: 24, Current:'MLP 2->A3.0.V'███▉      | 186/479 [00:11<00:18, 15.90it/s][A
+Removed: 163, Left: 25, Current:'A0.2->A3.2.K'███▉      | 188/479 [00:11<00:18, 15.57it/s] [A
+Removed: 165, Left: 25, Current:'A2.2->A3.3.V'███▉      | 190/479 [00:11<00:18, 15.87it/s][A
+Removed: 166, Left: 26, Current:'A1.2->A3.1.V'████      | 192/479 [00:11<00:17, 16.04it/s][A
+Removed: 168, Left: 26, Current:'A2.1->A3.1.V'████      | 194/479 [00:11<00:18, 15.76it/s][A
+Removed: 170, Left: 26, Current:'A0.3->A3.1.K'████      | 196/479 [00:12<00:17, 15.98it/s][A
+Removed: 172, Left: 26, Current:'A2.1->A3.2.V'████▏     | 198/479 [00:12<00:17, 15.97it/s][A
+Removed: 174, Left: 26, Current:'A2.3->A3.0.V'████▏     | 200/479 [00:12<00:17, 16.35it/s][A
+Removed: 176, Left: 26, Current:'A0.3->A3.0.V'████▏     | 202/479 [00:12<00:16, 16.45it/s][A
+Removed: 177, Left: 27, Current:'A1.1->A3.1.K'████▎     | 204/479 [00:12<00:16, 16.40it/s][A
+Removed: 179, Left: 27, Current:'A0.0->A3.0.V'████▎     | 206/479 [00:12<00:16, 16.53it/s][A
+Removed: 180, Left: 28, Current:'A1.1->A3.0.V'████▎     | 208/479 [00:12<00:16, 16.90it/s][A
+Removed: 181, Left: 29, Current:'A1.2->A3.2.K'████▍     | 210/479 [00:12<00:16, 16.81it/s][A
+Removed: 183, Left: 29, Current:'A1.2->A3.3.V'████▍     | 212/479 [00:12<00:16, 16.61it/s][A
+Removed: 185, Left: 29, Current:'A2.3->A3.1.V'████▍     | 214/479 [00:13<00:15, 16.76it/s][A
+Removed: 187, Left: 29, Current:'A2.1->A3.0.K'████▌     | 216/479 [00:13<00:15, 17.10it/s][A
+Removed: 188, Left: 30, Current:'A0.1->A3.3.K'████▌     | 218/479 [00:13<00:15, 16.81it/s][A
+Removed: 190, Left: 30, Current:'A0.0->A3.1.V'████▌     | 220/479 [00:13<00:15, 16.68it/s][A
+Removed: 192, Left: 30, Current:'MLP 2->A3.2.K'████▋     | 222/479 [00:13<00:15, 16.87it/s][A
+Removed: 194, Left: 30, Current:'A0.3->A3.2.V'████▋     | 224/479 [00:13<00:14, 17.13it/s] [A
+Removed: 196, Left: 30, Current:'MLP 0->A3.3.Q'████▋     | 226/479 [00:13<00:14, 17.11it/s][A
+Removed: 198, Left: 30, Current:'MLP 0->A3.2.Q'████▊     | 228/479 [00:13<00:14, 17.07it/s][A
+Removed: 200, Left: 30, Current:'A1.3->A3.1.K'████▊     | 230/479 [00:14<00:14, 16.81it/s] [A
+Removed: 201, Left: 31, Current:'MLP 1->A3.3.Q'████▊     | 232/479 [00:14<00:15, 16.38it/s][A
+Removed: 202, Left: 32, Current:'A0.3->MLP 2'████▉     | 234/479 [00:14<00:16, 14.74it/s]  [A
+Removed: 203, Left: 33, Current:'MLP 0->MLP 2'████▉     | 236/479 [00:14<00:19, 12.57it/s][A
+Removed: 203, Left: 35, Current:'A2.0->MLP 2'████▉     | 238/479 [00:14<00:21, 11.11it/s] [A
+Removed: 204, Left: 36, Current:'A2.2->MLP 2'█████     | 240/479 [00:14<00:22, 10.74it/s][A
+Removed: 206, Left: 36, Current:'A1.2->MLP 2'█████     | 242/479 [00:15<00:22, 10.46it/s][A
+Removed: 206, Left: 38, Current:'A2.3->MLP 2'█████     | 244/479 [00:15<00:23,  9.87it/s][A
+Removed: 206, Left: 40, Current:'Resid Start->MLP 2'█████▏    | 246/479 [00:15<00:24,  9.63it/s][A
+Removed: 206, Left: 41, Current:'A1.0->MLP 2'█████▏    | 247/479 [00:15<00:24,  9.45it/s]       [A
+Removed: 206, Left: 42, Current:'A1.3->MLP 2'█████▏    | 248/479 [00:15<00:24,  9.48it/s][A
+Removed: 206, Left: 43, Current:'MLP 1->A2.0.K'█████▏    | 249/479 [00:15<00:24,  9.50it/s][A
+Removed: 207, Left: 43, Current:'MLP 0->A2.1.K'█████▏    | 250/479 [00:16<00:24,  9.29it/s][A
+Removed: 207, Left: 44, Current:'A0.3->A2.3.V'█████▏    | 251/479 [00:16<00:24,  9.31it/s] [A
+Removed: 208, Left: 44, Current:'Resid Start->A2.0.Q'█████▎    | 252/479 [00:16<00:24,  9.34it/s][A
+Removed: 209, Left: 44, Current:'A0.3->A2.2.V'█████▎    | 253/479 [00:16<00:24,  9.23it/s]       [A
+Removed: 209, Left: 45, Current:'A0.0->A2.3.V'█████▎    | 254/479 [00:16<00:23,  9.43it/s][A
+Removed: 210, Left: 45, Current:'A1.3->A2.3.Q'█████▎    | 255/479 [00:16<00:23,  9.41it/s][A
+Removed: 211, Left: 45, Current:'MLP 0->A2.2.Q'█████▎    | 256/479 [00:16<00:23,  9.44it/s][A
+Removed: 211, Left: 46, Current:'A0.2->A2.0.K'█████▎    | 257/479 [00:16<00:25,  8.87it/s] [A
+Removed: 212, Left: 46, Current:'A0.1->A2.2.Q'█████▍    | 258/479 [00:16<00:24,  8.88it/s][A
+Removed: 213, Left: 46, Current:'Resid Start->A2.3.K'█████▍    | 259/479 [00:17<00:24,  8.87it/s][A
+Removed: 214, Left: 46, Current:'A1.2->A2.0.K'█████▍    | 260/479 [00:17<00:24,  9.08it/s]       [A
+Removed: 215, Left: 46, Current:'A1.0->A2.3.K'█████▍    | 261/479 [00:17<00:23,  9.22it/s][A
+Removed: 216, Left: 46, Current:'A1.2->A2.0.V'█████▍    | 262/479 [00:17<00:23,  9.18it/s][A
+Removed: 217, Left: 46, Current:'A0.3->A2.3.Q'█████▍    | 263/479 [00:17<00:24,  8.76it/s][A
+Removed: 218, Left: 46, Current:'A1.2->A2.2.K'█████▌    | 264/479 [00:17<00:24,  8.73it/s][A
+Removed: 219, Left: 46, Current:'MLP 0->A2.0.V'█████▌    | 265/479 [00:17<00:23,  8.99it/s][A
+Removed: 220, Left: 46, Current:'A1.3->A2.3.K'█████▌    | 266/479 [00:17<00:23,  9.04it/s] [A
+Removed: 221, Left: 46, Current:'A0.0->A2.3.Q'█████▌    | 267/479 [00:17<00:23,  9.15it/s][A
+Removed: 222, Left: 46, Current:'A0.3->A2.0.Q'█████▌    | 268/479 [00:18<00:22,  9.36it/s][A
+Removed: 223, Left: 46, Current:'A1.1->A2.3.Q'█████▌    | 269/479 [00:18<00:22,  9.24it/s][A
+Removed: 224, Left: 46, Current:'MLP 1->A2.1.K'█████▋    | 270/479 [00:18<00:22,  9.45it/s][A
+Removed: 224, Left: 47, Current:'A1.1->A2.0.Q'█████▋    | 271/479 [00:18<00:21,  9.47it/s] [A
+Removed: 225, Left: 47, Current:'MLP 0->A2.0.K'█████▋    | 272/479 [00:18<00:22,  9.24it/s][A
+Removed: 226, Left: 47, Current:'A0.1->A2.1.K'█████▋    | 273/479 [00:18<00:23,  8.76it/s] [A
+Removed: 227, Left: 47, Current:'MLP 1->A2.2.Q'█████▋    | 274/479 [00:18<00:23,  8.84it/s][A
+Removed: 228, Left: 47, Current:'A0.2->A2.2.Q'█████▋    | 275/479 [00:18<00:22,  9.02it/s] [A
+Removed: 229, Left: 47, Current:'MLP 1->A2.1.Q'█████▊    | 276/479 [00:18<00:22,  9.14it/s][A
+Removed: 229, Left: 48, Current:'A0.2->A2.1.K'█████▊    | 277/479 [00:19<00:22,  8.98it/s] [A
+Removed: 230, Left: 48, Current:'A0.1->A2.1.Q'█████▊    | 278/479 [00:19<00:22,  8.91it/s][A
+Removed: 231, Left: 48, Current:'A0.3->A2.3.K'█████▊    | 279/479 [00:19<00:22,  8.75it/s][A
+Removed: 232, Left: 48, Current:'A1.2->A2.1.V'█████▊    | 280/479 [00:19<00:22,  8.72it/s][A
+Removed: 233, Left: 48, Current:'MLP 0->A2.2.K'█████▊    | 281/479 [00:19<00:22,  8.98it/s][A
+Removed: 233, Left: 49, Current:'A1.0->A2.3.V'█████▉    | 282/479 [00:19<00:21,  9.19it/s] [A
+Removed: 234, Left: 49, Current:'MLP 0->A2.3.V'█████▉    | 283/479 [00:19<00:21,  9.13it/s][A
+Removed: 235, Left: 49, Current:'MLP 1->A2.2.K'█████▉    | 284/479 [00:19<00:21,  9.21it/s][A
+Removed: 236, Left: 49, Current:'MLP 0->A2.2.V'█████▉    | 285/479 [00:19<00:20,  9.36it/s][A
+Removed: 236, Left: 50, Current:'A0.1->A2.2.K'█████▉    | 286/479 [00:20<00:20,  9.36it/s] [A
+Removed: 237, Left: 50, Current:'MLP 0->A2.1.V'█████▉    | 287/479 [00:20<00:20,  9.29it/s][A
+Removed: 238, Left: 50, Current:'A0.2->A2.1.Q'██████    | 288/479 [00:20<00:20,  9.31it/s] [A
+Removed: 238, Left: 51, Current:'A0.2->A2.0.V'██████    | 289/479 [00:20<00:20,  9.38it/s][A
+Removed: 239, Left: 51, Current:'MLP 1->A2.1.V'██████    | 290/479 [00:20<00:20,  9.34it/s][A
+Removed: 239, Left: 52, Current:'A0.1->A2.1.V'██████    | 291/479 [00:20<00:20,  9.30it/s] [A
+Removed: 240, Left: 52, Current:'A1.3->A2.0.Q'██████    | 292/479 [00:20<00:20,  9.24it/s][A
+Removed: 241, Left: 52, Current:'MLP 1->A2.2.V'██████    | 293/479 [00:20<00:20,  9.22it/s][A
+Removed: 242, Left: 52, Current:'A0.1->A2.3.V'██████▏   | 294/479 [00:20<00:19,  9.43it/s] [A
+Removed: 243, Left: 52, Current:'A0.1->A2.2.V'██████▏   | 295/479 [00:20<00:19,  9.36it/s][A
+Removed: 244, Left: 52, Current:'A1.0->A2.3.Q'██████▏   | 296/479 [00:21<00:19,  9.41it/s][A
+Removed: 245, Left: 52, Current:'A1.1->A2.2.Q'██████▏   | 297/479 [00:21<00:19,  9.14it/s][A
+Removed: 246, Left: 53, Current:'A0.2->A2.2.K'██████▏   | 299/479 [00:21<00:19,  9.34it/s][A
+Removed: 247, Left: 53, Current:'A1.2->A2.1.Q'██████▎   | 300/479 [00:21<00:19,  9.24it/s][A
+Removed: 248, Left: 53, Current:'MLP 1->A2.3.V'██████▎   | 301/479 [00:21<00:19,  9.19it/s][A
+Removed: 248, Left: 54, Current:'A0.2->A2.3.V'██████▎   | 302/479 [00:21<00:19,  9.20it/s] [A
+Removed: 249, Left: 54, Current:'MLP 0->A2.1.Q'██████▎   | 303/479 [00:21<00:19,  9.21it/s][A
+Removed: 250, Left: 54, Current:'A0.2->A2.2.V'██████▎   | 304/479 [00:21<00:19,  9.20it/s] [A
+Removed: 250, Left: 55, Current:'A0.3->A2.2.Q'██████▎   | 305/479 [00:22<00:18,  9.25it/s][A
+Removed: 251, Left: 55, Current:'A1.0->A2.0.Q'██████▍   | 306/479 [00:22<00:18,  9.20it/s][A
+Removed: 252, Left: 55, Current:'A0.0->A2.2.Q'██████▍   | 307/479 [00:22<00:18,  9.36it/s][A
+Removed: 253, Left: 55, Current:'A0.2->A2.1.V'██████▍   | 308/479 [00:22<00:18,  9.07it/s][A
+Removed: 254, Left: 55, Current:'A0.0->A2.1.K'██████▍   | 309/479 [00:22<00:18,  8.97it/s][A
+Removed: 255, Left: 55, Current:'MLP 0->A2.3.K'██████▍   | 310/479 [00:22<00:19,  8.88it/s][A
+Removed: 256, Left: 55, Current:'A0.3->A2.0.V'██████▍   | 311/479 [00:22<00:19,  8.65it/s] [A
+Removed: 257, Left: 55, Current:'A1.1->A2.0.K'██████▌   | 312/479 [00:22<00:18,  8.87it/s][A
+Removed: 258, Left: 55, Current:'A1.2->A2.3.V'██████▌   | 313/479 [00:22<00:18,  8.99it/s][A
+Removed: 259, Left: 55, Current:'A0.0->A2.1.Q'██████▌   | 314/479 [00:23<00:18,  9.12it/s][A
+Removed: 259, Left: 56, Current:'A1.2->A2.2.V'██████▌   | 315/479 [00:23<00:18,  9.06it/s][A
+Removed: 260, Left: 56, Current:'A0.0->A2.0.V'██████▌   | 316/479 [00:23<00:17,  9.14it/s][A
+Removed: 261, Left: 56, Current:'MLP 1->A2.3.Q'██████▌   | 317/479 [00:23<00:17,  9.24it/s][A
+Removed: 262, Left: 56, Current:'A1.1->A2.0.V'██████▋   | 318/479 [00:23<00:18,  8.72it/s] [A
+Removed: 263, Left: 56, Current:'A0.1->A2.3.Q'██████▋   | 319/479 [00:23<00:18,  8.88it/s][A
+Removed: 264, Left: 56, Current:'MLP 1->A2.0.Q'██████▋   | 320/479 [00:23<00:17,  9.10it/s][A
+Removed: 265, Left: 56, Current:'A0.3->A2.0.K'██████▋   | 321/479 [00:23<00:17,  8.94it/s] [A
+Removed: 267, Left: 56, Current:'Resid Start->A2.1.K'██████▋   | 323/479 [00:24<00:16,  9.50it/s][A
+Removed: 268, Left: 56, Current:'A0.1->A2.3.K'██████▊   | 324/479 [00:24<00:16,  9.28it/s]       [A
+Removed: 269, Left: 56, Current:'A0.0->A2.2.K'██████▊   | 325/479 [00:24<00:17,  9.04it/s][A
+Removed: 270, Left: 56, Current:'A1.3->A2.2.Q'██████▊   | 326/479 [00:24<00:17,  8.90it/s][A
+Removed: 271, Left: 56, Current:'A1.3->A2.1.K'██████▊   | 327/479 [00:24<00:17,  8.93it/s][A
+Removed: 272, Left: 56, Current:'Resid Start->A2.2.Q'██████▊   | 328/479 [00:24<00:16,  9.07it/s][A
+Removed: 274, Left: 56, Current:'MLP 1->A2.3.K'██████▉   | 330/479 [00:24<00:15,  9.86it/s]      [A
+Removed: 275, Left: 57, Current:'A0.0->A2.2.V'██████▉   | 332/479 [00:25<00:14, 10.03it/s] [A
+Removed: 276, Left: 58, Current:'A0.3->A2.1.V'██████▉   | 334/479 [00:25<00:14, 10.16it/s][A
+Removed: 278, Left: 58, Current:'A1.1->A2.1.V'███████   | 336/479 [00:25<00:13, 10.30it/s][A
+Removed: 280, Left: 58, Current:'A0.2->A2.0.Q'███████   | 338/479 [00:25<00:13, 10.46it/s][A
+Removed: 282, Left: 58, Current:'A1.2->A2.3.Q'███████   | 340/479 [00:25<00:13, 10.45it/s][A
+Removed: 284, Left: 58, Current:'A1.0->A2.2.Q'███████▏  | 342/479 [00:25<00:13, 10.50it/s][A
+Removed: 286, Left: 58, Current:'A1.2->A2.3.K'███████▏  | 344/479 [00:26<00:12, 10.45it/s][A
+Removed: 288, Left: 58, Current:'A1.3->A2.0.V'███████▏  | 346/479 [00:26<00:12, 10.34it/s][A
+Removed: 290, Left: 58, Current:'MLP 0->A2.3.Q'███████▎  | 348/479 [00:26<00:12, 10.28it/s][A
+Removed: 292, Left: 58, Current:'A1.0->A2.1.Q'███████▎  | 350/479 [00:26<00:12, 10.46it/s] [A
+Removed: 293, Left: 59, Current:'A1.0->A2.0.V'███████▎  | 352/479 [00:26<00:12, 10.49it/s][A
+Removed: 295, Left: 59, Current:'A1.3->A2.0.K'███████▍  | 354/479 [00:27<00:12, 10.40it/s][A
+Removed: 297, Left: 59, Current:'A1.1->A2.1.Q'███████▍  | 356/479 [00:27<00:11, 10.34it/s][A
+Removed: 299, Left: 59, Current:'Resid Start->A2.3.V'███████▍  | 358/479 [00:27<00:11, 10.33it/s][A
+Removed: 301, Left: 59, Current:'Resid Start->A2.2.V'███████▌  | 360/479 [00:27<00:11, 10.35it/s][A
+Removed: 303, Left: 59, Current:'A0.0->A2.0.Q'███████▌  | 362/479 [00:27<00:11, 10.31it/s]       [A
+Removed: 305, Left: 59, Current:'A1.0->A2.2.V'███████▌  | 364/479 [00:28<00:11, 10.21it/s][A
+Removed: 307, Left: 59, Current:'A0.1->A2.0.V'███████▋  | 366/479 [00:28<00:11, 10.19it/s][A
+Removed: 309, Left: 59, Current:'A1.3->A2.3.V'███████▋  | 368/479 [00:28<00:11,  9.90it/s][A
+Removed: 310, Left: 59, Current:'A0.3->A2.2.K'███████▋  | 369/479 [00:28<00:11,  9.72it/s][A
+Removed: 311, Left: 59, Current:'A0.0->A2.3.K'███████▋  | 370/479 [00:28<00:11,  9.52it/s][A
+Removed: 312, Left: 59, Current:'A1.3->A2.2.V'███████▋  | 371/479 [00:28<00:11,  9.37it/s][A
+Removed: 313, Left: 59, Current:'A1.0->A2.1.V'███████▊  | 372/479 [00:28<00:11,  9.33it/s][A
+Removed: 314, Left: 59, Current:'A0.2->A2.3.Q'███████▊  | 373/479 [00:29<00:11,  9.17it/s][A
+Removed: 315, Left: 59, Current:'A1.1->A2.2.K'███████▊  | 374/479 [00:29<00:11,  9.33it/s][A
+Removed: 316, Left: 59, Current:'A0.1->A2.0.K'███████▊  | 375/479 [00:29<00:11,  9.45it/s][A
+Removed: 317, Left: 59, Current:'A1.1->A2.3.V'███████▊  | 376/479 [00:29<00:10,  9.40it/s][A
+Removed: 318, Left: 59, Current:'A1.1->A2.2.V'███████▊  | 377/479 [00:29<00:11,  9.23it/s][A
+Removed: 319, Left: 59, Current:'A1.2->A2.2.Q'███████▉  | 378/479 [00:29<00:11,  9.05it/s][A
+Removed: 320, Left: 59, Current:'A1.2->A2.1.K'███████▉  | 379/479 [00:29<00:10,  9.11it/s][A
+Removed: 321, Left: 59, Current:'Resid Start->A2.3.Q'███████▉  | 380/479 [00:29<00:10,  9.27it/s][A
+Removed: 322, Left: 59, Current:'MLP 0->MLP 1'███████▉  | 381/479 [00:29<00:12,  8.16it/s]       [A
+Removed: 322, Left: 60, Current:'A0.1->MLP 1'███████▉  | 382/479 [00:30<00:12,  7.56it/s] [A
+Removed: 322, Left: 61, Current:'A0.2->MLP 1'███████▉  | 383/479 [00:30<00:13,  7.21it/s][A
+Removed: 322, Left: 62, Current:'A1.2->MLP 1'████████  | 384/479 [00:30<00:13,  6.99it/s][A
+Removed: 323, Left: 62, Current:'A0.0->MLP 1'████████  | 385/479 [00:30<00:13,  6.72it/s][A
+Removed: 323, Left: 63, Current:'A1.1->MLP 1'████████  | 386/479 [00:30<00:13,  6.67it/s][A
+Removed: 324, Left: 63, Current:'Resid Start->MLP 1'████████  | 387/479 [00:30<00:13,  6.62it/s][A
+Removed: 324, Left: 64, Current:'A1.0->MLP 1'████████  | 388/479 [00:31<00:13,  6.55it/s]       [A
+Removed: 324, Left: 65, Current:'A1.3->MLP 1'████████  | 389/479 [00:31<00:13,  6.71it/s][A
+Removed: 325, Left: 65, Current:'A0.3->MLP 1'████████▏ | 390/479 [00:31<00:13,  6.62it/s][A
+Removed: 326, Left: 65, Current:'Resid Start->A1.3.K'████████▏ | 391/479 [00:31<00:13,  6.66it/s][A
+Removed: 327, Left: 65, Current:'Resid Start->A1.0.V'████████▏ | 392/479 [00:31<00:13,  6.54it/s][A
+Removed: 328, Left: 65, Current:'A0.2->A1.1.V'████████▏ | 393/479 [00:31<00:13,  6.35it/s]       [A
+Removed: 328, Left: 66, Current:'A0.2->A1.0.Q'████████▏ | 394/479 [00:31<00:13,  6.34it/s][A
+Removed: 328, Left: 67, Current:'Resid Start->A1.1.Q'████████▏ | 395/479 [00:32<00:12,  6.47it/s][A
+Removed: 329, Left: 67, Current:'MLP 0->A1.0.K'████████▎ | 396/479 [00:32<00:12,  6.47it/s]      [A
+Removed: 329, Left: 68, Current:'Resid Start->A1.2.V'████████▎ | 397/479 [00:32<00:12,  6.42it/s][A
+Removed: 330, Left: 68, Current:'A0.1->A1.0.K'████████▎ | 398/479 [00:32<00:12,  6.53it/s]       [A
+Removed: 331, Left: 68, Current:'MLP 0->A1.1.K'████████▎ | 399/479 [00:32<00:12,  6.47it/s][A
+Removed: 331, Left: 69, Current:'A0.1->A1.2.Q'████████▎ | 400/479 [00:32<00:12,  6.54it/s] [A
+Removed: 332, Left: 69, Current:'A0.3->A1.0.V'████████▎ | 401/479 [00:33<00:11,  6.51it/s][A
+Removed: 332, Left: 70, Current:'A0.0->A1.3.V'████████▍ | 402/479 [00:33<00:11,  6.49it/s][A
+Removed: 333, Left: 70, Current:'A0.0->A1.1.V'████████▍ | 403/479 [00:33<00:11,  6.58it/s][A
+Removed: 333, Left: 71, Current:'A0.3->A1.1.Q'████████▍ | 404/479 [00:33<00:11,  6.56it/s][A
+Removed: 333, Left: 72, Current:'A0.3->A1.2.V'████████▍ | 405/479 [00:33<00:11,  6.69it/s][A
+Removed: 334, Left: 72, Current:'A0.2->A1.0.K'████████▍ | 406/479 [00:33<00:10,  6.71it/s][A
+Removed: 335, Left: 72, Current:'MLP 0->A1.3.Q'████████▍ | 407/479 [00:33<00:10,  6.69it/s][A
+Removed: 336, Left: 72, Current:'A0.0->A1.0.Q'████████▌ | 408/479 [00:34<00:10,  6.55it/s] [A
+Removed: 336, Left: 73, Current:'MLP 0->A1.2.K'████████▌ | 409/479 [00:34<00:11,  6.30it/s][A
+Removed: 337, Left: 73, Current:'A0.1->A1.3.Q'████████▌ | 410/479 [00:34<00:11,  6.22it/s] [A
+Removed: 338, Left: 73, Current:'A0.2->A1.1.K'████████▌ | 411/479 [00:34<00:10,  6.23it/s][A
+Removed: 339, Left: 73, Current:'Resid Start->A1.3.V'████████▌ | 412/479 [00:34<00:10,  6.39it/s][A
+Removed: 340, Left: 73, Current:'MLP 0->A1.2.Q'████████▌ | 413/479 [00:34<00:10,  6.39it/s]      [A
+Removed: 341, Left: 73, Current:'Resid Start->A1.1.V'████████▋ | 414/479 [00:35<00:10,  6.50it/s][A
+Removed: 342, Left: 73, Current:'A0.1->A1.2.K'████████▋ | 415/479 [00:35<00:09,  6.58it/s]       [A
+Removed: 343, Left: 73, Current:'A0.3->A1.0.K'████████▋ | 416/479 [00:35<00:09,  6.52it/s][A
+Removed: 344, Left: 73, Current:'Resid Start->A1.0.Q'████████▋ | 417/479 [00:35<00:09,  6.71it/s][A
+Removed: 345, Left: 73, Current:'MLP 0->A1.0.V'████████▋ | 418/479 [00:35<00:09,  6.56it/s]      [A
+Removed: 345, Left: 74, Current:'A0.0->A1.0.K'████████▋ | 419/479 [00:35<00:08,  6.70it/s] [A
+Removed: 346, Left: 74, Current:'A0.2->A1.3.Q'████████▊ | 420/479 [00:35<00:08,  6.57it/s][A
+Removed: 347, Left: 74, Current:'A0.1->A1.0.V'████████▊ | 421/479 [00:36<00:08,  6.49it/s][A
+Removed: 348, Left: 74, Current:'MLP 0->A1.3.K'████████▊ | 422/479 [00:36<00:08,  6.49it/s][A
+Removed: 349, Left: 74, Current:'A0.2->A1.2.K'████████▊ | 423/479 [00:36<00:08,  6.53it/s] [A
+Removed: 350, Left: 74, Current:'A0.3->A1.3.V'████████▊ | 424/479 [00:36<00:08,  6.49it/s][A
+Removed: 351, Left: 74, Current:'A0.3->A1.1.V'████████▊ | 425/479 [00:36<00:08,  6.52it/s][A
+Removed: 351, Left: 75, Current:'A0.2->A1.2.Q'████████▉ | 426/479 [00:36<00:08,  6.50it/s][A
+Removed: 352, Left: 75, Current:'A0.3->A1.1.K'████████▉ | 427/479 [00:37<00:08,  6.47it/s][A
+Removed: 352, Left: 76, Current:'MLP 0->A1.1.Q'████████▉ | 428/479 [00:37<00:07,  6.44it/s][A
+Removed: 352, Left: 77, Current:'A0.3->A1.0.Q'████████▉ | 429/479 [00:37<00:07,  6.53it/s] [A
+Removed: 352, Left: 78, Current:'A0.0->A1.1.K'████████▉ | 430/479 [00:37<00:07,  6.55it/s][A
+Removed: 352, Left: 79, Current:'Resid Start->A1.2.Q'████████▉ | 431/479 [00:37<00:07,  6.43it/s][A
+Removed: 353, Left: 79, Current:'A0.3->A1.3.Q'█████████ | 432/479 [00:37<00:07,  6.46it/s]       [A
+Removed: 354, Left: 79, Current:'A0.2->A1.0.V'█████████ | 433/479 [00:37<00:06,  6.67it/s][A
+Removed: 354, Left: 80, Current:'A0.1->A1.2.V'█████████ | 434/479 [00:38<00:06,  6.65it/s][A
+Removed: 355, Left: 80, Current:'A0.1->A1.3.K'█████████ | 435/479 [00:38<00:06,  6.75it/s][A
+Removed: 356, Left: 80, Current:'A0.3->A1.2.K'█████████ | 436/479 [00:38<00:06,  6.66it/s][A
+Removed: 357, Left: 80, Current:'A0.0->A1.2.K'█████████ | 437/479 [00:38<00:06,  6.54it/s][A
+Removed: 358, Left: 80, Current:'A0.1->A1.1.Q'█████████▏| 438/479 [00:38<00:06,  6.38it/s][A
+Removed: 359, Left: 80, Current:'A0.0->A1.3.Q'█████████▏| 439/479 [00:38<00:06,  6.40it/s][A
+Removed: 360, Left: 80, Current:'Resid Start->A1.0.K'█████████▏| 440/479 [00:39<00:06,  6.50it/s][A
+Removed: 361, Left: 80, Current:'A0.2->A1.2.V'█████████▏| 441/479 [00:39<00:05,  6.48it/s]       [A
+Removed: 362, Left: 80, Current:'A0.2->A1.3.K'█████████▏| 442/479 [00:39<00:05,  6.42it/s][A
+Removed: 363, Left: 80, Current:'A0.2->A1.1.Q'█████████▏| 443/479 [00:39<00:05,  6.43it/s][A
+Removed: 363, Left: 81, Current:'A0.3->A1.2.Q'█████████▎| 444/479 [00:39<00:05,  6.35it/s][A
+Removed: 364, Left: 81, Current:'A0.0->A1.2.Q'█████████▎| 445/479 [00:39<00:05,  6.41it/s][A
+Removed: 365, Left: 81, Current:'Resid Start->A1.1.K'█████████▎| 446/479 [00:39<00:05,  6.53it/s][A
+Removed: 366, Left: 81, Current:'Resid Start->A1.3.Q'█████████▎| 447/479 [00:40<00:04,  6.83it/s][A
+Removed: 367, Left: 81, Current:'MLP 0->A1.3.V'█████████▎| 448/479 [00:40<00:04,  7.13it/s]      [A
+Removed: 368, Left: 81, Current:'A0.0->A1.0.V'█████████▎| 449/479 [00:40<00:04,  7.27it/s] [A
+Removed: 368, Left: 82, Current:'MLP 0->A1.2.V'█████████▍| 450/479 [00:40<00:03,  7.31it/s][A
+Removed: 369, Left: 82, Current:'Resid Start->A1.2.K'█████████▍| 451/479 [00:40<00:03,  7.45it/s][A
+Removed: 370, Left: 82, Current:'A0.1->A1.3.V'█████████▍| 452/479 [00:40<00:03,  7.38it/s]       [A
+Removed: 371, Left: 82, Current:'A0.0->A1.2.V'█████████▍| 453/479 [00:40<00:03,  7.21it/s][A
+Removed: 372, Left: 82, Current:'MLP 0->A1.1.V'█████████▍| 454/479 [00:41<00:03,  7.24it/s][A
+Removed: 372, Left: 83, Current:'A0.3->A1.3.K'█████████▍| 455/479 [00:41<00:03,  7.44it/s] [A
+Removed: 373, Left: 83, Current:'A0.0->A1.3.K'█████████▌| 456/479 [00:41<00:03,  7.60it/s][A
+Removed: 374, Left: 83, Current:'MLP 0->A1.0.Q'█████████▌| 457/479 [00:41<00:02,  7.69it/s][A
+Removed: 374, Left: 84, Current:'A0.0->A1.1.Q'█████████▌| 458/479 [00:41<00:02,  7.68it/s] [A
+Removed: 374, Left: 85, Current:'A0.1->A1.1.K'█████████▌| 459/479 [00:41<00:02,  7.71it/s][A
+Removed: 374, Left: 86, Current:'A0.2->A1.3.V'█████████▌| 460/479 [00:41<00:02,  7.77it/s][A
+Removed: 375, Left: 86, Current:'A0.1->A1.1.V'█████████▌| 461/479 [00:41<00:02,  7.91it/s][A
+Removed: 375, Left: 87, Current:'A0.1->A1.0.Q'█████████▋| 462/479 [00:42<00:02,  7.64it/s][A
+Removed: 376, Left: 87, Current:'A0.2->MLP 0'█████████▋| 463/479 [00:42<00:02,  6.69it/s] [A
+Removed: 376, Left: 88, Current:'A0.3->MLP 0'█████████▋| 464/479 [00:42<00:02,  6.59it/s][A
+Removed: 376, Left: 89, Current:'A0.0->MLP 0'█████████▋| 465/479 [00:42<00:02,  6.56it/s][A
+Removed: 376, Left: 90, Current:'Resid Start->MLP 0'█████████▋| 466/479 [00:42<00:01,  6.60it/s][A
+Removed: 376, Left: 91, Current:'A0.1->MLP 0'█████████▋| 467/479 [00:42<00:01,  6.53it/s]       [A
+Removed: 376, Left: 92, Current:'Resid Start->A0.0.Q'█████████▊| 468/479 [00:43<00:01,  6.55it/s][A
+Removed: 376, Left: 93, Current:'Resid Start->A0.2.Q'█████████▊| 469/479 [00:43<00:01,  6.44it/s][A
+Removed: 376, Left: 94, Current:'Resid Start->A0.3.Q'█████████▊| 470/479 [00:43<00:01,  6.42it/s][A
+Removed: 376, Left: 95, Current:'Resid Start->A0.1.K'█████████▊| 471/479 [00:43<00:01,  6.35it/s][A
+Removed: 376, Left: 96, Current:'Resid Start->A0.3.K'█████████▊| 472/479 [00:43<00:01,  6.32it/s][A
+Removed: 376, Left: 97, Current:'Resid Start->A0.0.V'█████████▊| 473/479 [00:43<00:00,  6.32it/s][A
+Removed: 376, Left: 98, Current:'Resid Start->A0.0.K'█████████▉| 474/479 [00:43<00:00,  6.25it/s][A
+Removed: 376, Left: 99, Current:'Resid Start->A0.2.V'█████████▉| 475/479 [00:44<00:00,  6.22it/s][A
+Removed: 376, Left: 100, Current:'Resid Start->A0.1.Q'█████████▉| 476/479 [00:44<00:00,  6.25it/s][A
+Removed: 376, Left: 101, Current:'Resid Start->A0.1.V'█████████▉| 477/479 [00:44<00:00,  6.23it/s][A
+Removed: 376, Left: 102, Current:'Resid Start->A0.2.K'█████████▉| 478/479 [00:44<00:00,  6.24it/s][A
+Removed: 376, Left: 103, Current:'Resid Start->A0.3.V'██████████| 479/479 [00:44<00:00,  6.28it/s][A
+                                                                                                  [AACDC τ=0.0250000██████████| 1/1 [00:45<00:00, 45.38s/it]ACDC τ=0.0250000██████████| 1/1 [00:45<00:00, 45.38s/it]
+Done running acdc: 
+[blocks.0.attn.hook_result[3], blocks.2.hook_mlp_in, blocks.0.hook_mlp_out, blocks.2.hook_k_input[1], blocks.2.hook_v_input[2], blocks.1.hook_mlp_in, blocks.0.attn.hook_result[2], blocks.1.hook_v_input[1], blocks.1.hook_q_input[0], blocks.2.hook_q_input[2], blocks.2.attn.hook_result[2], blocks.3.hook_q_input[0], blocks.0.hook_mlp_in, blocks.1.hook_k_input[0], blocks.1.hook_k_input[1], blocks.0.attn.hook_result[1], blocks.0.hook_resid_pre, blocks.0.hook_q_input[0], blocks.0.hook_q_input[2], blocks.1.hook_v_input[0], blocks.1.hook_mlp_out, blocks.0.hook_q_input[3], blocks.0.attn.hook_result[0], blocks.1.hook_q_input[1], blocks.2.hook_q_input[1], blocks.3.hook_v_input[0], blocks.2.hook_k_input[2], blocks.2.hook_v_input[1], blocks.0.hook_k_input[1], blocks.3.hook_k_input[0], blocks.0.hook_k_input[3], blocks.1.attn.hook_result[1], blocks.0.hook_v_input[0], blocks.2.hook_mlp_out, blocks.3.hook_resid_post, blocks.2.hook_v_input[3], blocks.3.attn.hook_result[0], blocks.0.hook_k_input[0], blocks.0.hook_v_input[2], blocks.1.attn.hook_result[2], blocks.0.hook_q_input[1], blocks.2.attn.hook_result[1], blocks.1.attn.hook_result[0], blocks.2.hook_k_input[3], blocks.2.attn.hook_result[3], blocks.0.hook_v_input[1], blocks.1.attn.hook_result[3], blocks.0.hook_k_input[2], blocks.0.hook_v_input[3], blocks.3.attn.hook_result[1]] [(blocks.0.attn.hook_result[3], blocks.2.hook_mlp_in), (blocks.0.attn.hook_result[3], blocks.2.hook_v_input[2]), (blocks.0.attn.hook_result[3], blocks.1.hook_v_input[0]), (blocks.0.attn.hook_result[3], blocks.1.hook_q_input[1]), (blocks.0.attn.hook_result[3], blocks.1.hook_v_input[1]), (blocks.0.attn.hook_result[3], blocks.1.hook_k_input[1]), (blocks.0.attn.hook_result[3], blocks.1.hook_q_input[0]), (blocks.0.attn.hook_result[3], blocks.3.hook_q_input[0]), (blocks.0.attn.hook_result[3], blocks.0.hook_mlp_in), (blocks.0.attn.hook_result[3], blocks.3.hook_v_input[0]), (blocks.0.hook_mlp_out, blocks.2.hook_k_input[1]), (blocks.0.hook_mlp_out, blocks.1.hook_mlp_in), (blocks.0.hook_mlp_out, blocks.2.hook_q_input[2]), (blocks.0.hook_mlp_out, blocks.1.hook_k_input[0]), (blocks.0.hook_mlp_out, blocks.1.hook_k_input[1]), (blocks.0.hook_mlp_out, blocks.3.hook_q_input[0]), (blocks.0.hook_mlp_out, blocks.2.hook_k_input[2]), (blocks.0.hook_mlp_out, blocks.2.hook_v_input[2]), (blocks.0.hook_mlp_out, blocks.2.hook_mlp_in), (blocks.0.hook_mlp_out, blocks.3.hook_k_input[0]), (blocks.0.hook_mlp_out, blocks.1.hook_v_input[0]), (blocks.0.hook_mlp_out, blocks.1.hook_q_input[1]), (blocks.0.hook_mlp_out, blocks.1.hook_v_input[1]), (blocks.0.hook_mlp_out, blocks.1.hook_q_input[0]), (blocks.0.attn.hook_result[2], blocks.1.hook_v_input[1]), (blocks.0.attn.hook_result[2], blocks.1.hook_q_input[0]), (blocks.0.attn.hook_result[2], blocks.0.hook_mlp_in), (blocks.0.attn.hook_result[2], blocks.3.hook_q_input[0]), (blocks.0.attn.hook_result[2], blocks.1.hook_mlp_in), (blocks.0.attn.hook_result[2], blocks.2.hook_q_input[1]), (blocks.0.attn.hook_result[2], blocks.2.hook_v_input[2]), (blocks.0.attn.hook_result[2], blocks.3.hook_k_input[0]), (blocks.0.attn.hook_result[2], blocks.1.hook_v_input[0]), (blocks.0.attn.hook_result[2], blocks.3.hook_v_input[0]), (blocks.0.attn.hook_result[2], blocks.1.hook_q_input[1]), (blocks.2.attn.hook_result[2], blocks.3.hook_q_input[0]), (blocks.2.attn.hook_result[2], blocks.3.hook_v_input[0]), (blocks.2.attn.hook_result[2], blocks.3.hook_k_input[0]), (blocks.0.attn.hook_result[1], blocks.1.hook_mlp_in), (blocks.0.attn.hook_result[1], blocks.3.hook_v_input[0]), (blocks.0.attn.hook_result[1], blocks.2.hook_mlp_in), (blocks.0.attn.hook_result[1], blocks.1.hook_k_input[1]), (blocks.0.attn.hook_result[1], blocks.1.hook_v_input[1]), (blocks.0.attn.hook_result[1], blocks.0.hook_mlp_in), (blocks.0.hook_resid_pre, blocks.0.hook_q_input[0]), (blocks.0.hook_resid_pre, blocks.0.hook_q_input[2]), (blocks.0.hook_resid_pre, blocks.0.hook_q_input[3]), (blocks.0.hook_resid_pre, blocks.0.hook_k_input[1]), (blocks.0.hook_resid_pre, blocks.0.hook_k_input[3]), (blocks.0.hook_resid_pre, blocks.0.hook_v_input[0]), (blocks.0.hook_resid_pre, blocks.0.hook_k_input[0]), (blocks.0.hook_resid_pre, blocks.0.hook_v_input[2]), (blocks.0.hook_resid_pre, blocks.0.hook_q_input[1]), (blocks.0.hook_resid_pre, blocks.1.hook_mlp_in), (blocks.0.hook_resid_pre, blocks.3.hook_v_input[0]), (blocks.0.hook_resid_pre, blocks.0.hook_v_input[1]), (blocks.0.hook_resid_pre, blocks.0.hook_mlp_in), (blocks.0.hook_resid_pre, blocks.0.hook_k_input[2]), (blocks.0.hook_resid_pre, blocks.2.hook_mlp_in), (blocks.0.hook_resid_pre, blocks.0.hook_v_input[3]), (blocks.1.hook_mlp_out, blocks.2.hook_k_input[1]), (blocks.1.hook_mlp_out, blocks.2.hook_q_input[1]), (blocks.1.hook_mlp_out, blocks.3.hook_v_input[0]), (blocks.1.hook_mlp_out, blocks.2.hook_v_input[1]), (blocks.1.hook_mlp_out, blocks.3.hook_k_input[0]), (blocks.1.hook_mlp_out, blocks.2.hook_mlp_in), (blocks.1.hook_mlp_out, blocks.2.hook_v_input[3]), (blocks.1.hook_mlp_out, blocks.2.hook_k_input[3]), (blocks.1.hook_mlp_out, blocks.3.hook_q_input[0]), (blocks.0.attn.hook_result[0], blocks.1.hook_v_input[1]), (blocks.0.attn.hook_result[0], blocks.1.hook_q_input[0]), (blocks.0.attn.hook_result[0], blocks.1.hook_mlp_in), (blocks.0.attn.hook_result[0], blocks.2.hook_q_input[1]), (blocks.0.attn.hook_result[0], blocks.1.hook_k_input[1]), (blocks.0.attn.hook_result[0], blocks.3.hook_q_input[0]), (blocks.0.attn.hook_result[0], blocks.2.hook_v_input[2]), (blocks.0.attn.hook_result[0], blocks.0.hook_mlp_in), (blocks.0.attn.hook_result[0], blocks.2.hook_mlp_in), (blocks.0.attn.hook_result[0], blocks.3.hook_k_input[0]), (blocks.0.attn.hook_result[0], blocks.1.hook_v_input[0]), (blocks.0.attn.hook_result[0], blocks.3.hook_v_input[0]), (blocks.0.attn.hook_result[0], blocks.1.hook_q_input[1]), (blocks.1.attn.hook_result[1], blocks.2.hook_q_input[2]), (blocks.1.attn.hook_result[1], blocks.3.hook_q_input[0]), (blocks.1.attn.hook_result[1], blocks.3.hook_resid_post), (blocks.1.attn.hook_result[1], blocks.3.hook_v_input[0]), (blocks.2.hook_mlp_out, blocks.3.hook_resid_post), (blocks.2.hook_mlp_out, blocks.3.hook_q_input[0]), (blocks.2.hook_mlp_out, blocks.3.hook_k_input[0]), (blocks.2.hook_mlp_out, blocks.3.hook_v_input[0]), (blocks.3.attn.hook_result[0], blocks.3.hook_resid_post), (blocks.1.attn.hook_result[2], blocks.2.hook_mlp_in), (blocks.2.attn.hook_result[1], blocks.2.hook_mlp_in), (blocks.2.attn.hook_result[1], blocks.3.hook_v_input[0]), (blocks.2.attn.hook_result[1], blocks.3.hook_k_input[0]), (blocks.1.attn.hook_result[0], blocks.1.hook_mlp_in), (blocks.1.attn.hook_result[0], blocks.2.hook_q_input[1]), (blocks.1.attn.hook_result[0], blocks.2.hook_mlp_in), (blocks.1.attn.hook_result[0], blocks.3.hook_k_input[0]), (blocks.2.attn.hook_result[3], blocks.2.hook_mlp_in), (blocks.1.attn.hook_result[3], blocks.3.hook_q_input[0]), (blocks.1.attn.hook_result[3], blocks.2.hook_mlp_in), (blocks.3.attn.hook_result[1], blocks.3.hook_resid_post)]
+hl_ll_corr: {TracrHLNode(name: blocks.0.mlp.hook_post,
+ label: sequence_map_6,
+ classes: 0,
+ index: [:]
+): {LLNode(name='blocks.0.mlp.hook_post', index=[:], subspace=None)}, TracrHLNode(name: blocks.1.mlp.hook_post,
+ label: selector_width_4_selector_width_attn_output,
+ classes: 0,
+ index: [:]
+): {LLNode(name='blocks.1.mlp.hook_post', index=[:], subspace=None)}, TracrHLNode(name: blocks.1.attn.hook_result,
+ label: selector_width_4_selector_width_attn_output,
+ classes: 0,
+ index: [:, :, 0, :]
+): {LLNode(name='blocks.1.attn.hook_result', index=[:, :, 0, :], subspace=None)}, TracrHLNode(name: blocks.1.mlp.hook_post,
+ label: selector_width_4,
+ classes: 0,
+ index: [:]
+): {LLNode(name='blocks.1.mlp.hook_post', index=[:], subspace=None)}, TracrHLNode(name: blocks.2.mlp.hook_post,
+ label: sequence_map_3,
+ classes: 0,
+ index: [:]
+): {LLNode(name='blocks.2.mlp.hook_post', index=[:], subspace=None)}, TracrHLNode(name: blocks.3.attn.hook_result,
+ label: unique_tokens_1,
+ classes: 0,
+ index: [:, :, 0, :]
+): {LLNode(name='blocks.3.attn.hook_result', index=[:, :, 0, :], subspace=None)}}
+Calculating FPR and TPR for threshold 0.025
+
+Summary:
+ - Nodes TP rate: 1.0
+ - Nodes FP rate: 0.7333333333333333
+ - Edges TP rate: 1.0
+ - Edges FP rate: 0.2777777777777778
+Saved result to /Users/alina/columbia_research/causal_mech_interp/eval_main16/results/acdc/case_21/t_0.025/acdc/21/interp_bench/threshold_0.025/result.txt and /Users/alina/columbia_research/causal_mech_interp/eval_main16/results/acdc/case_21/t_0.025/acdc/21/interp_bench/threshold_0.025/result.pkl

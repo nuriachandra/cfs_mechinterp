@@ -1,0 +1,23 @@
+usage: main.py run acdc [-h] [-i INDICES] [-o OUTPUT_DIR] [-d DEVICE]
+                        [--seed SEED] [-w SIIT_WEIGHTS] [--tracr] [--natural]
+                        [--interp-bench] [--load-from-wandb]
+                        [--load-wandb-project LOAD_WANDB_PROJECT]
+                        [--load-wandb-name LOAD_WANDB_NAME] [--same-size]
+                        [-t THRESHOLD] [--data-size DATA_SIZE] [--next-token]
+                        [--use-pos-embed] [--indices-mode INDICES_MODE]
+                        [--names-mode NAMES_MODE]
+                        [--torch-num-threads TORCH_NUM_THREADS]
+                        [--max-num-epochs MAX_NUM_EPOCHS] [--single-step]
+                        [--abs-value-threshold]
+                        [--first-cache-cpu FIRST_CACHE_CPU]
+                        [--second-cache-cpu SECOND_CACHE_CPU]
+                        [--zero-ablation] [-wandb]
+                        [--wandb-entity-name WANDB_ENTITY_NAME]
+                        [--wandb-group-name WANDB_GROUP_NAME]
+                        [--wandb-project-name WANDB_PROJECT_NAME]
+                        [--wandb-run-name WANDB_RUN_NAME]
+                        [--wandb-dir WANDB_DIR] [--wandb-mode WANDB_MODE]
+main.py run acdc: error: argument -t/--threshold: expected one argument
+real 2.82
+user 3.32
+sys 0.36

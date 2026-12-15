@@ -1,0 +1,166 @@
+{
+ "case": "make_sorting",
+ "task": "classification",
+ "mode": "exact",
+ "pairing": "index",
+ "n_pairs": 1000,
+ "players": [
+  "L0H0",
+  "MLP0",
+  "L1H0",
+  "MLP1",
+  "L2H0",
+  "MLP2"
+ ],
+ "gt_components": [
+  "L1H0",
+  "L2H0",
+  "MLP0",
+  "MLP1"
+ ],
+ "gt_constant_components": [],
+ "gt_ops": {
+  "MLP0": [
+   [
+    "unique_keys_82",
+    "SequenceMap"
+   ]
+  ],
+  "L1H0": [
+   [
+    "sorted_position_80",
+    "SelectorWidth"
+   ]
+  ],
+  "MLP1": [
+   [
+    "sorted_position_80",
+    "SelectorWidth"
+   ]
+  ],
+  "L2H0": [
+   [
+    "sorted_sequence_78",
+    "Aggregate"
+   ]
+  ]
+ },
+ "gt_edges": [
+  [
+   "L1H0",
+   "MLP1"
+  ],
+  [
+   "L2H0",
+   "output"
+  ],
+  [
+   "MLP0",
+   "L1H0"
+  ],
+  [
+   "MLP1",
+   "L2H0"
+  ],
+  [
+   "embed",
+   "L2H0"
+  ],
+  [
+   "embed",
+   "MLP0"
+  ],
+  [
+   "pos_embed",
+   "L2H0"
+  ],
+  [
+   "pos_embed",
+   "MLP0"
+  ]
+ ],
+ "no_op_components": [
+  "L0H0",
+  "MLP2"
+ ],
+ "phi": [
+  4.844535313892909e-20,
+  0.029262074649333954,
+  0.029262074649333954,
+  0.029262074649333954,
+  0.01688374266773462,
+  2.8696983108574006e-19
+ ],
+ "phi_ci95": [
+  [
+   4.812248453841937e-23,
+   0.028980976083385755,
+   0.028980976083385755,
+   0.028980976083385755,
+   0.015208923426899128,
+   -1.8044349244403507e-18
+  ],
+  [
+   1.051084811441373e-19,
+   0.029560991203947923,
+   0.029560991203947923,
+   0.029560991203947923,
+   0.018497914948686956,
+   2.3103588121245556e-18
+  ]
+ ],
+ "share": [
+  4.628390999376285e-19,
+  0.27956514743871697,
+  0.27956514743871697,
+  0.27956514743871697,
+  0.16130455768384908,
+  2.7416635388760687e-18
+ ],
+ "v_all": 0.10466996661573648,
+ "singleton_values": {
+  "L0H0": 0.0,
+  "MLP0": 0.11704829859733581,
+  "L1H0": 0.11704829859733581,
+  "MLP1": 0.11704829859733581,
+  "L2H0": 0.10466996661573648,
+  "MLP2": 0.0
+ },
+ "share_threshold": 0.03,
+ "predicted_nodes": [
+  "L1H0",
+  "L2H0",
+  "MLP0",
+  "MLP1"
+ ],
+ "confusion": {
+  "TP": 4,
+  "FP": 0,
+  "FN": 0,
+  "TN": 2,
+  "precision": 1.0,
+  "recall": 1.0,
+  "FPR": 0.0,
+  "accuracy": 1.0
+ },
+ "confusion_observable_gt": {
+  "TP": 4,
+  "FP": 0,
+  "FN": 0,
+  "TN": 2,
+  "precision": 1.0,
+  "recall": 1.0,
+  "FPR": 0.0,
+  "accuracy": 1.0
+ },
+ "node_auroc": 1.0,
+ "node_auroc_observable_gt": 1.0,
+ "top_k_equals_gt": true,
+ "top_k": [
+  "L1H0",
+  "L2H0",
+  "MLP0",
+  "MLP1"
+ ],
+ "runtime_s": 3.8
+}

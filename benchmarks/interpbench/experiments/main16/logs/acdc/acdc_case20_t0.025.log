@@ -1,0 +1,39 @@
+
+Running acdc on /Users/alina/columbia_research/causal_mech_interp/InterpBench/circuits-benchmark/circuits_benchmark/benchmark/cases/case_20.py
+Running ACDC evaluation for case 20 (interp_bench)
+Output directory: /Users/alina/columbia_research/causal_mech_interp/eval_main16/results/acdc/case_20/t_0.025/acdc/20/interp_bench/threshold_0.025
+Moving model to device:  cpu
+          | 0/1 [00:00<?, ?it/s]ACDC τ=0.0250000          | 0/1 [00:00<?, ?it/s]
+          | 0/110 [00:00<?, ?it/s][A
+Removed: 6, Left: 1, Current:'Resid Start->Resid End'▋         | 7/110 [00:00<00:01, 67.57it/s][A
+Removed: 11, Left: 3, Current:'A0.3->MLP 1'█▎        | 14/110 [00:00<00:01, 66.01it/s]         [A
+Removed: 17, Left: 4, Current:'A1.2->MLP 1'█▉        | 21/110 [00:00<00:01, 67.46it/s][A
+Removed: 24, Left: 4, Current:'A0.0->A1.0.Q'██▌       | 28/110 [00:00<00:01, 66.95it/s][A
+Removed: 31, Left: 4, Current:'Resid Start->A1.2.K'███▏      | 35/110 [00:00<00:01, 66.60it/s][A
+Removed: 38, Left: 4, Current:'A0.1->A1.3.K'███▊      | 42/110 [00:00<00:01, 63.81it/s]       [A
+Removed: 45, Left: 4, Current:'A0.0->A1.2.K'████▍     | 49/110 [00:00<00:00, 64.05it/s][A
+Removed: 52, Left: 4, Current:'A0.2->A1.3.Q'█████     | 56/110 [00:00<00:00, 63.78it/s][A
+Removed: 59, Left: 4, Current:'A0.2->A1.0.Q'█████▋    | 63/110 [00:00<00:00, 62.76it/s][A
+Removed: 66, Left: 4, Current:'MLP 0->A1.1.K'██████▎   | 70/110 [00:01<00:00, 61.76it/s][A
+Removed: 73, Left: 4, Current:'A0.1->A1.1.Q'███████   | 77/110 [00:01<00:00, 62.65it/s] [A
+Removed: 80, Left: 4, Current:'MLP 0->A1.3.Q'███████▋  | 84/110 [00:01<00:00, 63.34it/s][A
+Removed: 87, Left: 4, Current:'A0.3->A1.2.K'████████▎ | 91/110 [00:01<00:00, 63.68it/s] [A
+Removed: 92, Left: 6, Current:'A0.0->MLP 0'████████▉ | 98/110 [00:01<00:00, 54.00it/s] [A
+Removed: 95, Left: 9, Current:'Resid Start->A0.3.K'█████████▍| 104/110 [00:01<00:00, 47.25it/s][A
+Removed: 100, Left: 10, Current:'Resid Start->A0.2.K'██████████| 110/110 [00:01<00:00, 42.42it/s][A
+                                                                                                 [AACDC τ=0.0250000██████████| 1/1 [00:02<00:00,  2.03s/it]ACDC τ=0.0250000██████████| 1/1 [00:02<00:00,  2.03s/it]
+Done running acdc: 
+[blocks.0.hook_resid_pre, blocks.0.hook_q_input[1], blocks.0.hook_q_input[0], blocks.0.hook_mlp_out, blocks.1.hook_mlp_in, blocks.0.attn.hook_result[1], blocks.0.hook_mlp_in, blocks.0.hook_q_input[3], blocks.1.hook_resid_post, blocks.0.attn.hook_result[3], blocks.1.hook_mlp_out, blocks.0.attn.hook_result[0]] [(blocks.0.hook_resid_pre, blocks.0.hook_q_input[1]), (blocks.0.hook_resid_pre, blocks.0.hook_q_input[0]), (blocks.0.hook_resid_pre, blocks.0.hook_q_input[3]), (blocks.0.hook_mlp_out, blocks.1.hook_mlp_in), (blocks.0.hook_mlp_out, blocks.1.hook_resid_post), (blocks.0.attn.hook_result[1], blocks.0.hook_mlp_in), (blocks.0.attn.hook_result[3], blocks.0.hook_mlp_in), (blocks.1.hook_mlp_out, blocks.1.hook_resid_post), (blocks.0.attn.hook_result[0], blocks.0.hook_mlp_in)]
+hl_ll_corr: {TracrHLNode(name: blocks.0.mlp.hook_post,
+ label: map_1,
+ classes: 0,
+ index: [:]
+): {LLNode(name='blocks.0.mlp.hook_post', index=[:], subspace=None)}}
+Calculating FPR and TPR for threshold 0.025
+
+Summary:
+ - Nodes TP rate: 1.0
+ - Nodes FP rate: 0.4444444444444444
+ - Edges TP rate: 0.5
+ - Edges FP rate: 0.1568627450980392
+Saved result to /Users/alina/columbia_research/causal_mech_interp/eval_main16/results/acdc/case_20/t_0.025/acdc/20/interp_bench/threshold_0.025/result.txt and /Users/alina/columbia_research/causal_mech_interp/eval_main16/results/acdc/case_20/t_0.025/acdc/20/interp_bench/threshold_0.025/result.pkl

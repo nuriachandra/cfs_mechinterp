@@ -1,0 +1,28 @@
+
+Running acdc on /Users/alina/columbia_research/causal_mech_interp/InterpBench/circuits-benchmark/circuits_benchmark/benchmark/cases/case_8.py
+Running ACDC evaluation for case 8 (interp_bench)
+Output directory: /Users/alina/columbia_research/causal_mech_interp/eval_main16/results/acdc/case_8/t_100.0/acdc/8/interp_bench/threshold_100.0
+Moving model to device:  cpu
+          | 0/1 [00:00<?, ?it/s]ACDC τ=100.0000000          | 0/1 [00:00<?, ?it/s]
+          | 0/110 [00:00<?, ?it/s][A
+Removed: 18, Left: 2, Current:'Resid Start->MLP 1'█▊        | 20/110 [00:00<00:00, 198.65it/s][A
+Removed: 39, Left: 2, Current:'A0.0->A1.3.Q'███▋      | 41/110 [00:00<00:00, 203.08it/s]      [A
+Removed: 61, Left: 2, Current:'A0.1->A1.2.V'█████▋    | 63/110 [00:00<00:00, 210.60it/s][A
+Removed: 83, Left: 2, Current:'A0.0->A1.0.V'███████▋  | 85/110 [00:00<00:00, 211.46it/s][A
+Removed: 104, Left: 3, Current:'Resid Start->A0.0.V'█████████▋| 107/110 [00:00<00:00, 190.21it/s][A
+                                                                                                 [AACDC τ=100.0000000██████████| 1/1 [00:00<00:00,  1.66it/s]ACDC τ=100.0000000██████████| 1/1 [00:00<00:00,  1.66it/s]
+Done running acdc: 
+[blocks.0.hook_mlp_out, blocks.1.hook_resid_post, blocks.0.hook_resid_pre, blocks.0.hook_mlp_in] [(blocks.0.hook_mlp_out, blocks.1.hook_resid_post), (blocks.0.hook_resid_pre, blocks.0.hook_mlp_in)]
+hl_ll_corr: {TracrHLNode(name: blocks.0.mlp.hook_post,
+ label: map_1,
+ classes: 0,
+ index: [:]
+): {LLNode(name='blocks.0.mlp.hook_post', index=[:], subspace=None)}}
+Calculating FPR and TPR for threshold 100.0
+
+Summary:
+ - Nodes TP rate: 1.0
+ - Nodes FP rate: 0.0
+ - Edges TP rate: 1.0
+ - Edges FP rate: 0.0
+Saved result to /Users/alina/columbia_research/causal_mech_interp/eval_main16/results/acdc/case_8/t_100.0/acdc/8/interp_bench/threshold_100.0/result.txt and /Users/alina/columbia_research/causal_mech_interp/eval_main16/results/acdc/case_8/t_100.0/acdc/8/interp_bench/threshold_100.0/result.pkl

@@ -1,0 +1,65 @@
+
+Running acdc on /Users/alina/columbia_research/causal_mech_interp/InterpBench/circuits-benchmark/circuits_benchmark/benchmark/cases/case_19.py
+Running ACDC evaluation for case 19 (interp_bench)
+Output directory: /Users/alina/columbia_research/causal_mech_interp/eval_main16/results/acdc/case_19/t_0.0001/acdc/19/interp_bench/threshold_0.0001
+Moving model to device:  cpu
+          | 0/1 [00:00<?, ?it/s]ACDC τ=0.0001000          | 0/1 [00:00<?, ?it/s]
+          | 0/110 [00:00<?, ?it/s][A
+Removed: 0, Left: 3, Current:'Resid Start->Resid End'▎         | 3/110 [00:00<00:05, 21.37it/s][A
+Removed: 2, Left: 4, Current:'A0.0->Resid End'▌         | 6/110 [00:00<00:04, 22.02it/s]       [A
+Removed: 5, Left: 4, Current:'A0.3->Resid End'▊         | 9/110 [00:00<00:04, 20.98it/s][A
+Removed: 7, Left: 5, Current:'A0.1->MLP 1'█         | 12/110 [00:00<00:04, 20.83it/s]   [A
+Removed: 10, Left: 5, Current:'MLP 0->MLP 1'█▎        | 15/110 [00:00<00:04, 20.06it/s][A
+Removed: 13, Left: 5, Current:'A1.0->MLP 1'█▋        | 18/110 [00:00<00:04, 20.07it/s] [A
+Removed: 16, Left: 5, Current:'A1.2->MLP 1'█▉        | 21/110 [00:01<00:04, 20.84it/s][A
+Removed: 19, Left: 5, Current:'A0.0->A1.3.K'██▏       | 24/110 [00:01<00:04, 21.38it/s][A
+Removed: 22, Left: 5, Current:'A0.2->A1.1.V'██▍       | 27/110 [00:01<00:04, 19.78it/s][A
+Removed: 25, Left: 5, Current:'A0.2->A1.3.K'██▋       | 30/110 [00:01<00:03, 20.14it/s][A
+Removed: 27, Left: 6, Current:'A0.0->A1.3.V'███       | 33/110 [00:01<00:03, 20.21it/s][A
+Removed: 29, Left: 7, Current:'A0.1->A1.2.V'███▎      | 36/110 [00:01<00:03, 20.29it/s][A
+Removed: 30, Left: 9, Current:'A0.0->A1.2.V'███▌      | 39/110 [00:01<00:03, 20.73it/s][A
+Removed: 33, Left: 9, Current:'A0.2->A1.1.K'███▊      | 42/110 [00:02<00:03, 21.37it/s][A
+Removed: 35, Left: 10, Current:'Resid Start->A1.0.K'████      | 45/110 [00:02<00:02, 21.80it/s][A
+Removed: 38, Left: 10, Current:'Resid Start->A1.1.Q'████▎     | 48/110 [00:02<00:02, 22.50it/s][A
+Removed: 41, Left: 10, Current:'A0.3->A1.3.K'████▋     | 51/110 [00:02<00:02, 22.90it/s]       [A
+Removed: 44, Left: 10, Current:'MLP 0->A1.1.K'████▉     | 54/110 [00:02<00:02, 23.11it/s][A
+Removed: 47, Left: 10, Current:'A0.0->A1.1.Q'█████▏    | 57/110 [00:02<00:02, 22.87it/s] [A
+Removed: 50, Left: 10, Current:'A0.1->A1.2.Q'█████▍    | 60/110 [00:02<00:02, 22.86it/s][A
+Removed: 53, Left: 10, Current:'MLP 0->A1.3.K'█████▋    | 63/110 [00:02<00:02, 23.18it/s][A
+Removed: 56, Left: 10, Current:'A0.1->A1.1.Q'██████    | 66/110 [00:03<00:01, 23.17it/s] [A
+Removed: 59, Left: 10, Current:'A0.0->A1.0.K'██████▎   | 69/110 [00:03<00:01, 23.47it/s][A
+Removed: 62, Left: 10, Current:'A0.1->A1.0.Q'██████▌   | 72/110 [00:03<00:01, 23.64it/s][A
+Removed: 65, Left: 10, Current:'Resid Start->A1.2.K'██████▊   | 75/110 [00:03<00:01, 24.54it/s][A
+Removed: 68, Left: 10, Current:'A0.0->A1.0.Q'███████   | 78/110 [00:03<00:01, 24.39it/s]       [A
+Removed: 71, Left: 10, Current:'A0.3->A1.3.Q'███████▎  | 81/110 [00:03<00:01, 24.50it/s][A
+Removed: 74, Left: 10, Current:'Resid Start->A1.2.V'███████▋  | 84/110 [00:03<00:01, 24.12it/s][A
+Removed: 77, Left: 10, Current:'A0.3->A1.0.K'███████▉  | 87/110 [00:03<00:00, 24.22it/s]       [A
+Removed: 80, Left: 10, Current:'A0.1->A1.1.V'████████▏ | 90/110 [00:04<00:00, 24.06it/s][A
+Removed: 83, Left: 10, Current:'A0.3->A1.1.Q'████████▍ | 93/110 [00:04<00:00, 23.92it/s][A
+Removed: 85, Left: 11, Current:'Resid Start->MLP 0'████████▋ | 96/110 [00:04<00:00, 18.75it/s][A
+Removed: 85, Left: 14, Current:'Resid Start->A0.1.Q'█████████ | 99/110 [00:04<00:00, 15.73it/s][A
+Removed: 85, Left: 16, Current:'Resid Start->A0.1.V'█████████▏| 101/110 [00:04<00:00, 14.51it/s][A
+Removed: 85, Left: 18, Current:'Resid Start->A0.2.Q'█████████▎| 103/110 [00:05<00:00, 13.79it/s][A
+Removed: 86, Left: 19, Current:'Resid Start->A0.0.V'█████████▌| 105/110 [00:05<00:00, 13.13it/s][A
+Removed: 86, Left: 21, Current:'Resid Start->A0.3.Q'█████████▋| 107/110 [00:05<00:00, 12.55it/s][A
+Removed: 88, Left: 21, Current:'Resid Start->A0.3.K'█████████▉| 109/110 [00:05<00:00, 12.39it/s][A
+                                                                                                [AACDC τ=0.0001000██████████| 1/1 [00:05<00:00,  5.91s/it]ACDC τ=0.0001000██████████| 1/1 [00:05<00:00,  5.91s/it]
+Done running acdc: 
+[blocks.1.attn.hook_result[0], blocks.1.hook_resid_post, blocks.0.hook_mlp_out, blocks.0.hook_resid_pre, blocks.0.hook_q_input[1], blocks.1.hook_q_input[2], blocks.0.attn.hook_result[2], blocks.0.hook_mlp_in, blocks.1.hook_k_input[0], blocks.1.hook_v_input[0], blocks.0.hook_v_input[2], blocks.1.hook_q_input[1], blocks.1.attn.hook_result[2], blocks.1.hook_q_input[0], blocks.0.hook_v_input[1], blocks.0.hook_k_input[0], blocks.0.hook_q_input[2], blocks.0.hook_v_input[0], blocks.0.hook_q_input[0], blocks.0.attn.hook_result[0], blocks.1.attn.hook_result[1], blocks.0.attn.hook_result[1], blocks.0.hook_k_input[1]] [(blocks.1.attn.hook_result[0], blocks.1.hook_resid_post), (blocks.0.hook_mlp_out, blocks.1.hook_resid_post), (blocks.0.hook_mlp_out, blocks.1.hook_q_input[2]), (blocks.0.hook_mlp_out, blocks.1.hook_k_input[0]), (blocks.0.hook_mlp_out, blocks.1.hook_v_input[0]), (blocks.0.hook_mlp_out, blocks.1.hook_q_input[1]), (blocks.0.hook_mlp_out, blocks.1.hook_q_input[0]), (blocks.0.hook_resid_pre, blocks.0.hook_q_input[1]), (blocks.0.hook_resid_pre, blocks.0.hook_v_input[2]), (blocks.0.hook_resid_pre, blocks.0.hook_v_input[1]), (blocks.0.hook_resid_pre, blocks.0.hook_k_input[0]), (blocks.0.hook_resid_pre, blocks.0.hook_mlp_in), (blocks.0.hook_resid_pre, blocks.0.hook_q_input[2]), (blocks.0.hook_resid_pre, blocks.0.hook_v_input[0]), (blocks.0.hook_resid_pre, blocks.0.hook_q_input[0]), (blocks.0.hook_resid_pre, blocks.0.hook_k_input[1]), (blocks.0.attn.hook_result[2], blocks.0.hook_mlp_in), (blocks.1.attn.hook_result[2], blocks.1.hook_resid_post), (blocks.0.attn.hook_result[0], blocks.0.hook_mlp_in), (blocks.1.attn.hook_result[1], blocks.1.hook_resid_post), (blocks.0.attn.hook_result[1], blocks.0.hook_mlp_in)]
+hl_ll_corr: {TracrHLNode(name: blocks.0.attn.hook_result,
+ label: shift_by(1)_2,
+ classes: 0,
+ index: [:, :, 0, :]
+): {LLNode(name='blocks.0.attn.hook_result', index=[:, :, 0, :], subspace=None)}, TracrHLNode(name: blocks.0.mlp.hook_post,
+ label: sequential_duplicate_removal_1,
+ classes: 0,
+ index: [:]
+): {LLNode(name='blocks.0.mlp.hook_post', index=[:], subspace=None)}}
+Calculating FPR and TPR for threshold 0.0001
+
+Summary:
+ - Nodes TP rate: 1.0
+ - Nodes FP rate: 0.625
+ - Edges TP rate: 1.0
+ - Edges FP rate: 0.22
+Saved result to /Users/alina/columbia_research/causal_mech_interp/eval_main16/results/acdc/case_19/t_0.0001/acdc/19/interp_bench/threshold_0.0001/result.txt and /Users/alina/columbia_research/causal_mech_interp/eval_main16/results/acdc/case_19/t_0.0001/acdc/19/interp_bench/threshold_0.0001/result.pkl

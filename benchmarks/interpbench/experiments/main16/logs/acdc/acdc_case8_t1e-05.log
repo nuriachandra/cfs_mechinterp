@@ -1,0 +1,27 @@
+
+Running acdc on /Users/alina/columbia_research/causal_mech_interp/InterpBench/circuits-benchmark/circuits_benchmark/benchmark/cases/case_8.py
+Running ACDC evaluation for case 8 (interp_bench)
+Output directory: /Users/alina/columbia_research/causal_mech_interp/eval_main16/results/acdc/case_8/t_1e-05/acdc/8/interp_bench/threshold_1e-05
+Moving model to device:  cpu
+          | 0/1 [00:00<?, ?it/s]ACDC τ=0.0000100          | 0/1 [00:00<?, ?it/s]
+          | 0/110 [00:00<?, ?it/s][A
+Removed: 11, Left: 14, Current:'A0.2->A1.1.V'██▎       | 25/110 [00:00<00:00, 241.89it/s][A
+Removed: 32, Left: 18, Current:'A0.0->A1.2.V'████▌     | 50/110 [00:00<00:00, 233.16it/s][A
+Removed: 51, Left: 23, Current:'A0.3->A1.1.Q'██████▋   | 74/110 [00:00<00:00, 228.64it/s][A
+Removed: 68, Left: 29, Current:'A0.2->MLP 0'████████▊ | 97/110 [00:00<00:00, 215.05it/s] [A
+                                                                                        [AACDC τ=0.0000100██████████| 1/1 [00:00<00:00,  1.70it/s]ACDC τ=0.0000100██████████| 1/1 [00:00<00:00,  1.70it/s]
+Done running acdc: 
+[blocks.0.hook_resid_pre, blocks.0.hook_q_input[0], blocks.0.hook_k_input[2], blocks.0.hook_mlp_out, blocks.1.hook_resid_post, blocks.1.attn.hook_result[0], blocks.1.hook_q_input[3], blocks.1.hook_k_input[0], blocks.0.attn.hook_result[2], blocks.1.hook_k_input[1], blocks.1.hook_mlp_out, blocks.0.hook_v_input[2], blocks.1.hook_v_input[0], blocks.0.hook_k_input[0], blocks.0.attn.hook_result[3], blocks.0.hook_mlp_in, blocks.0.hook_q_input[3], blocks.1.attn.hook_result[3], blocks.1.hook_mlp_in, blocks.0.hook_q_input[2], blocks.1.hook_v_input[3], blocks.1.attn.hook_result[1], blocks.1.hook_k_input[3], blocks.0.attn.hook_result[0], blocks.1.hook_v_input[1], blocks.0.hook_v_input[0]] [(blocks.0.hook_resid_pre, blocks.0.hook_q_input[0]), (blocks.0.hook_resid_pre, blocks.0.hook_k_input[2]), (blocks.0.hook_resid_pre, blocks.1.hook_q_input[3]), (blocks.0.hook_resid_pre, blocks.0.hook_v_input[2]), (blocks.0.hook_resid_pre, blocks.0.hook_k_input[0]), (blocks.0.hook_resid_pre, blocks.0.hook_q_input[3]), (blocks.0.hook_resid_pre, blocks.0.hook_mlp_in), (blocks.0.hook_resid_pre, blocks.0.hook_q_input[2]), (blocks.0.hook_resid_pre, blocks.1.hook_mlp_in), (blocks.0.hook_resid_pre, blocks.0.hook_v_input[0]), (blocks.0.hook_resid_pre, blocks.1.hook_resid_post), (blocks.0.hook_mlp_out, blocks.1.hook_resid_post), (blocks.0.hook_mlp_out, blocks.1.hook_k_input[0]), (blocks.0.hook_mlp_out, blocks.1.hook_q_input[3]), (blocks.0.hook_mlp_out, blocks.1.hook_k_input[1]), (blocks.0.hook_mlp_out, blocks.1.hook_v_input[3]), (blocks.0.hook_mlp_out, blocks.1.hook_k_input[3]), (blocks.0.hook_mlp_out, blocks.1.hook_v_input[1]), (blocks.0.hook_mlp_out, blocks.1.hook_v_input[0]), (blocks.0.hook_mlp_out, blocks.1.hook_mlp_in), (blocks.1.attn.hook_result[0], blocks.1.hook_resid_post), (blocks.1.attn.hook_result[0], blocks.1.hook_mlp_in), (blocks.0.attn.hook_result[2], blocks.1.hook_q_input[3]), (blocks.0.attn.hook_result[2], blocks.1.hook_k_input[1]), (blocks.0.attn.hook_result[2], blocks.1.hook_v_input[0]), (blocks.0.attn.hook_result[2], blocks.1.hook_mlp_in), (blocks.0.attn.hook_result[2], blocks.1.hook_resid_post), (blocks.0.attn.hook_result[2], blocks.0.hook_mlp_in), (blocks.1.hook_mlp_out, blocks.1.hook_resid_post), (blocks.0.attn.hook_result[3], blocks.0.hook_mlp_in), (blocks.1.attn.hook_result[3], blocks.1.hook_mlp_in), (blocks.1.attn.hook_result[3], blocks.1.hook_resid_post), (blocks.1.attn.hook_result[1], blocks.1.hook_mlp_in), (blocks.1.attn.hook_result[1], blocks.1.hook_resid_post), (blocks.0.attn.hook_result[0], blocks.0.hook_mlp_in), (blocks.0.attn.hook_result[0], blocks.1.hook_q_input[3])]
+hl_ll_corr: {TracrHLNode(name: blocks.0.mlp.hook_post,
+ label: map_1,
+ classes: 0,
+ index: [:]
+): {LLNode(name='blocks.0.mlp.hook_post', index=[:], subspace=None)}}
+Calculating FPR and TPR for threshold 1e-05
+
+Summary:
+ - Nodes TP rate: 1.0
+ - Nodes FP rate: 0.7777777777777778
+ - Edges TP rate: 1.0
+ - Edges FP rate: 0.49019607843137253
+Saved result to /Users/alina/columbia_research/causal_mech_interp/eval_main16/results/acdc/case_8/t_1e-05/acdc/8/interp_bench/threshold_1e-05/result.txt and /Users/alina/columbia_research/causal_mech_interp/eval_main16/results/acdc/case_8/t_1e-05/acdc/8/interp_bench/threshold_1e-05/result.pkl

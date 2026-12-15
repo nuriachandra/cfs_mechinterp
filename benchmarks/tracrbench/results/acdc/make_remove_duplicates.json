@@ -1,0 +1,513 @@
+{
+ "case": "make_remove_duplicates",
+ "task": "classification",
+ "metric": "kl_div",
+ "n_pairs": 1000,
+ "seed": 1234,
+ "players": [
+  "L0H0",
+  "MLP0",
+  "L1H0",
+  "MLP1",
+  "L2H0",
+  "MLP2",
+  "L3H0",
+  "MLP3"
+ ],
+ "gt_components": [
+  "L0H0",
+  "MLP0",
+  "MLP1",
+  "MLP2",
+  "MLP3"
+ ],
+ "gt_constant_components": [],
+ "gt_edges": [
+  [
+   "L0H0",
+   "MLP0"
+  ],
+  [
+   "MLP0",
+   "MLP1"
+  ],
+  [
+   "MLP1",
+   "MLP2"
+  ],
+  [
+   "MLP2",
+   "MLP3"
+  ],
+  [
+   "MLP3",
+   "output"
+  ],
+  [
+   "embed",
+   "L0H0"
+  ],
+  [
+   "embed",
+   "MLP3"
+  ],
+  [
+   "pos_embed",
+   "MLP0"
+  ]
+ ],
+ "no_op_components": [
+  "L1H0",
+  "L2H0",
+  "L3H0"
+ ],
+ "thresholds": [
+  {
+   "threshold": 0.0,
+   "predicted_nodes": [
+    "L0H0",
+    "L1H0",
+    "L2H0",
+    "L3H0",
+    "MLP0",
+    "MLP1",
+    "MLP2",
+    "MLP3"
+   ],
+   "confusion": {
+    "TP": 5,
+    "FP": 3,
+    "FN": 0,
+    "TN": 0,
+    "precision": 0.625,
+    "recall": 1.0,
+    "FPR": 1.0,
+    "accuracy": 0.625
+   },
+   "confusion_observable_gt": {
+    "TP": 5,
+    "FP": 3,
+    "FN": 0,
+    "TN": 0,
+    "precision": 0.625,
+    "recall": 1.0,
+    "FPR": 1.0,
+    "accuracy": 0.625
+   },
+   "runtime_s": 2.44
+  },
+  {
+   "threshold": 1e-05,
+   "predicted_nodes": [
+    "L0H0",
+    "MLP0",
+    "MLP1",
+    "MLP2",
+    "MLP3"
+   ],
+   "confusion": {
+    "TP": 5,
+    "FP": 0,
+    "FN": 0,
+    "TN": 3,
+    "precision": 1.0,
+    "recall": 1.0,
+    "FPR": 0.0,
+    "accuracy": 1.0
+   },
+   "confusion_observable_gt": {
+    "TP": 5,
+    "FP": 0,
+    "FN": 0,
+    "TN": 3,
+    "precision": 1.0,
+    "recall": 1.0,
+    "FPR": 0.0,
+    "accuracy": 1.0
+   },
+   "runtime_s": 2.51
+  },
+  {
+   "threshold": 0.0001,
+   "predicted_nodes": [
+    "L0H0",
+    "MLP0",
+    "MLP1",
+    "MLP2",
+    "MLP3"
+   ],
+   "confusion": {
+    "TP": 5,
+    "FP": 0,
+    "FN": 0,
+    "TN": 3,
+    "precision": 1.0,
+    "recall": 1.0,
+    "FPR": 0.0,
+    "accuracy": 1.0
+   },
+   "confusion_observable_gt": {
+    "TP": 5,
+    "FP": 0,
+    "FN": 0,
+    "TN": 3,
+    "precision": 1.0,
+    "recall": 1.0,
+    "FPR": 0.0,
+    "accuracy": 1.0
+   },
+   "runtime_s": 2.58
+  },
+  {
+   "threshold": 0.001,
+   "predicted_nodes": [
+    "L0H0",
+    "MLP0",
+    "MLP1",
+    "MLP2",
+    "MLP3"
+   ],
+   "confusion": {
+    "TP": 5,
+    "FP": 0,
+    "FN": 0,
+    "TN": 3,
+    "precision": 1.0,
+    "recall": 1.0,
+    "FPR": 0.0,
+    "accuracy": 1.0
+   },
+   "confusion_observable_gt": {
+    "TP": 5,
+    "FP": 0,
+    "FN": 0,
+    "TN": 3,
+    "precision": 1.0,
+    "recall": 1.0,
+    "FPR": 0.0,
+    "accuracy": 1.0
+   },
+   "runtime_s": 2.89
+  },
+  {
+   "threshold": 0.01,
+   "predicted_nodes": [
+    "L0H0",
+    "MLP0",
+    "MLP1",
+    "MLP2",
+    "MLP3"
+   ],
+   "confusion": {
+    "TP": 5,
+    "FP": 0,
+    "FN": 0,
+    "TN": 3,
+    "precision": 1.0,
+    "recall": 1.0,
+    "FPR": 0.0,
+    "accuracy": 1.0
+   },
+   "confusion_observable_gt": {
+    "TP": 5,
+    "FP": 0,
+    "FN": 0,
+    "TN": 3,
+    "precision": 1.0,
+    "recall": 1.0,
+    "FPR": 0.0,
+    "accuracy": 1.0
+   },
+   "runtime_s": 2.78
+  },
+  {
+   "threshold": 0.025,
+   "predicted_nodes": [
+    "L0H0",
+    "MLP0",
+    "MLP1",
+    "MLP2",
+    "MLP3"
+   ],
+   "confusion": {
+    "TP": 5,
+    "FP": 0,
+    "FN": 0,
+    "TN": 3,
+    "precision": 1.0,
+    "recall": 1.0,
+    "FPR": 0.0,
+    "accuracy": 1.0
+   },
+   "confusion_observable_gt": {
+    "TP": 5,
+    "FP": 0,
+    "FN": 0,
+    "TN": 3,
+    "precision": 1.0,
+    "recall": 1.0,
+    "FPR": 0.0,
+    "accuracy": 1.0
+   },
+   "runtime_s": 2.84
+  },
+  {
+   "threshold": 0.05,
+   "predicted_nodes": [
+    "L0H0",
+    "MLP0",
+    "MLP1",
+    "MLP2",
+    "MLP3"
+   ],
+   "confusion": {
+    "TP": 5,
+    "FP": 0,
+    "FN": 0,
+    "TN": 3,
+    "precision": 1.0,
+    "recall": 1.0,
+    "FPR": 0.0,
+    "accuracy": 1.0
+   },
+   "confusion_observable_gt": {
+    "TP": 5,
+    "FP": 0,
+    "FN": 0,
+    "TN": 3,
+    "precision": 1.0,
+    "recall": 1.0,
+    "FPR": 0.0,
+    "accuracy": 1.0
+   },
+   "runtime_s": 3.2
+  },
+  {
+   "threshold": 0.1,
+   "predicted_nodes": [],
+   "confusion": {
+    "TP": 0,
+    "FP": 0,
+    "FN": 5,
+    "TN": 3,
+    "precision": NaN,
+    "recall": 0.0,
+    "FPR": 0.0,
+    "accuracy": 0.375
+   },
+   "confusion_observable_gt": {
+    "TP": 0,
+    "FP": 0,
+    "FN": 5,
+    "TN": 3,
+    "precision": NaN,
+    "recall": 0.0,
+    "FPR": 0.0,
+    "accuracy": 0.375
+   },
+   "runtime_s": 3.38
+  },
+  {
+   "threshold": 0.2,
+   "predicted_nodes": [],
+   "confusion": {
+    "TP": 0,
+    "FP": 0,
+    "FN": 5,
+    "TN": 3,
+    "precision": NaN,
+    "recall": 0.0,
+    "FPR": 0.0,
+    "accuracy": 0.375
+   },
+   "confusion_observable_gt": {
+    "TP": 0,
+    "FP": 0,
+    "FN": 5,
+    "TN": 3,
+    "precision": NaN,
+    "recall": 0.0,
+    "FPR": 0.0,
+    "accuracy": 0.375
+   },
+   "runtime_s": 3.58
+  },
+  {
+   "threshold": 0.5,
+   "predicted_nodes": [],
+   "confusion": {
+    "TP": 0,
+    "FP": 0,
+    "FN": 5,
+    "TN": 3,
+    "precision": NaN,
+    "recall": 0.0,
+    "FPR": 0.0,
+    "accuracy": 0.375
+   },
+   "confusion_observable_gt": {
+    "TP": 0,
+    "FP": 0,
+    "FN": 5,
+    "TN": 3,
+    "precision": NaN,
+    "recall": 0.0,
+    "FPR": 0.0,
+    "accuracy": 0.375
+   },
+   "runtime_s": 3.91
+  },
+  {
+   "threshold": 0.8,
+   "predicted_nodes": [],
+   "confusion": {
+    "TP": 0,
+    "FP": 0,
+    "FN": 5,
+    "TN": 3,
+    "precision": NaN,
+    "recall": 0.0,
+    "FPR": 0.0,
+    "accuracy": 0.375
+   },
+   "confusion_observable_gt": {
+    "TP": 0,
+    "FP": 0,
+    "FN": 5,
+    "TN": 3,
+    "precision": NaN,
+    "recall": 0.0,
+    "FPR": 0.0,
+    "accuracy": 0.375
+   },
+   "runtime_s": 3.92
+  },
+  {
+   "threshold": 1.0,
+   "predicted_nodes": [],
+   "confusion": {
+    "TP": 0,
+    "FP": 0,
+    "FN": 5,
+    "TN": 3,
+    "precision": NaN,
+    "recall": 0.0,
+    "FPR": 0.0,
+    "accuracy": 0.375
+   },
+   "confusion_observable_gt": {
+    "TP": 0,
+    "FP": 0,
+    "FN": 5,
+    "TN": 3,
+    "precision": NaN,
+    "recall": 0.0,
+    "FPR": 0.0,
+    "accuracy": 0.375
+   },
+   "runtime_s": 3.78
+  },
+  {
+   "threshold": 10.0,
+   "predicted_nodes": [],
+   "confusion": {
+    "TP": 0,
+    "FP": 0,
+    "FN": 5,
+    "TN": 3,
+    "precision": NaN,
+    "recall": 0.0,
+    "FPR": 0.0,
+    "accuracy": 0.375
+   },
+   "confusion_observable_gt": {
+    "TP": 0,
+    "FP": 0,
+    "FN": 5,
+    "TN": 3,
+    "precision": NaN,
+    "recall": 0.0,
+    "FPR": 0.0,
+    "accuracy": 0.375
+   },
+   "runtime_s": 4.68
+  },
+  {
+   "threshold": 20.0,
+   "predicted_nodes": [],
+   "confusion": {
+    "TP": 0,
+    "FP": 0,
+    "FN": 5,
+    "TN": 3,
+    "precision": NaN,
+    "recall": 0.0,
+    "FPR": 0.0,
+    "accuracy": 0.375
+   },
+   "confusion_observable_gt": {
+    "TP": 0,
+    "FP": 0,
+    "FN": 5,
+    "TN": 3,
+    "precision": NaN,
+    "recall": 0.0,
+    "FPR": 0.0,
+    "accuracy": 0.375
+   },
+   "runtime_s": 4.63
+  },
+  {
+   "threshold": 50.0,
+   "predicted_nodes": [],
+   "confusion": {
+    "TP": 0,
+    "FP": 0,
+    "FN": 5,
+    "TN": 3,
+    "precision": NaN,
+    "recall": 0.0,
+    "FPR": 0.0,
+    "accuracy": 0.375
+   },
+   "confusion_observable_gt": {
+    "TP": 0,
+    "FP": 0,
+    "FN": 5,
+    "TN": 3,
+    "precision": NaN,
+    "recall": 0.0,
+    "FPR": 0.0,
+    "accuracy": 0.375
+   },
+   "runtime_s": 4.9
+  },
+  {
+   "threshold": 100.0,
+   "predicted_nodes": [],
+   "confusion": {
+    "TP": 0,
+    "FP": 0,
+    "FN": 5,
+    "TN": 3,
+    "precision": NaN,
+    "recall": 0.0,
+    "FPR": 0.0,
+    "accuracy": 0.375
+   },
+   "confusion_observable_gt": {
+    "TP": 0,
+    "FP": 0,
+    "FN": 5,
+    "TN": 3,
+    "precision": NaN,
+    "recall": 0.0,
+    "FPR": 0.0,
+    "accuracy": 0.375
+   },
+   "runtime_s": 4.33
+  }
+ ],
+ "pessimistic_node_auc": 1.0,
+ "pessimistic_node_auc_observable_gt": 1.0
+}

@@ -1,0 +1,128 @@
+{
+ "case": "make_rank",
+ "task": "classification",
+ "mode": "exact",
+ "pairing": "index",
+ "n_pairs": 1000,
+ "players": [
+  "L0H0",
+  "MLP0",
+  "L1H0",
+  "MLP1"
+ ],
+ "gt_components": [
+  "L0H0",
+  "MLP0",
+  "MLP1"
+ ],
+ "gt_constant_components": [],
+ "gt_ops": {
+  "L0H0": [
+   [
+    "smaller_count_65",
+    "SelectorWidth"
+   ]
+  ],
+  "MLP0": [
+   [
+    "smaller_count_65",
+    "SelectorWidth"
+   ]
+  ],
+  "MLP1": [
+   [
+    "rank_64",
+    "Map"
+   ]
+  ]
+ },
+ "gt_edges": [
+  [
+   "L0H0",
+   "MLP0"
+  ],
+  [
+   "MLP0",
+   "MLP1"
+  ],
+  [
+   "MLP1",
+   "output"
+  ],
+  [
+   "embed",
+   "L0H0"
+  ]
+ ],
+ "no_op_components": [
+  "L1H0"
+ ],
+ "phi": [
+  0.04022024784982198,
+  0.04022024784982198,
+  -5.290906601729262e-19,
+  0.04022024784982198
+ ],
+ "phi_ci95": [
+  [
+   0.03995004176553336,
+   0.03995004176553336,
+   -7.841383792284162e-19,
+   0.03995004176553336
+  ],
+  [
+   0.04050396451043589,
+   0.04050396451043589,
+   -3.0531133177191803e-19,
+   0.04050396451043589
+  ]
+ ],
+ "share": [
+  0.3333333333333328,
+  0.3333333333333328,
+  -4.384944469996739e-18,
+  0.3333333333333328
+ ],
+ "v_all": 0.12066074354946613,
+ "singleton_values": {
+  "L0H0": 0.12066074354946613,
+  "MLP0": 0.12066074354946613,
+  "L1H0": 0.0,
+  "MLP1": 0.12066074354946613
+ },
+ "share_threshold": 0.03,
+ "predicted_nodes": [
+  "L0H0",
+  "MLP0",
+  "MLP1"
+ ],
+ "confusion": {
+  "TP": 3,
+  "FP": 0,
+  "FN": 0,
+  "TN": 1,
+  "precision": 1.0,
+  "recall": 1.0,
+  "FPR": 0.0,
+  "accuracy": 1.0
+ },
+ "confusion_observable_gt": {
+  "TP": 3,
+  "FP": 0,
+  "FN": 0,
+  "TN": 1,
+  "precision": 1.0,
+  "recall": 1.0,
+  "FPR": 0.0,
+  "accuracy": 1.0
+ },
+ "node_auroc": 1.0,
+ "node_auroc_observable_gt": 1.0,
+ "top_k_equals_gt": true,
+ "top_k": [
+  "L0H0",
+  "MLP0",
+  "MLP1"
+ ],
+ "runtime_s": 0.6
+}

@@ -1,0 +1,17 @@
+{'case': '3', 'task': 'regression', 'is_trivial': False, 'vocab_match': True, 'max_seq_len_match': True, 'n_gt_nodes': 2, 'n_unique_clean': 256}
+{'case': '4', 'task': 'regression', 'is_trivial': False, 'vocab_match': True, 'max_seq_len_match': True, 'n_gt_nodes': 4, 'n_unique_clean': 1000}
+{'case': '8', 'task': 'classification', 'is_trivial': True, 'vocab_match': True, 'max_seq_len_match': True, 'n_gt_nodes': 1, 'n_unique_clean': 1000}
+{'case': '11', 'task': 'classification', 'is_trivial': True, 'vocab_match': True, 'max_seq_len_match': True, 'n_gt_nodes': 2, 'n_unique_clean': 1000}
+{'case': '13', 'task': 'classification', 'is_trivial': False, 'vocab_match': True, 'max_seq_len_match': True, 'n_gt_nodes': 4, 'n_unique_clean': 971}
+{'case': '18', 'task': 'classification', 'is_trivial': False, 'vocab_match': True, 'max_seq_len_match': True, 'n_gt_nodes': 2, 'n_unique_clean': 1000}
+{'case': '19', 'task': 'classification', 'is_trivial': False, 'vocab_match': True, 'max_seq_len_match': True, 'n_gt_nodes': 2, 'n_unique_clean': 999}
+{'case': '20', 'task': 'classification', 'is_trivial': True, 'vocab_match': True, 'max_seq_len_match': True, 'n_gt_nodes': 1, 'n_unique_clean': 1000}
+{'case': '21', 'task': 'classification', 'is_trivial': False, 'vocab_match': True, 'max_seq_len_match': True, 'n_gt_nodes': 4, 'n_unique_clean': 971}
+{'case': '26', 'task': 'classification', 'is_trivial': True, 'vocab_match': True, 'max_seq_len_match': True, 'n_gt_nodes': 1, 'n_unique_clean': 971}
+{'case': '29', 'task': 'classification', 'is_trivial': True, 'vocab_match': True, 'max_seq_len_match': True, 'n_gt_nodes': 1, 'n_unique_clean': 1000}
+{'case': '33', 'task': 'classification', 'is_trivial': True, 'vocab_match': True, 'max_seq_len_match': True, 'n_gt_nodes': 1, 'n_unique_clean': 1000}
+{'case': '34', 'task': 'classification', 'is_trivial': False, 'vocab_match': True, 'max_seq_len_match': True, 'n_gt_nodes': 1, 'n_unique_clean': 1000}
+{'case': '35', 'task': 'classification', 'is_trivial': True, 'vocab_match': True, 'max_seq_len_match': True, 'n_gt_nodes': 1, 'n_unique_clean': 1000}
+{'case': '36', 'task': 'classification', 'is_trivial': True, 'vocab_match': True, 'max_seq_len_match': True, 'n_gt_nodes': 1, 'n_unique_clean': 971}
+{'case': '37', 'task': 'classification', 'is_trivial': True, 'vocab_match': True, 'max_seq_len_match': True, 'n_gt_nodes': 1, 'n_unique_clean': 1000}
+wrote /Users/alina/columbia_research/causal_mech_interp/eval_main16/results/precheck.json

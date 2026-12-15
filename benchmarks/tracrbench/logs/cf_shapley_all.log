@@ -1,0 +1,490 @@
+  pairs 1000/1000 (0s)
+
+make_absolute (classification, exact), 1000 pairs, v(all) = 0.1317
+  GT  MLP0   phi =  0.1317 [ 0.1308,  0.1325] share =  1.0000
+      L0H0   phi =  0 [ 0,  0] share =  0.0000
+pred (|share|>=0.03) = ['MLP0']; GT = ['MLP0'] (constant on inputs: [])
+node AUROC = 1.0, vs observable GT = 1.0
+wrote /Users/alina/columbia_research/causal_mech_interp/benchmarks/tracrbench/results/cf_shapley/make_absolute.json
+  pairs 1000/1000 (0s)
+
+make_alternate_elements (classification, exact), 1000 pairs, v(all) = 0.06581
+  GT  MLP0   phi =  0.06581 [ 0.06516,  0.06644] share =  1.0000
+      L0H0   phi =  0 [ 0,  0] share =  0.0000
+pred (|share|>=0.03) = ['MLP0']; GT = ['MLP0'] (constant on inputs: [])
+node AUROC = 1.0, vs observable GT = 1.0
+wrote /Users/alina/columbia_research/causal_mech_interp/benchmarks/tracrbench/results/cf_shapley/make_alternate_elements.json
+  pairs 1000/1000 (0s)
+
+make_apply_threshold (classification, exact), 1000 pairs, v(all) = 0.1485
+  GT  MLP0   phi =  0.1485 [ 0.1472,  0.1498] share =  1.0000
+      L0H0   phi =  0 [ 0,  0] share =  0.0000
+pred (|share|>=0.03) = ['MLP0']; GT = ['MLP0'] (constant on inputs: [])
+node AUROC = 1.0, vs observable GT = 1.0
+wrote /Users/alina/columbia_research/causal_mech_interp/benchmarks/tracrbench/results/cf_shapley/make_apply_threshold.json
+  pairs 1000/1000 (0s)
+
+make_arctangent (classification, exact), 1000 pairs, v(all) = 0.1317
+  GT  MLP0   phi =  0.1317 [ 0.1308,  0.1325] share =  1.0000
+      L0H0   phi =  0 [ 0,  0] share =  0.0000
+pred (|share|>=0.03) = ['MLP0']; GT = ['MLP0'] (constant on inputs: [])
+node AUROC = 1.0, vs observable GT = 1.0
+wrote /Users/alina/columbia_research/causal_mech_interp/benchmarks/tracrbench/results/cf_shapley/make_arctangent.json
+  pairs 1000/1000 (0s)
+
+make_binarize (classification, exact), 1000 pairs, v(all) = 0.1939
+  GT  MLP0   phi =  0.1939 [ 0.1895,  0.1985] share =  1.0000
+      L0H0   phi =  0 [ 0,  0] share =  0.0000
+pred (|share|>=0.03) = ['MLP0']; GT = ['MLP0'] (constant on inputs: [])
+node AUROC = 1.0, vs observable GT = 1.0
+wrote /Users/alina/columbia_research/causal_mech_interp/benchmarks/tracrbench/results/cf_shapley/make_binarize.json
+  pairs 1000/1000 (0s)
+
+make_check_divisibility (classification, exact), 1000 pairs, v(all) = 0.2225
+  GT  MLP0   phi =  0.2225 [ 0.218,  0.2271] share =  1.0000
+      L0H0   phi =  0 [ 0,  0] share =  0.0000
+pred (|share|>=0.03) = ['MLP0']; GT = ['MLP0'] (constant on inputs: [])
+node AUROC = 1.0, vs observable GT = 1.0
+wrote /Users/alina/columbia_research/causal_mech_interp/benchmarks/tracrbench/results/cf_shapley/make_check_divisibility.json
+  pairs 1000/1000 (0s)
+
+make_check_fibonacci (classification, exact), 1000 pairs, v(all) = 0.223
+  GT  MLP0   phi =  0.223 [ 0.2185,  0.2275] share =  1.0000
+      L0H0   phi =  0 [ 0,  0] share =  0.0000
+pred (|share|>=0.03) = ['MLP0']; GT = ['MLP0'] (constant on inputs: [])
+node AUROC = 1.0, vs observable GT = 1.0
+wrote /Users/alina/columbia_research/causal_mech_interp/benchmarks/tracrbench/results/cf_shapley/make_check_fibonacci.json
+  pairs 1000/1000 (0s)
+
+make_check_multiple_of_first (classification, exact), 1000 pairs, v(all) = 0.1905
+  GT  MLP1   phi =  0.1004 [ 0.09607,  0.1049] share =  0.5270
+  GT  L1H0   phi =  0.09009 [ 0.08625,  0.09399] share =  0.4730
+  GTc MLP0   phi =  4.664e-18 [ 4.337e-18,  4.986e-18] share =  0.0000
+      L0H0   phi =  7.723e-21 [ 1.518e-21,  1.525e-20] share =  0.0000
+pred (|share|>=0.03) = ['L1H0', 'MLP1']; GT = ['L1H0', 'MLP0', 'MLP1'] (constant on inputs: ['MLP0'])
+node AUROC = 1.0, vs observable GT = 1.0
+wrote /Users/alina/columbia_research/causal_mech_interp/benchmarks/tracrbench/results/cf_shapley/make_check_multiple_of_first.json
+  pairs 1000/1000 (1s)
+
+make_check_multiple_of_n (classification, exact), 1000 pairs, v(all) = 0.0004621
+  GT  MLP0   phi =  0.0001155 [ 0,  0.0003466] share =  0.2500
+  GT  L1H0   phi =  0.0001155 [ 0,  0.0003466] share =  0.2500
+  GT  MLP1   phi =  0.0001155 [ 0,  0.0003466] share =  0.2500
+  GT  MLP2   phi =  0.0001155 [ 0,  0.0003466] share =  0.2500
+      L2H0   phi =  1.021e-19 [ 0,  3.064e-19] share =  0.0000
+      L0H0   phi =  4.976e-21 [ 0,  1.493e-20] share =  0.0000
+pred (|share|>=0.03) = ['L1H0', 'MLP0', 'MLP1', 'MLP2']; GT = ['L1H0', 'MLP0', 'MLP1', 'MLP2'] (constant on inputs: [])
+node AUROC = 1.0, vs observable GT = 1.0
+wrote /Users/alina/columbia_research/causal_mech_interp/benchmarks/tracrbench/results/cf_shapley/make_check_multiple_of_n.json
+  pairs 1000/1000 (0s)
+
+make_check_power_of_n (classification, exact), 1000 pairs, v(all) = 0.192
+  GT  MLP0   phi =  0.192 [ 0.1871,  0.1963] share =  1.0000
+      L0H0   phi =  0 [ 0,  0] share =  0.0000
+pred (|share|>=0.03) = ['MLP0']; GT = ['MLP0'] (constant on inputs: [])
+node AUROC = 1.0, vs observable GT = 1.0
+wrote /Users/alina/columbia_research/causal_mech_interp/benchmarks/tracrbench/results/cf_shapley/make_check_power_of_n.json
+  pairs 1000/1000 (0s)
+
+make_check_prime (classification, exact), 1000 pairs, v(all) = 0.2184
+  GT  MLP0   phi =  0.2184 [ 0.2137,  0.2227] share =  1.0000
+      L0H0   phi =  0 [ 0,  0] share =  0.0000
+pred (|share|>=0.03) = ['MLP0']; GT = ['MLP0'] (constant on inputs: [])
+node AUROC = 1.0, vs observable GT = 1.0
+wrote /Users/alina/columbia_research/causal_mech_interp/benchmarks/tracrbench/results/cf_shapley/make_check_prime.json
+  pairs 1000/1000 (0s)
+
+make_check_square (classification, exact), 1000 pairs, v(all) = 0.2208
+  GT  MLP0   phi =  0.2208 [ 0.2165,  0.225] share =  1.0000
+      L0H0   phi =  0 [ 0,  0] share =  0.0000
+pred (|share|>=0.03) = ['MLP0']; GT = ['MLP0'] (constant on inputs: [])
+node AUROC = 1.0, vs observable GT = 1.0
+wrote /Users/alina/columbia_research/causal_mech_interp/benchmarks/tracrbench/results/cf_shapley/make_check_square.json
+  pairs 1000/1000 (1s)
+
+make_clip (classification, exact), 1000 pairs, v(all) = 0.1733
+  GT  MLP1   phi =  0.08663 [ 0.08575,  0.08755] share =  0.5000
+  GT  MLP2   phi =  0.08663 [ 0.08575,  0.08755] share =  0.5000
+      L1H0   phi = -2.782e-18 [-2.963e-18, -2.608e-18] share = -0.0000
+      L2H0   phi =  2.471e-18 [ 1.211e-18,  3.853e-18] share =  0.0000
+  GTc MLP0   phi =  8.857e-19 [ 8.304e-19,  9.509e-19] share =  0.0000
+      L0H0   phi =  4.589e-19 [ 3.953e-19,  5.232e-19] share =  0.0000
+pred (|share|>=0.03) = ['MLP1', 'MLP2']; GT = ['MLP0', 'MLP1', 'MLP2'] (constant on inputs: ['MLP0'])
+node AUROC = 0.7777777777777778, vs observable GT = 1.0
+wrote /Users/alina/columbia_research/causal_mech_interp/benchmarks/tracrbench/results/cf_shapley/make_clip.json
+  pairs 1000/1000 (0s)
+
+make_cosine (classification, exact), 1000 pairs, v(all) = 0.1317
+  GT  MLP0   phi =  0.1317 [ 0.1308,  0.1325] share =  1.0000
+      L0H0   phi =  0 [ 0,  0] share =  0.0000
+pred (|share|>=0.03) = ['MLP0']; GT = ['MLP0'] (constant on inputs: [])
+node AUROC = 1.0, vs observable GT = 1.0
+wrote /Users/alina/columbia_research/causal_mech_interp/benchmarks/tracrbench/results/cf_shapley/make_cosine.json
+  pairs 1000/1000 (0s)
+
+make_count_frequency (classification, exact), 1000 pairs, v(all) = 0.08994
+  GT  L0H0   phi =  0.04497 [ 0.04428,  0.04569] share =  0.5000
+  GT  MLP0   phi =  0.04497 [ 0.04428,  0.04569] share =  0.5000
+pred (|share|>=0.03) = ['L0H0', 'MLP0']; GT = ['L0H0', 'MLP0'] (constant on inputs: [])
+node AUROC = None, vs observable GT = None
+wrote /Users/alina/columbia_research/causal_mech_interp/benchmarks/tracrbench/results/cf_shapley/make_count_frequency.json
+  pairs 1000/1000 (0s)
+
+make_count_greater_than (classification, exact), 1000 pairs, v(all) = 0.1212
+  GT  L0H0   phi =  0.06059 [ 0.0602,  0.06101] share =  0.5000
+  GT  MLP0   phi =  0.06059 [ 0.0602,  0.06101] share =  0.5000
+pred (|share|>=0.03) = ['L0H0', 'MLP0']; GT = ['L0H0', 'MLP0'] (constant on inputs: [])
+node AUROC = None, vs observable GT = None
+wrote /Users/alina/columbia_research/causal_mech_interp/benchmarks/tracrbench/results/cf_shapley/make_count_greater_than.json
+  pairs 1000/1000 (0s)
+
+make_count_less_than (classification, exact), 1000 pairs, v(all) = 0.1207
+  GT  L0H0   phi =  0.06033 [ 0.05993,  0.06076] share =  0.5000
+  GT  MLP0   phi =  0.06033 [ 0.05993,  0.06076] share =  0.5000
+pred (|share|>=0.03) = ['L0H0', 'MLP0']; GT = ['L0H0', 'MLP0'] (constant on inputs: [])
+node AUROC = None, vs observable GT = None
+wrote /Users/alina/columbia_research/causal_mech_interp/benchmarks/tracrbench/results/cf_shapley/make_count_less_than.json
+  pairs 1000/1000 (0s)
+
+make_count_occurrences (classification, exact), 1000 pairs, v(all) = 0.08994
+  GT  L0H0   phi =  0.04497 [ 0.04428,  0.04569] share =  0.5000
+  GT  MLP0   phi =  0.04497 [ 0.04428,  0.04569] share =  0.5000
+pred (|share|>=0.03) = ['L0H0', 'MLP0']; GT = ['L0H0', 'MLP0'] (constant on inputs: [])
+node AUROC = None, vs observable GT = None
+wrote /Users/alina/columbia_research/causal_mech_interp/benchmarks/tracrbench/results/cf_shapley/make_count_occurrences.json
+  pairs 1000/1000 (0s)
+
+make_count_prime_factors (classification, exact), 1000 pairs, v(all) = 0.1686
+  GT  MLP0   phi =  0.1686 [ 0.1649,  0.1723] share =  1.0000
+      L0H0   phi =  0 [ 0,  0] share =  0.0000
+pred (|share|>=0.03) = ['MLP0']; GT = ['MLP0'] (constant on inputs: [])
+node AUROC = 1.0, vs observable GT = 1.0
+wrote /Users/alina/columbia_research/causal_mech_interp/benchmarks/tracrbench/results/cf_shapley/make_count_prime_factors.json
+  pairs 1000/1000 (0s)
+
+make_cube_each_element (classification, exact), 1000 pairs, v(all) = 0.1317
+  GT  MLP0   phi =  0.1317 [ 0.1308,  0.1325] share =  1.0000
+      L0H0   phi =  0 [ 0,  0] share =  0.0000
+pred (|share|>=0.03) = ['MLP0']; GT = ['MLP0'] (constant on inputs: [])
+node AUROC = 1.0, vs observable GT = 1.0
+wrote /Users/alina/columbia_research/causal_mech_interp/benchmarks/tracrbench/results/cf_shapley/make_cube_each_element.json
+  pairs 1000/1000 (0s)
+
+make_cube_root (classification, exact), 1000 pairs, v(all) = 0.1317
+  GT  MLP0   phi =  0.1317 [ 0.1308,  0.1325] share =  1.0000
+      L0H0   phi =  0 [ 0,  0] share =  0.0000
+pred (|share|>=0.03) = ['MLP0']; GT = ['MLP0'] (constant on inputs: [])
+node AUROC = 1.0, vs observable GT = 1.0
+wrote /Users/alina/columbia_research/causal_mech_interp/benchmarks/tracrbench/results/cf_shapley/make_cube_root.json
+  pairs 1000/1000 (0s)
+
+make_decrement (classification, exact), 1000 pairs, v(all) = 0.1317
+  GT  MLP0   phi =  0.1317 [ 0.1308,  0.1325] share =  1.0000
+      L0H0   phi =  0 [ 0,  0] share =  0.0000
+pred (|share|>=0.03) = ['MLP0']; GT = ['MLP0'] (constant on inputs: [])
+node AUROC = 1.0, vs observable GT = 1.0
+wrote /Users/alina/columbia_research/causal_mech_interp/benchmarks/tracrbench/results/cf_shapley/make_decrement.json
+  pairs 1000/1000 (0s)
+
+make_decrement_to_multiple_of_three (classification, exact), 1000 pairs, v(all) = 0.2157
+  GT  MLP0   phi =  0.2157 [ 0.2129,  0.2184] share =  1.0000
+      L0H0   phi =  0 [ 0,  0] share =  0.0000
+pred (|share|>=0.03) = ['MLP0']; GT = ['MLP0'] (constant on inputs: [])
+node AUROC = 1.0, vs observable GT = 1.0
+wrote /Users/alina/columbia_research/causal_mech_interp/benchmarks/tracrbench/results/cf_shapley/make_decrement_to_multiple_of_three.json
+  pairs 1000/1000 (1s)
+
+make_divide_by_length (classification, exact), 1000 pairs, v(all) = 0.025
+  GT  MLP1   phi =  0.025 [ 0.02483,  0.02517] share =  1.0000
+  GTc MLP0   phi =  8.075e-19 [ 7.941e-19,  8.21e-19] share =  0.0000
+      L1H0   phi = -1.475e-20 [-5.941e-20,  3.123e-20] share = -0.0000
+  GTc L0H0   phi =  0 [ 0,  0] share =  0.0000
+pred (|share|>=0.03) = ['MLP1']; GT = ['L0H0', 'MLP0', 'MLP1'] (constant on inputs: ['L0H0', 'MLP0'])
+node AUROC = 0.6666666666666666, vs observable GT = 1.0
+wrote /Users/alina/columbia_research/causal_mech_interp/benchmarks/tracrbench/results/cf_shapley/make_divide_by_length.json
+  pairs 1000/1000 (0s)
+
+make_element_double (classification, exact), 1000 pairs, v(all) = 0.1317
+  GT  MLP0   phi =  0.1317 [ 0.1308,  0.1325] share =  1.0000
+      L0H0   phi =  0 [ 0,  0] share =  0.0000
+pred (|share|>=0.03) = ['MLP0']; GT = ['MLP0'] (constant on inputs: [])
+node AUROC = 1.0, vs observable GT = 1.0
+wrote /Users/alina/columbia_research/causal_mech_interp/benchmarks/tracrbench/results/cf_shapley/make_element_double.json
+  pairs 1000/1000 (0s)
+
+make_element_subtract_constant (classification, exact), 1000 pairs, v(all) = 0.1317
+  GT  MLP0   phi =  0.1317 [ 0.1308,  0.1325] share =  1.0000
+      L0H0   phi =  0 [ 0,  0] share =  0.0000
+pred (|share|>=0.03) = ['MLP0']; GT = ['MLP0'] (constant on inputs: [])
+node AUROC = 1.0, vs observable GT = 1.0
+wrote /Users/alina/columbia_research/causal_mech_interp/benchmarks/tracrbench/results/cf_shapley/make_element_subtract_constant.json
+  pairs 1000/1000 (0s)
+
+make_exponential (classification, exact), 1000 pairs, v(all) = 0.1317
+  GT  MLP0   phi =  0.1317 [ 0.1308,  0.1325] share =  1.0000
+      L0H0   phi =  0 [ 0,  0] share =  0.0000
+pred (|share|>=0.03) = ['MLP0']; GT = ['MLP0'] (constant on inputs: [])
+node AUROC = 1.0, vs observable GT = 1.0
+wrote /Users/alina/columbia_research/causal_mech_interp/benchmarks/tracrbench/results/cf_shapley/make_exponential.json
+  pairs 1000/1000 (0s)
+
+make_factorial (classification, exact), 1000 pairs, v(all) = 0.1408
+  GT  MLP0   phi =  0.1408 [ 0.1397,  0.1418] share =  1.0000
+      L0H0   phi =  0 [ 0,  0] share =  0.0000
+pred (|share|>=0.03) = ['MLP0']; GT = ['MLP0'] (constant on inputs: [])
+node AUROC = 1.0, vs observable GT = 1.0
+wrote /Users/alina/columbia_research/causal_mech_interp/benchmarks/tracrbench/results/cf_shapley/make_factorial.json
+  pairs 1000/1000 (0s)
+
+make_first_element (classification, exact), 1000 pairs, v(all) = 0.1348
+  GT  L1H0   phi =  0.1348 [ 0.1321,  0.1371] share =  1.0000
+      L0H0   phi =  0 [ 0,  0] share =  0.0000
+  GTc MLP0   phi =  0 [ 0,  0] share =  0.0000
+      MLP1   phi =  0 [ 0,  0] share =  0.0000
+pred (|share|>=0.03) = ['L1H0']; GT = ['L1H0', 'MLP0'] (constant on inputs: ['MLP0'])
+node AUROC = 0.75, vs observable GT = 1.0
+wrote /Users/alina/columbia_research/causal_mech_interp/benchmarks/tracrbench/results/cf_shapley/make_first_element.json
+  pairs 1000/1000 (0s)
+
+make_histogram (classification, exact), 1000 pairs, v(all) = 0.08994
+  GT  L0H0   phi =  0.04497 [ 0.04428,  0.04569] share =  0.5000
+  GT  MLP0   phi =  0.04497 [ 0.04428,  0.04569] share =  0.5000
+pred (|share|>=0.03) = ['L0H0', 'MLP0']; GT = ['L0H0', 'MLP0'] (constant on inputs: [])
+node AUROC = None, vs observable GT = None
+wrote /Users/alina/columbia_research/causal_mech_interp/benchmarks/tracrbench/results/cf_shapley/make_histogram.json
+  pairs 1000/1000 (0s)
+
+make_hyperbolic_cosine (classification, exact), 1000 pairs, v(all) = 0.1317
+  GT  MLP0   phi =  0.1317 [ 0.1308,  0.1325] share =  1.0000
+      L0H0   phi =  0 [ 0,  0] share =  0.0000
+pred (|share|>=0.03) = ['MLP0']; GT = ['MLP0'] (constant on inputs: [])
+node AUROC = 1.0, vs observable GT = 1.0
+wrote /Users/alina/columbia_research/causal_mech_interp/benchmarks/tracrbench/results/cf_shapley/make_hyperbolic_cosine.json
+  pairs 1000/1000 (0s)
+
+make_hyperbolic_sine (classification, exact), 1000 pairs, v(all) = 0.1317
+  GT  MLP0   phi =  0.1317 [ 0.1308,  0.1325] share =  1.0000
+      L0H0   phi =  0 [ 0,  0] share =  0.0000
+pred (|share|>=0.03) = ['MLP0']; GT = ['MLP0'] (constant on inputs: [])
+node AUROC = 1.0, vs observable GT = 1.0
+wrote /Users/alina/columbia_research/causal_mech_interp/benchmarks/tracrbench/results/cf_shapley/make_hyperbolic_sine.json
+  pairs 1000/1000 (0s)
+
+make_hyperbolic_tangent (classification, exact), 1000 pairs, v(all) = 0.1317
+  GT  MLP0   phi =  0.1317 [ 0.1308,  0.1325] share =  1.0000
+      L0H0   phi =  0 [ 0,  0] share =  0.0000
+pred (|share|>=0.03) = ['MLP0']; GT = ['MLP0'] (constant on inputs: [])
+node AUROC = 1.0, vs observable GT = 1.0
+wrote /Users/alina/columbia_research/causal_mech_interp/benchmarks/tracrbench/results/cf_shapley/make_hyperbolic_tangent.json
+  pairs 1000/1000 (0s)
+
+make_identity (classification, exact), 1000 pairs, v(all) = 0.1317
+  GT  MLP0   phi =  0.1317 [ 0.1308,  0.1325] share =  1.0000
+      L0H0   phi =  0 [ 0,  0] share =  0.0000
+pred (|share|>=0.03) = ['MLP0']; GT = ['MLP0'] (constant on inputs: [])
+node AUROC = 1.0, vs observable GT = 1.0
+wrote /Users/alina/columbia_research/causal_mech_interp/benchmarks/tracrbench/results/cf_shapley/make_identity.json
+  pairs 1000/1000 (0s)
+
+make_increment (classification, exact), 1000 pairs, v(all) = 0.1317
+  GT  MLP0   phi =  0.1317 [ 0.1308,  0.1325] share =  1.0000
+      L0H0   phi =  0 [ 0,  0] share =  0.0000
+pred (|share|>=0.03) = ['MLP0']; GT = ['MLP0'] (constant on inputs: [])
+node AUROC = 1.0, vs observable GT = 1.0
+wrote /Users/alina/columbia_research/causal_mech_interp/benchmarks/tracrbench/results/cf_shapley/make_increment.json
+  pairs 1000/1000 (0s)
+
+make_increment_by_index (classification, exact), 1000 pairs, v(all) = 0.07448
+  GT  MLP0   phi =  0.07448 [ 0.07395,  0.07497] share =  1.0000
+      L0H0   phi =  0 [ 0,  0] share =  0.0000
+pred (|share|>=0.03) = ['MLP0']; GT = ['MLP0'] (constant on inputs: [])
+node AUROC = 1.0, vs observable GT = 1.0
+wrote /Users/alina/columbia_research/causal_mech_interp/benchmarks/tracrbench/results/cf_shapley/make_increment_by_index.json
+  pairs 1000/1000 (0s)
+
+make_increment_to_multiple_of_three (classification, exact), 1000 pairs, v(all) = 0.2182
+  GT  MLP0   phi =  0.2182 [ 0.2157,  0.2206] share =  1.0000
+      L0H0   phi =  0 [ 0,  0] share =  0.0000
+pred (|share|>=0.03) = ['MLP0']; GT = ['MLP0'] (constant on inputs: [])
+node AUROC = 1.0, vs observable GT = 1.0
+wrote /Users/alina/columbia_research/causal_mech_interp/benchmarks/tracrbench/results/cf_shapley/make_increment_to_multiple_of_three.json
+  pairs 1000/1000 (0s)
+
+make_mask_sequence (classification, exact), 1000 pairs, v(all) = 0.01304
+  GT  MLP0   phi =  0.01304 [ 0.01276,  0.0133] share =  1.0000
+      L0H0   phi =  0 [ 0,  0] share =  0.0000
+pred (|share|>=0.03) = ['MLP0']; GT = ['MLP0'] (constant on inputs: [])
+node AUROC = 1.0, vs observable GT = 1.0
+wrote /Users/alina/columbia_research/causal_mech_interp/benchmarks/tracrbench/results/cf_shapley/make_mask_sequence.json
+  pairs 1000/1000 (1s)
+
+make_multiply_by_length (classification, exact), 1000 pairs, v(all) = 0.03529
+  GT  MLP1   phi =  0.03529 [ 0.03505,  0.03553] share =  1.0000
+      L1H0   phi = -9.524e-19 [-1.007e-18, -8.951e-19] share = -0.0000
+  GTc MLP0   phi =  6.609e-19 [ 6.097e-19,  7.113e-19] share =  0.0000
+  GTc L0H0   phi =  0 [ 0,  0] share =  0.0000
+pred (|share|>=0.03) = ['MLP1']; GT = ['L0H0', 'MLP0', 'MLP1'] (constant on inputs: ['L0H0', 'MLP0'])
+node AUROC = 0.3333333333333333, vs observable GT = 1.0
+wrote /Users/alina/columbia_research/causal_mech_interp/benchmarks/tracrbench/results/cf_shapley/make_multiply_by_length.json
+  pairs 1000/1000 (0s)
+
+make_negation (classification, exact), 1000 pairs, v(all) = 0.1317
+  GT  MLP0   phi =  0.1317 [ 0.1308,  0.1325] share =  1.0000
+      L0H0   phi =  0 [ 0,  0] share =  0.0000
+pred (|share|>=0.03) = ['MLP0']; GT = ['MLP0'] (constant on inputs: [])
+node AUROC = 1.0, vs observable GT = 1.0
+wrote /Users/alina/columbia_research/causal_mech_interp/benchmarks/tracrbench/results/cf_shapley/make_negation.json
+  pairs 1000/1000 (0s)
+
+make_next_prime (classification, exact), 1000 pairs, v(all) = 0.1999
+  GT  MLP0   phi =  0.1999 [ 0.1978,  0.2018] share =  1.0000
+      L0H0   phi =  0 [ 0,  0] share =  0.0000
+pred (|share|>=0.03) = ['MLP0']; GT = ['MLP0'] (constant on inputs: [])
+node AUROC = 1.0, vs observable GT = 1.0
+wrote /Users/alina/columbia_research/causal_mech_interp/benchmarks/tracrbench/results/cf_shapley/make_next_prime.json
+  pairs 1000/1000 (0s)
+
+make_nth_fibonacci (classification, exact), 1000 pairs, v(all) = 0.1412
+  GT  MLP0   phi =  0.1412 [ 0.1402,  0.1422] share =  1.0000
+      L0H0   phi =  0 [ 0,  0] share =  0.0000
+pred (|share|>=0.03) = ['MLP0']; GT = ['MLP0'] (constant on inputs: [])
+node AUROC = 1.0, vs observable GT = 1.0
+wrote /Users/alina/columbia_research/causal_mech_interp/benchmarks/tracrbench/results/cf_shapley/make_nth_fibonacci.json
+  pairs 1000/1000 (1s)
+
+make_rank (classification, exact), 1000 pairs, v(all) = 0.1207
+  GT  L0H0   phi =  0.04022 [ 0.03995,  0.0405] share =  0.3333
+  GT  MLP0   phi =  0.04022 [ 0.03995,  0.0405] share =  0.3333
+  GT  MLP1   phi =  0.04022 [ 0.03995,  0.0405] share =  0.3333
+      L1H0   phi = -5.291e-19 [-7.841e-19, -3.053e-19] share = -0.0000
+pred (|share|>=0.03) = ['L0H0', 'MLP0', 'MLP1']; GT = ['L0H0', 'MLP0', 'MLP1'] (constant on inputs: [])
+node AUROC = 1.0, vs observable GT = 1.0
+wrote /Users/alina/columbia_research/causal_mech_interp/benchmarks/tracrbench/results/cf_shapley/make_rank.json
+  pairs 1000/1000 (0s)
+
+make_reflect (classification, exact), 1000 pairs, v(all) = 0.1821
+  GT  MLP0   phi =  0.1821 [ 0.1806,  0.1838] share =  1.0000
+      L0H0   phi =  0 [ 0,  0] share =  0.0000
+pred (|share|>=0.03) = ['MLP0']; GT = ['MLP0'] (constant on inputs: [])
+node AUROC = 1.0, vs observable GT = 1.0
+wrote /Users/alina/columbia_research/causal_mech_interp/benchmarks/tracrbench/results/cf_shapley/make_reflect.json
+  pairs 1000/1000 (7s)
+
+make_remove_duplicates (classification, exact), 1000 pairs, v(all) = 0.08333
+  GT  MLP3   phi =  0.03304 [ 0.03183,  0.03413] share =  0.3965
+  GT  L0H0   phi =  0.01257 [ 0.01229,  0.01285] share =  0.1509
+  GT  MLP0   phi =  0.01257 [ 0.01229,  0.01285] share =  0.1509
+  GT  MLP1   phi =  0.01257 [ 0.01229,  0.01285] share =  0.1509
+  GT  MLP2   phi =  0.01257 [ 0.01229,  0.01285] share =  0.1509
+      L2H0   phi =  6.316e-19 [ 8.598e-20,  1.198e-18] share =  0.0000
+      L1H0   phi =  4.762e-19 [ 3.791e-19,  5.776e-19] share =  0.0000
+      L3H0   phi =  2.027e-19 [-2.178e-18,  2.482e-18] share =  0.0000
+pred (|share|>=0.03) = ['L0H0', 'MLP0', 'MLP1', 'MLP2', 'MLP3']; GT = ['L0H0', 'MLP0', 'MLP1', 'MLP2', 'MLP3'] (constant on inputs: [])
+node AUROC = 1.0, vs observable GT = 1.0
+wrote /Users/alina/columbia_research/causal_mech_interp/benchmarks/tracrbench/results/cf_shapley/make_remove_duplicates.json
+  pairs 1000/1000 (0s)
+
+make_replace_small_tokens (classification, exact), 1000 pairs, v(all) = 0.1408
+  GT  MLP0   phi =  0.1408 [ 0.1397,  0.1418] share =  1.0000
+      L0H0   phi =  0 [ 0,  0] share =  0.0000
+pred (|share|>=0.03) = ['MLP0']; GT = ['MLP0'] (constant on inputs: [])
+node AUROC = 1.0, vs observable GT = 1.0
+wrote /Users/alina/columbia_research/causal_mech_interp/benchmarks/tracrbench/results/cf_shapley/make_replace_small_tokens.json
+  pairs 1000/1000 (0s)
+
+make_round (classification, exact), 1000 pairs, v(all) = 0.1317
+  GT  MLP0   phi =  0.1317 [ 0.1308,  0.1325] share =  1.0000
+      L0H0   phi =  0 [ 0,  0] share =  0.0000
+pred (|share|>=0.03) = ['MLP0']; GT = ['MLP0'] (constant on inputs: [])
+node AUROC = 1.0, vs observable GT = 1.0
+wrote /Users/alina/columbia_research/causal_mech_interp/benchmarks/tracrbench/results/cf_shapley/make_round.json
+  pairs 1000/1000 (0s)
+
+make_sign (classification, exact), 1000 pairs, v(all) = 0.08466
+  GT  MLP0   phi =  0.08466 [ 0.08124,  0.08813] share =  1.0000
+      L0H0   phi =  0 [ 0,  0] share =  0.0000
+pred (|share|>=0.03) = ['MLP0']; GT = ['MLP0'] (constant on inputs: [])
+node AUROC = 1.0, vs observable GT = 1.0
+wrote /Users/alina/columbia_research/causal_mech_interp/benchmarks/tracrbench/results/cf_shapley/make_sign.json
+  pairs 1000/1000 (0s)
+
+make_sine (classification, exact), 1000 pairs, v(all) = 0.1317
+  GT  MLP0   phi =  0.1317 [ 0.1308,  0.1325] share =  1.0000
+      L0H0   phi =  0 [ 0,  0] share =  0.0000
+pred (|share|>=0.03) = ['MLP0']; GT = ['MLP0'] (constant on inputs: [])
+node AUROC = 1.0, vs observable GT = 1.0
+wrote /Users/alina/columbia_research/causal_mech_interp/benchmarks/tracrbench/results/cf_shapley/make_sine.json
+  pairs 1000/1000 (4s)
+
+make_sorting (classification, exact), 1000 pairs, v(all) = 0.1047
+  GT  MLP0   phi =  0.02926 [ 0.02898,  0.02956] share =  0.2796
+  GT  L1H0   phi =  0.02926 [ 0.02898,  0.02956] share =  0.2796
+  GT  MLP1   phi =  0.02926 [ 0.02898,  0.02956] share =  0.2796
+  GT  L2H0   phi =  0.01688 [ 0.01521,  0.0185] share =  0.1613
+      MLP2   phi =  2.87e-19 [-1.804e-18,  2.31e-18] share =  0.0000
+      L0H0   phi =  4.845e-20 [ 4.812e-23,  1.051e-19] share =  0.0000
+pred (|share|>=0.03) = ['L1H0', 'L2H0', 'MLP0', 'MLP1']; GT = ['L1H0', 'L2H0', 'MLP0', 'MLP1'] (constant on inputs: [])
+node AUROC = 1.0, vs observable GT = 1.0
+wrote /Users/alina/columbia_research/causal_mech_interp/benchmarks/tracrbench/results/cf_shapley/make_sorting.json
+  pairs 1000/1000 (0s)
+
+make_square_each_element (classification, exact), 1000 pairs, v(all) = 0.1317
+  GT  MLP0   phi =  0.1317 [ 0.1308,  0.1325] share =  1.0000
+      L0H0   phi =  0 [ 0,  0] share =  0.0000
+pred (|share|>=0.03) = ['MLP0']; GT = ['MLP0'] (constant on inputs: [])
+node AUROC = 1.0, vs observable GT = 1.0
+wrote /Users/alina/columbia_research/causal_mech_interp/benchmarks/tracrbench/results/cf_shapley/make_square_each_element.json
+  pairs 1000/1000 (0s)
+
+make_square_root (classification, exact), 1000 pairs, v(all) = 0.1317
+  GT  MLP0   phi =  0.1317 [ 0.1308,  0.1325] share =  1.0000
+      L0H0   phi =  0 [ 0,  0] share =  0.0000
+pred (|share|>=0.03) = ['MLP0']; GT = ['MLP0'] (constant on inputs: [])
+node AUROC = 1.0, vs observable GT = 1.0
+wrote /Users/alina/columbia_research/causal_mech_interp/benchmarks/tracrbench/results/cf_shapley/make_square_root.json
+  pairs 1000/1000 (0s)
+
+make_sum_digits (classification, exact), 1000 pairs, v(all) = 0.1317
+  GT  MLP0   phi =  0.06584 [ 0.06538,  0.06627] share =  0.5000
+  GT  MLP1   phi =  0.06584 [ 0.06538,  0.06627] share =  0.5000
+      L1H0   phi =  1.35e-18 [ 1.041e-18,  1.676e-18] share =  0.0000
+      L0H0   phi =  0 [ 0,  0] share =  0.0000
+pred (|share|>=0.03) = ['MLP0', 'MLP1']; GT = ['MLP0', 'MLP1'] (constant on inputs: [])
+node AUROC = 1.0, vs observable GT = 1.0
+wrote /Users/alina/columbia_research/causal_mech_interp/benchmarks/tracrbench/results/cf_shapley/make_sum_digits.json
+  pairs 1000/1000 (0s)
+
+make_tangent (classification, exact), 1000 pairs, v(all) = 0.1317
+  GT  MLP0   phi =  0.1317 [ 0.1308,  0.1325] share =  1.0000
+      L0H0   phi =  0 [ 0,  0] share =  0.0000
+pred (|share|>=0.03) = ['MLP0']; GT = ['MLP0'] (constant on inputs: [])
+node AUROC = 1.0, vs observable GT = 1.0
+wrote /Users/alina/columbia_research/causal_mech_interp/benchmarks/tracrbench/results/cf_shapley/make_tangent.json
+  pairs 1000/1000 (0s)
+
+make_triple (classification, exact), 1000 pairs, v(all) = 0.1317
+  GT  MLP0   phi =  0.1317 [ 0.1308,  0.1325] share =  1.0000
+      L0H0   phi =  0 [ 0,  0] share =  0.0000
+pred (|share|>=0.03) = ['MLP0']; GT = ['MLP0'] (constant on inputs: [])
+node AUROC = 1.0, vs observable GT = 1.0
+wrote /Users/alina/columbia_research/causal_mech_interp/benchmarks/tracrbench/results/cf_shapley/make_triple.json
+  pairs 1000/1000 (0s)
+
+make_zero_even_indices (classification, exact), 1000 pairs, v(all) = 0.06587
+  GT  MLP1   phi =  0.06587 [ 0.06524,  0.06642] share =  1.0000
+  GTc MLP0   phi =  1.494e-18 [ 1.396e-18,  1.585e-18] share =  0.0000
+      L1H0   phi =  1.016e-18 [ 8.808e-19,  1.149e-18] share =  0.0000
+      L0H0   phi =  0 [ 0,  0] share =  0.0000
+pred (|share|>=0.03) = ['MLP1']; GT = ['MLP0', 'MLP1'] (constant on inputs: ['MLP0'])
+node AUROC = 1.0, vs observable GT = 1.0
+wrote /Users/alina/columbia_research/causal_mech_interp/benchmarks/tracrbench/results/cf_shapley/make_zero_even_indices.json
+  pairs 1000/1000 (0s)
+
+make_zero_every_third (classification, exact), 1000 pairs, v(all) = 0.09263
+  GT  MLP1   phi =  0.09263 [ 0.09189,  0.09336] share =  1.0000
+  GTc MLP0   phi =  1.263e-18 [ 1.16e-18,  1.362e-18] share =  0.0000
+      L1H0   phi =  8.153e-19 [ 7.13e-19,  9.159e-19] share =  0.0000
+      L0H0   phi =  0 [ 0,  0] share =  0.0000
+pred (|share|>=0.03) = ['MLP1']; GT = ['MLP0', 'MLP1'] (constant on inputs: ['MLP0'])
+node AUROC = 1.0, vs observable GT = 1.0
+wrote /Users/alina/columbia_research/causal_mech_interp/benchmarks/tracrbench/results/cf_shapley/make_zero_every_third.json

@@ -1,0 +1,374 @@
+Using virtualenv: /Users/alina/miniconda3/envs/interpbench
+Checking keyring availability: Available
+Installing dependencies from lock file
+Cannot install without re-resolving because the lock file is not at least version 2.1
+
+Finding the necessary packages for the current system
+
+Package operations: 169 installs, 2 updates, 0 removals
+
+  - Installing numpy (1.26.4)
+  - Installing ml-dtypes (0.4.0)
+  - Installing scipy (1.14.0)
+  - Installing opt-einsum (3.3.0)
+  - Installing jaxlib (0.4.30)
+  - Installing rpds-py (0.18.1)
+  - Installing attrs (23.2.0)
+  - Installing absl-py (2.1.0)
+  - Installing certifi (2024.6.2)
+  - Installing frozenlist (1.4.1)
+  - Installing idna (3.7)
+  - Installing importlib-resources (6.4.0)
+  - Installing fsspec (2024.2.0)
+  - Installing charset-normalizer (3.3.2)
+  - Installing referencing (0.35.1)
+  - Installing toolz (0.12.1)
+  - Installing mdurl (0.1.2)
+  - Installing multidict (6.0.5)
+  - Installing jax (0.4.30)
+  - Installing urllib3 (2.2.2)
+  - Installing typing-extensions (4.12.2)
+  - Installing zipp (3.19.2)
+  - Installing pyyaml (6.0.1)
+  - Installing async-timeout (4.0.3)
+  - Installing etils (1.7.0)
+  - Installing jsonschema-specifications (2023.12.1)
+  - Installing markupsafe (2.1.5)
+  - Installing msgpack (1.0.8)
+  - Downgrading packaging (26.3 /home/conda/feedstock_root/build_artifacts/bld/rattler-build_packaging_1785888127/work -> 24.1)
+  - Installing protobuf (4.25.3)
+  - Installing aiosignal (1.3.1)
+  - Installing six (1.16.0)
+  - Installing filelock (3.15.4)
+  - Installing mpmath (1.3.0)
+  - Installing platformdirs (4.2.2)
+  - Installing requests (2.32.3)
+  - Installing markdown-it-py (3.0.0)
+  - Installing pygments (2.18.0)
+  - Installing nest-asyncio (1.6.0)
+  - Installing chex (0.1.86)
+  - Installing smmap (5.0.1)
+  - Installing tensorstore (0.1.63)
+  - Installing tqdm (4.66.4)
+  - Installing traitlets (5.14.3)
+  - Installing yarl (1.9.4)
+  - Installing aiohttp (3.9.5)
+  - Installing dill (0.3.8)
+  - Installing gitdb (4.0.11)
+  - Installing jinja2 (3.1.4)
+  - Installing jupyter-core (5.7.2)
+  - Installing optax (0.2.2)
+  - Installing python-dateutil (2.9.0.post0)
+  - Installing pyzmq (26.0.3)
+  - Installing sympy (1.12.1)
+  - Installing tzdata (2024.1)
+  - Installing huggingface-hub (0.24.5)
+  - Installing networkx (3.3)
+  - Installing pytz (2024.1)
+  - Installing tornado (6.4.1)
+  - Installing jsonschema (4.22.0)
+  - Installing rich (13.7.1)
+  - Installing orbax-checkpoint (0.5.20)
+  - Installing fastjsonschema (2.20.0)
+  - Installing antlr4-python3-runtime (4.9.3)
+  - Installing appdirs (1.4.4)
+  - Installing contourpy (1.2.1)
+  - Installing docker-pycreds (0.4.0)
+  - Installing fonttools (4.53.0)
+  - Installing jmp (0.0.4)
+  - Installing kiwisolver (1.4.5)
+  - Installing nbformat (5.10.4)
+  - Installing pillow (10.4.0)
+  - Installing pyarrow (16.1.0)
+  - Installing cycler (0.12.1)
+  - Installing gitpython (3.1.43)
+  - Installing multiprocess (0.70.16)
+  - Installing psutil (6.0.0)
+  - Installing flax (0.8.5)
+  - Installing pandas (2.1.4)
+  - Installing jupyter-client (8.6.2)
+  - Installing click (8.1.7)
+  - Installing pyarrow-hotfix (0.6)
+  - Installing pyparsing (3.1.2)
+  - Installing regex (2024.5.15)
+  - Installing safetensors (0.4.3)
+  - Installing sentry-sdk (2.7.1)
+  - Installing setproctitle (1.3.3)
+  - Downgrading setuptools (84.0.0 -> 70.2.0)
+  - Installing soupsieve (2.5)
+  - Installing tabulate (0.9.0)
+  - Installing tokenizers (0.15.2)
+  - Installing torch (2.3.1)
+  - Installing typeguard (2.13.3)
+  - Installing webencodings (0.5.1)
+  - Installing xxhash (3.4.1)
+[virtualenv:virtualenv.discovery.builtin] find interpreter for spec PythonSpec(path=/Users/alina/miniconda3/envs/interpbench/bin/python3.10)
+[virtualenv:virtualenv.discovery.builtin] proposed PythonInfo(spec=CPython3.10.22.final.0-64, exe=/Users/alina/miniconda3/envs/interpbench/bin/python3.10, platform=darwin, version='3.10.22 | packaged by conda-forge | (main, Oct  6 2026, 22:55:54) [Clang 19.1.7 ]', encoding_fs_io=utf-8-utf-8)
+[virtualenv:virtualenv.seed.embed.base_embed] The --no-wheel and --wheel options are deprecated. They have no effect for Python > 3.8 as wheel is no longer bundled in virtualenv.
+[virtualenv:virtualenv.run.session] create virtual environment via CPython3Posix(dest=/private/var/folders/2y/95dclsn556j579143pjmqt000000gn/T/tmphzjfpnn6/.venv, clear=False, no_vcs_ignore=False, global=False)
+[virtualenv:virtualenv.run.session] add activators for Bash, CShell, Fish, Nushell, PowerShell, Python
+Installing /Users/alina/miniconda3/envs/interpbench/lib/python3.10/site-packages/distutils-precedence.pth over existing file
+[build:build] Getting build dependencies for wheel...
+[build:build] Building wheel...
+  - Installing accelerate (0.31.0)
+  - Installing asttokens (2.4.1)
+  - Installing beautifulsoup4 (4.12.3)
+  - Installing bleach (6.1.0)
+  - Installing datasets (2.18.0)
+  - Installing defusedxml (0.7.1)
+  - Installing einops (0.7.0)
+  - Installing executing (2.0.1)
+  - Installing iniconfig (2.0.0)
+  - Installing jaxtyping (0.2.31)
+  - Installing better-abc (0.0.3)
+  - Installing decorator (5.1.1)
+  - Installing exceptiongroup (1.2.1)
+  - Installing isodate (0.6.1)
+  - Installing colorama (0.4.6)
+  - Installing fancy-einsum (0.0.3)
+  - Installing dm-haiku (0.0.11)
+  - Installing beartype (0.14.1)
+  - Installing joblib (1.4.2)
+  - Installing jupyterlab-pygments (0.3.0)
+  - Installing lxml (4.9.4)
+  - Installing matplotlib (3.8.2)
+  - Installing mistune (3.0.2)
+  - Installing more-itertools (10.3.0)
+  - Installing mypy-extensions (1.0.0)
+  - Installing nbclient (0.10.0)
+  - Installing omegaconf (2.3.0)
+  - Installing opencv-python (4.10.0.84)
+  - Installing pandocfilters (1.5.1)
+  - Installing pluggy (1.5.0)
+  - Installing ply (3.11)
+  - Installing pycryptodomex (3.20.0)
+  - Installing sentencepiece (0.2.0)
+  - Installing tenacity (8.4.2)
+  - Installing threadpoolctl (3.5.0)
+  - Installing tinycss2 (1.3.0)
+  - Installing tomli (2.0.1)
+  - Installing transformers (4.39.3)
+  - Installing types-pytz (2024.1.0.20240417)
+  - Installing wandb (0.16.6)
+  - Installing websocket-client (1.8.0)
+  - Installing wget (3.2)
+[virtualenv:virtualenv.discovery.builtin] find interpreter for spec PythonSpec(path=/Users/alina/miniconda3/envs/interpbench/bin/python3.10)
+[virtualenv:virtualenv.discovery.builtin] proposed PythonInfo(spec=CPython3.10.22.final.0-64, exe=/Users/alina/miniconda3/envs/interpbench/bin/python3.10, platform=darwin, version='3.10.22 | packaged by conda-forge | (main, Oct  6 2026, 22:55:54) [Clang 19.1.7 ]', encoding_fs_io=utf-8-utf-8)
+[virtualenv:virtualenv.seed.embed.base_embed] The --no-wheel and --wheel options are deprecated. They have no effect for Python > 3.8 as wheel is no longer bundled in virtualenv.
+[virtualenv:virtualenv.run.session] create virtual environment via CPython3Posix(dest=/private/var/folders/2y/95dclsn556j579143pjmqt000000gn/T/tmpiki31cu_/.venv, clear=False, no_vcs_ignore=False, global=False)
+[virtualenv:virtualenv.run.session] add activators for Bash, CShell, Fish, Nushell, PowerShell, Python
+[build:build] Getting build dependencies for wheel...
+[build:build] Building wheel...
+[virtualenv:virtualenv.discovery.builtin] find interpreter for spec PythonSpec(path=/Users/alina/miniconda3/envs/interpbench/bin/python3.10)
+[virtualenv:virtualenv.discovery.builtin] proposed PythonInfo(spec=CPython3.10.22.final.0-64, exe=/Users/alina/miniconda3/envs/interpbench/bin/python3.10, platform=darwin, version='3.10.22 | packaged by conda-forge | (main, Oct  6 2026, 22:55:54) [Clang 19.1.7 ]', encoding_fs_io=utf-8-utf-8)
+[virtualenv:virtualenv.seed.embed.base_embed] The --no-wheel and --wheel options are deprecated. They have no effect for Python > 3.8 as wheel is no longer bundled in virtualenv.
+[virtualenv:virtualenv.run.session] create virtual environment via CPython3Posix(dest=/private/var/folders/2y/95dclsn556j579143pjmqt000000gn/T/tmphi6cfsz7/.venv, clear=False, no_vcs_ignore=False, global=False)
+[virtualenv:virtualenv.run.session] add activators for Bash, CShell, Fish, Nushell, PowerShell, Python
+[build:build] Getting build dependencies for wheel...
+[build:build] Building wheel...
+  - Installing blobfile (2.0.2)
+  - Installing cmapy (0.6.6)
+  - Installing cssutils (2.11.1)
+  - Installing hydra-core (1.3.2)
+  - Installing jsonpath-rw (1.4.0)
+  - Installing kaleido (0.2.1)
+  - Installing nbconvert (7.16.4)
+  - Installing pandas-stubs (2.2.2.240603)
+  - Installing pygraphviz (1.13)
+  - Installing rdflib (7.0.0)
+  - Installing html2image (2.0.4.3)
+  - Installing jsonpickle (3.2.2)
+  - Installing ordered-set (4.1.0)
+  - Installing pytest (8.2.2)
+  - Installing icecream (2.1.3)
+  - Installing plotly (5.22.0)
+  - Installing mypy (1.11.1)
+  - Installing coverage (7.5.4)
+  - Installing scikit-learn (1.5.0)
+  - Installing torchtyping (0.1.4)
+[virtualenv:virtualenv.discovery.builtin] find interpreter for spec PythonSpec(path=/Users/alina/miniconda3/envs/interpbench/bin/python3.10)
+[virtualenv:virtualenv.discovery.builtin] proposed PythonInfo(spec=CPython3.10.22.final.0-64, exe=/Users/alina/miniconda3/envs/interpbench/bin/python3.10, platform=darwin, version='3.10.22 | packaged by conda-forge | (main, Oct  6 2026, 22:55:54) [Clang 19.1.7 ]', encoding_fs_io=utf-8-utf-8)
+[virtualenv:virtualenv.seed.embed.base_embed] The --no-wheel and --wheel options are deprecated. They have no effect for Python > 3.8 as wheel is no longer bundled in virtualenv.
+[virtualenv:virtualenv.run.session] create virtual environment via CPython3Posix(dest=/private/var/folders/2y/95dclsn556j579143pjmqt000000gn/T/tmpxhuxk_56/.venv, clear=False, no_vcs_ignore=False, global=False)
+[virtualenv:virtualenv.run.session] add activators for Bash, CShell, Fish, Nushell, PowerShell, Python
+[build:build] Getting build dependencies for wheel...
+  - Installing torchvision (0.18.1)
+  - Installing transformer-lens (1.19.0)
+[virtualenv:virtualenv.discovery.builtin] find interpreter for spec PythonSpec(path=/Users/alina/miniconda3/envs/interpbench/bin/python3.10)
+[virtualenv:virtualenv.discovery.builtin] proposed PythonInfo(spec=CPython3.10.22.final.0-64, exe=/Users/alina/miniconda3/envs/interpbench/bin/python3.10, platform=darwin, version='3.10.22 | packaged by conda-forge | (main, Oct  6 2026, 22:55:54) [Clang 19.1.7 ]', encoding_fs_io=utf-8-utf-8)
+[virtualenv:virtualenv.seed.embed.base_embed] The --no-wheel and --wheel options are deprecated. They have no effect for Python > 3.8 as wheel is no longer bundled in virtualenv.
+[virtualenv:virtualenv.run.session] create virtual environment via CPython3Posix(dest=/private/var/folders/2y/95dclsn556j579143pjmqt000000gn/T/tmp7he1i0ho/.venv, clear=False, no_vcs_ignore=False, global=False)
+[virtualenv:virtualenv.run.session] add activators for Bash, CShell, Fish, Nushell, PowerShell, Python
+[build:build] Building wheel...
+  - Installing typer (0.9.4)
+  - Installing vscode-tqdm (4.66.2)
+[build:build] Getting build dependencies for wheel...
+[build:build] Building wheel...
+  - Installing word2word (1.0.0)
+  - Installing tracr (1.0.0 98f4910)
+[virtualenv:virtualenv.discovery.builtin] find interpreter for spec PythonSpec(path=/Users/alina/miniconda3/envs/interpbench/bin/python3.10)
+[virtualenv:virtualenv.discovery.builtin] proposed PythonInfo(spec=CPython3.10.22.final.0-64, exe=/Users/alina/miniconda3/envs/interpbench/bin/python3.10, platform=darwin, version='3.10.22 | packaged by conda-forge | (main, Oct  6 2026, 22:55:54) [Clang 19.1.7 ]', encoding_fs_io=utf-8-utf-8)
+[virtualenv:virtualenv.seed.embed.base_embed] The --no-wheel and --wheel options are deprecated. They have no effect for Python > 3.8 as wheel is no longer bundled in virtualenv.
+[virtualenv:virtualenv.run.session] create virtual environment via CPython3Posix(dest=/private/var/folders/2y/95dclsn556j579143pjmqt000000gn/T/tmp4thnl31k/.venv, clear=False, no_vcs_ignore=False, global=False)
+[virtualenv:virtualenv.run.session] add activators for Bash, CShell, Fish, Nushell, PowerShell, Python
+[build:build] Getting build dependencies for wheel...
+[build:build] Building wheel...
+
+PEP517 build of a dependency failed
+
+Backend subprocess exited when trying to invoke build_wheel
+
+    | Command '['/var/folders/2y/95dclsn556j579143pjmqt000000gn/T/tmp4thnl31k/.venv/bin/python', '/Users/alina/Library/Application Support/pypoetry/venv/lib/python3.13/site-packages/pyproject_hooks/_in_process/_in_process.py', 'build_wheel', '/var/folders/2y/95dclsn556j579143pjmqt000000gn/T/tmpzongaca3']' returned non-zero exit status 1.
+    | 
+    | /var/folders/2y/95dclsn556j579143pjmqt000000gn/T/tmp4thnl31k/.venv/lib/python3.10/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: SetuptoolsDeprecationWarning: `project.license` as a TOML table is deprecated
+    | !!
+    | 
+    |         ********************************************************************************
+    |         Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+    | 
+    |         By 2027-Feb-18, you need to update your project and remove deprecated calls
+    |         or your builds will no longer be supported.
+    | 
+    |         See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+    |         ********************************************************************************
+    | 
+    | !!
+    |   corresp(dist, value, root_dir)
+    | /var/folders/2y/95dclsn556j579143pjmqt000000gn/T/tmp4thnl31k/.venv/lib/python3.10/site-packages/setuptools/config/_apply_pyprojecttoml.py:61: SetuptoolsDeprecationWarning: License classifiers are deprecated.
+    | !!
+    | 
+    |         ********************************************************************************
+    |         Please consider removing the following classifiers in favor of a SPDX license expression:
+    | 
+    |         License :: OSI Approved :: BSD License
+    | 
+    |         See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+    |         ********************************************************************************
+    | 
+    | !!
+    |   dist._finalize_license_expression()
+    | /var/folders/2y/95dclsn556j579143pjmqt000000gn/T/tmp4thnl31k/.venv/lib/python3.10/site-packages/setuptools/dist.py:765: SetuptoolsDeprecationWarning: License classifiers are deprecated.
+    | !!
+    | 
+    |         ********************************************************************************
+    |         Please consider removing the following classifiers in favor of a SPDX license expression:
+    | 
+    |         License :: OSI Approved :: BSD License
+    | 
+    |         See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+    |         ********************************************************************************
+    | 
+    | !!
+    |   self._finalize_license_expression()
+    | running bdist_wheel
+    | running build
+    | running build_py
+    | creating build/lib.macosx-11.0-arm64-cpython-310/pygraphviz
+    | copying pygraphviz/scraper.py -> build/lib.macosx-11.0-arm64-cpython-310/pygraphviz
+    | copying pygraphviz/graphviz.py -> build/lib.macosx-11.0-arm64-cpython-310/pygraphviz
+    | copying pygraphviz/__init__.py -> build/lib.macosx-11.0-arm64-cpython-310/pygraphviz
+    | copying pygraphviz/agraph.py -> build/lib.macosx-11.0-arm64-cpython-310/pygraphviz
+    | copying pygraphviz/testing.py -> build/lib.macosx-11.0-arm64-cpython-310/pygraphviz
+    | creating build/lib.macosx-11.0-arm64-cpython-310/pygraphviz/tests
+    | copying pygraphviz/tests/test_unicode.py -> build/lib.macosx-11.0-arm64-cpython-310/pygraphviz/tests
+    | copying pygraphviz/tests/test_scraper.py -> build/lib.macosx-11.0-arm64-cpython-310/pygraphviz/tests
+    | copying pygraphviz/tests/test_readwrite.py -> build/lib.macosx-11.0-arm64-cpython-310/pygraphviz/tests
+    | copying pygraphviz/tests/test_string.py -> build/lib.macosx-11.0-arm64-cpython-310/pygraphviz/tests
+    | copying pygraphviz/tests/__init__.py -> build/lib.macosx-11.0-arm64-cpython-310/pygraphviz/tests
+    | copying pygraphviz/tests/test_html.py -> build/lib.macosx-11.0-arm64-cpython-310/pygraphviz/tests
+    | copying pygraphviz/tests/test_node_attributes.py -> build/lib.macosx-11.0-arm64-cpython-310/pygraphviz/tests
+    | copying pygraphviz/tests/test_drawing.py -> build/lib.macosx-11.0-arm64-cpython-310/pygraphviz/tests
+    | copying pygraphviz/tests/test_repr_mimebundle.py -> build/lib.macosx-11.0-arm64-cpython-310/pygraphviz/tests
+    | copying pygraphviz/tests/test_subgraph.py -> build/lib.macosx-11.0-arm64-cpython-310/pygraphviz/tests
+    | copying pygraphviz/tests/test_close.py -> build/lib.macosx-11.0-arm64-cpython-310/pygraphviz/tests
+    | copying pygraphviz/tests/test_edge_attributes.py -> build/lib.macosx-11.0-arm64-cpython-310/pygraphviz/tests
+    | copying pygraphviz/tests/test_clear.py -> build/lib.macosx-11.0-arm64-cpython-310/pygraphviz/tests
+    | copying pygraphviz/tests/test_layout.py -> build/lib.macosx-11.0-arm64-cpython-310/pygraphviz/tests
+    | copying pygraphviz/tests/test_attribute_defaults.py -> build/lib.macosx-11.0-arm64-cpython-310/pygraphviz/tests
+    | copying pygraphviz/tests/test_graph.py -> build/lib.macosx-11.0-arm64-cpython-310/pygraphviz/tests
+    | running egg_info
+    | writing pygraphviz.egg-info/PKG-INFO
+    | writing dependency_links to pygraphviz.egg-info/dependency_links.txt
+    | writing top-level names to pygraphviz.egg-info/top_level.txt
+    | reading manifest file 'pygraphviz.egg-info/SOURCES.txt'
+    | reading manifest template 'MANIFEST.in'
+    | warning: no files found matching '*.swg'
+    | warning: no files found matching '*.png' under directory 'doc'
+    | warning: no files found matching '*.html' under directory 'doc'
+    | warning: no files found matching '*.txt' under directory 'doc'
+    | warning: no files found matching '*.css' under directory 'doc'
+    | warning: no previously-included files matching '*~' found anywhere in distribution
+    | warning: no previously-included files matching '*.pyc' found anywhere in distribution
+    | warning: no previously-included files matching '.svn' found anywhere in distribution
+    | no previously-included directories found matching 'doc/build'
+    | adding license file 'LICENSE'
+    | writing manifest file 'pygraphviz.egg-info/SOURCES.txt'
+    | copying pygraphviz/graphviz.i -> build/lib.macosx-11.0-arm64-cpython-310/pygraphviz
+    | copying pygraphviz/graphviz_wrap.c -> build/lib.macosx-11.0-arm64-cpython-310/pygraphviz
+    | running build_ext
+    | building 'pygraphviz._graphviz' extension
+    | clang -I/include -I/include/graphviz -DSWIG_PYTHON_STRICT_BYTE_CHAR -I/var/folders/2y/95dclsn556j579143pjmqt000000gn/T/tmp4thnl31k/.venv/include -I/Users/alina/miniconda3/envs/interpbench/include/python3.10 -c pygraphviz/graphviz_wrap.c -o build/temp.macosx-11.0-arm64-cpython-310/pygraphviz/graphviz_wrap.o
+    | pygraphviz/graphviz_wrap.c:9:9: warning: 'SWIG_PYTHON_STRICT_BYTE_CHAR' macro redefined [-Wmacro-redefined]
+    |     9 | #define SWIG_PYTHON_STRICT_BYTE_CHAR
+    |       |         ^
+    | <command line>:1:9: note: previous definition is here
+    |     1 | #define SWIG_PYTHON_STRICT_BYTE_CHAR 1
+    |       |         ^
+    | pygraphviz/graphviz_wrap.c:3023:10: fatal error: 'graphviz/cgraph.h' file not found
+    |  3023 | #include "graphviz/cgraph.h"
+    |       |          ^~~~~~~~~~~~~~~~~~~
+    | 1 warning and 1 error generated.
+    | error: Command '['clang', '-I/include', '-I/include/graphviz', '-DSWIG_PYTHON_STRICT_BYTE_CHAR', '-I/var/folders/2y/95dclsn556j579143pjmqt000000gn/T/tmp4thnl31k/.venv/include', '-I/Users/alina/miniconda3/envs/interpbench/include/python3.10', '-c', 'pygraphviz/graphviz_wrap.c', '-o', 'build/temp.macosx-11.0-arm64-cpython-310/pygraphviz/graphviz_wrap.o']' returned non-zero exit status 1.
+
+Note: This error originates from the build backend, and is likely not a problem with poetry but one of the following issues with pygraphviz (1.13)
+
+  - not supporting PEP 517 builds
+  - not specifying PEP 517 build requirements correctly
+  - the build requirements are incompatible with your operating system or Python version
+  - the build requirements are missing system dependencies (eg: compilers, libraries, headers).
+
+You can verify this by running pip wheel --no-cache-dir --use-pep517 "pygraphviz (==1.13)".
+
+Installing /Users/alina/miniconda3/envs/interpbench/bin/tqdm over existing file
+Installing /Users/alina/miniconda3/envs/interpbench/lib/python3.10/site-packages/tqdm/__init__.py over existing file
+Installing /Users/alina/miniconda3/envs/interpbench/lib/python3.10/site-packages/tqdm/__main__.py over existing file
+Installing /Users/alina/miniconda3/envs/interpbench/lib/python3.10/site-packages/tqdm/_dist_ver.py over existing file
+Installing /Users/alina/miniconda3/envs/interpbench/lib/python3.10/site-packages/tqdm/_main.py over existing file
+Installing /Users/alina/miniconda3/envs/interpbench/lib/python3.10/site-packages/tqdm/_monitor.py over existing file
+Installing /Users/alina/miniconda3/envs/interpbench/lib/python3.10/site-packages/tqdm/_tqdm.py over existing file
+Installing /Users/alina/miniconda3/envs/interpbench/lib/python3.10/site-packages/tqdm/_tqdm_gui.py over existing file
+Installing /Users/alina/miniconda3/envs/interpbench/lib/python3.10/site-packages/tqdm/_tqdm_notebook.py over existing file
+Installing /Users/alina/miniconda3/envs/interpbench/lib/python3.10/site-packages/tqdm/_tqdm_pandas.py over existing file
+Installing /Users/alina/miniconda3/envs/interpbench/lib/python3.10/site-packages/tqdm/_utils.py over existing file
+Installing /Users/alina/miniconda3/envs/interpbench/lib/python3.10/site-packages/tqdm/asyncio.py over existing file
+Installing /Users/alina/miniconda3/envs/interpbench/lib/python3.10/site-packages/tqdm/auto.py over existing file
+Installing /Users/alina/miniconda3/envs/interpbench/lib/python3.10/site-packages/tqdm/autonotebook.py over existing file
+Installing /Users/alina/miniconda3/envs/interpbench/lib/python3.10/site-packages/tqdm/cli.py over existing file
+Installing /Users/alina/miniconda3/envs/interpbench/lib/python3.10/site-packages/tqdm/completion.sh over existing file
+Installing /Users/alina/miniconda3/envs/interpbench/lib/python3.10/site-packages/tqdm/dask.py over existing file
+Installing /Users/alina/miniconda3/envs/interpbench/lib/python3.10/site-packages/tqdm/gui.py over existing file
+Installing /Users/alina/miniconda3/envs/interpbench/lib/python3.10/site-packages/tqdm/keras.py over existing file
+Installing /Users/alina/miniconda3/envs/interpbench/lib/python3.10/site-packages/tqdm/notebook.py over existing file
+Installing /Users/alina/miniconda3/envs/interpbench/lib/python3.10/site-packages/tqdm/rich.py over existing file
+Installing /Users/alina/miniconda3/envs/interpbench/lib/python3.10/site-packages/tqdm/std.py over existing file
+Installing /Users/alina/miniconda3/envs/interpbench/lib/python3.10/site-packages/tqdm/tk.py over existing file
+Installing /Users/alina/miniconda3/envs/interpbench/lib/python3.10/site-packages/tqdm/tqdm.1 over existing file
+Installing /Users/alina/miniconda3/envs/interpbench/lib/python3.10/site-packages/tqdm/utils.py over existing file
+Installing /Users/alina/miniconda3/envs/interpbench/lib/python3.10/site-packages/tqdm/version.py over existing file
+Installing /Users/alina/miniconda3/envs/interpbench/lib/python3.10/site-packages/tqdm/contrib/__init__.py over existing file
+Installing /Users/alina/miniconda3/envs/interpbench/lib/python3.10/site-packages/tqdm/contrib/bells.py over existing file
+Installing /Users/alina/miniconda3/envs/interpbench/lib/python3.10/site-packages/tqdm/contrib/concurrent.py over existing file
+Installing /Users/alina/miniconda3/envs/interpbench/lib/python3.10/site-packages/tqdm/contrib/discord.py over existing file
+Installing /Users/alina/miniconda3/envs/interpbench/lib/python3.10/site-packages/tqdm/contrib/itertools.py over existing file
+Installing /Users/alina/miniconda3/envs/interpbench/lib/python3.10/site-packages/tqdm/contrib/logging.py over existing file
+Installing /Users/alina/miniconda3/envs/interpbench/lib/python3.10/site-packages/tqdm/contrib/slack.py over existing file
+Installing /Users/alina/miniconda3/envs/interpbench/lib/python3.10/site-packages/tqdm/contrib/telegram.py over existing file
+Installing /Users/alina/miniconda3/envs/interpbench/lib/python3.10/site-packages/tqdm/contrib/utils_worker.py over existing file
+[virtualenv:virtualenv.discovery.builtin] find interpreter for spec PythonSpec(path=/Users/alina/miniconda3/envs/interpbench/bin/python3.10)
+[virtualenv:virtualenv.discovery.builtin] proposed PythonInfo(spec=CPython3.10.22.final.0-64, exe=/Users/alina/miniconda3/envs/interpbench/bin/python3.10, platform=darwin, version='3.10.22 | packaged by conda-forge | (main, Oct  6 2026, 22:55:54) [Clang 19.1.7 ]', encoding_fs_io=utf-8-utf-8)
+[virtualenv:virtualenv.seed.embed.base_embed] The --no-wheel and --wheel options are deprecated. They have no effect for Python > 3.8 as wheel is no longer bundled in virtualenv.
+[virtualenv:virtualenv.run.session] create virtual environment via CPython3Posix(dest=/private/var/folders/2y/95dclsn556j579143pjmqt000000gn/T/tmpm6nhe27b/.venv, clear=False, no_vcs_ignore=False, global=False)
+[virtualenv:virtualenv.run.session] add activators for Bash, CShell, Fish, Nushell, PowerShell, Python
+[build:build] Getting build dependencies for wheel...
+[build:build] Building wheel...
+EXIT 1

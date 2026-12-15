@@ -1,0 +1,49 @@
+
+Running acdc on /Users/alina/columbia_research/causal_mech_interp/InterpBench/circuits_benchmark/benchmark/cases/case_13.py
+Running ACDC evaluation for case 13 (interp_bench)
+Output directory: smoke/case13_t0.0/acdc/13/interp_bench/threshold_0.0
+Moving model to device:  cpu
+          | 0/1 [00:00<?, ?it/s]ACDC τ=0.0000000          | 0/1 [00:00<?, ?it/s]
+          | 0/110 [00:00<?, ?it/s][A
+Removed: 0, Left: 6, Current:'MLP 1->Resid End'▌         | 6/110 [00:00<00:01, 54.37it/s][A
+Removed: 0, Left: 12, Current:'MLP 0->MLP 1'█         | 12/110 [00:00<00:01, 55.98it/s]  [A
+Removed: 0, Left: 18, Current:'A1.3->MLP 1'█▋        | 18/110 [00:00<00:01, 56.60it/s] [A
+Removed: 1, Left: 23, Current:'A0.2->A1.1.K'██▏       | 24/110 [00:00<00:01, 56.05it/s][A
+Removed: 3, Left: 27, Current:'A0.3->A1.3.K'██▋       | 30/110 [00:00<00:01, 54.78it/s][A
+Removed: 5, Left: 31, Current:'A0.0->A1.3.K'███▎      | 36/110 [00:00<00:01, 54.92it/s][A
+Removed: 7, Left: 35, Current:'A0.2->A1.0.V'███▊      | 42/110 [00:00<00:01, 54.60it/s][A
+Removed: 9, Left: 39, Current:'MLP 0->A1.1.K'████▎     | 48/110 [00:00<00:01, 54.86it/s][A
+Removed: 9, Left: 45, Current:'A0.3->A1.0.Q'████▉     | 54/110 [00:00<00:01, 55.22it/s] [A
+Removed: 12, Left: 48, Current:'A0.1->A1.2.V'█████▍    | 60/110 [00:01<00:00, 55.45it/s][A
+Removed: 13, Left: 53, Current:'A0.3->A1.2.V'██████    | 66/110 [00:01<00:00, 55.16it/s][A
+Removed: 13, Left: 59, Current:'A0.1->A1.1.Q'██████▌   | 72/110 [00:01<00:00, 55.66it/s][A
+Removed: 13, Left: 65, Current:'Resid Start->A1.0.V'███████   | 78/110 [00:01<00:00, 56.16it/s][A
+Removed: 14, Left: 70, Current:'A0.3->A1.3.Q'███████▋  | 84/110 [00:01<00:00, 55.87it/s]       [A
+Removed: 15, Left: 75, Current:'A0.1->A1.1.K'████████▏ | 90/110 [00:01<00:00, 55.59it/s][A
+Removed: 16, Left: 80, Current:'A0.1->MLP 0'████████▋ | 96/110 [00:01<00:00, 47.35it/s] [A
+Removed: 16, Left: 85, Current:'Resid Start->A0.2.Q'█████████▏| 101/110 [00:01<00:00, 38.62it/s][A
+Removed: 16, Left: 90, Current:'Resid Start->A0.2.V'█████████▋| 106/110 [00:02<00:00, 35.02it/s][A
+Removed: 16, Left: 94, Current:'Resid Start->A0.1.K'██████████| 110/110 [00:02<00:00, 31.60it/s][A
+                                                                                                [AACDC τ=0.0000000██████████| 1/1 [00:02<00:00,  2.47s/it]ACDC τ=0.0000000██████████| 1/1 [00:02<00:00,  2.47s/it]
+Done running acdc: 
+[blocks.0.attn.hook_result[0], blocks.1.hook_v_input[1], blocks.0.attn.hook_result[2], blocks.1.hook_k_input[1], blocks.0.hook_mlp_out, blocks.1.hook_mlp_in, blocks.1.attn.hook_result[0], blocks.0.hook_resid_pre, blocks.1.hook_v_input[3], blocks.1.hook_q_input[1], blocks.0.hook_mlp_in, blocks.0.attn.hook_result[1], blocks.1.hook_v_input[0], blocks.1.attn.hook_result[2], blocks.1.hook_resid_post, blocks.0.hook_k_input[3], blocks.1.hook_k_input[2], blocks.1.hook_v_input[2], blocks.1.hook_q_input[0], blocks.1.hook_k_input[3], blocks.1.hook_k_input[0], blocks.0.hook_v_input[0], blocks.0.hook_q_input[2], blocks.0.hook_k_input[2], blocks.0.hook_v_input[3], blocks.0.hook_k_input[0], blocks.1.hook_q_input[2], blocks.1.hook_q_input[3], blocks.1.attn.hook_result[1], blocks.0.attn.hook_result[3], blocks.0.hook_v_input[1], blocks.0.hook_v_input[2], blocks.1.hook_mlp_out, blocks.1.attn.hook_result[3], blocks.0.hook_q_input[3], blocks.0.hook_q_input[0], blocks.0.hook_q_input[1], blocks.0.hook_k_input[1]] [(blocks.0.attn.hook_result[0], blocks.1.hook_v_input[1]), (blocks.0.attn.hook_result[0], blocks.1.hook_q_input[1]), (blocks.0.attn.hook_result[0], blocks.0.hook_mlp_in), (blocks.0.attn.hook_result[0], blocks.1.hook_q_input[0]), (blocks.0.attn.hook_result[0], blocks.1.hook_k_input[0]), (blocks.0.attn.hook_result[0], blocks.1.hook_v_input[0]), (blocks.0.attn.hook_result[0], blocks.1.hook_k_input[2]), (blocks.0.attn.hook_result[0], blocks.1.hook_resid_post), (blocks.0.attn.hook_result[0], blocks.1.hook_mlp_in), (blocks.0.attn.hook_result[0], blocks.1.hook_v_input[3]), (blocks.0.attn.hook_result[0], blocks.1.hook_q_input[2]), (blocks.0.attn.hook_result[0], blocks.1.hook_q_input[3]), (blocks.0.attn.hook_result[0], blocks.1.hook_v_input[2]), (blocks.0.attn.hook_result[2], blocks.1.hook_k_input[1]), (blocks.0.attn.hook_result[2], blocks.1.hook_k_input[3]), (blocks.0.attn.hook_result[2], blocks.1.hook_v_input[0]), (blocks.0.attn.hook_result[2], blocks.1.hook_k_input[0]), (blocks.0.attn.hook_result[2], blocks.1.hook_resid_post), (blocks.0.attn.hook_result[2], blocks.1.hook_q_input[1]), (blocks.0.attn.hook_result[2], blocks.1.hook_v_input[2]), (blocks.0.attn.hook_result[2], blocks.1.hook_v_input[1]), (blocks.0.attn.hook_result[2], blocks.1.hook_mlp_in), (blocks.0.attn.hook_result[2], blocks.1.hook_v_input[3]), (blocks.0.attn.hook_result[2], blocks.0.hook_mlp_in), (blocks.0.hook_mlp_out, blocks.1.hook_mlp_in), (blocks.0.hook_mlp_out, blocks.1.hook_q_input[1]), (blocks.0.hook_mlp_out, blocks.1.hook_v_input[2]), (blocks.0.hook_mlp_out, blocks.1.hook_v_input[1]), (blocks.0.hook_mlp_out, blocks.1.hook_k_input[1]), (blocks.0.hook_mlp_out, blocks.1.hook_v_input[3]), (blocks.0.hook_mlp_out, blocks.1.hook_q_input[2]), (blocks.0.hook_mlp_out, blocks.1.hook_q_input[3]), (blocks.0.hook_mlp_out, blocks.1.hook_q_input[0]), (blocks.0.hook_mlp_out, blocks.1.hook_k_input[2]), (blocks.0.hook_mlp_out, blocks.1.hook_k_input[0]), (blocks.0.hook_mlp_out, blocks.1.hook_resid_post), (blocks.0.hook_mlp_out, blocks.1.hook_k_input[3]), (blocks.0.hook_mlp_out, blocks.1.hook_v_input[0]), (blocks.1.attn.hook_result[0], blocks.1.hook_mlp_in), (blocks.1.attn.hook_result[0], blocks.1.hook_resid_post), (blocks.0.hook_resid_pre, blocks.1.hook_v_input[3]), (blocks.0.hook_resid_pre, blocks.0.hook_k_input[3]), (blocks.0.hook_resid_pre, blocks.1.hook_v_input[1]), (blocks.0.hook_resid_pre, blocks.1.hook_resid_post), (blocks.0.hook_resid_pre, blocks.1.hook_mlp_in), (blocks.0.hook_resid_pre, blocks.0.hook_v_input[0]), (blocks.0.hook_resid_pre, blocks.0.hook_q_input[2]), (blocks.0.hook_resid_pre, blocks.0.hook_k_input[2]), (blocks.0.hook_resid_pre, blocks.0.hook_v_input[3]), (blocks.0.hook_resid_pre, blocks.0.hook_k_input[0]), (blocks.0.hook_resid_pre, blocks.0.hook_mlp_in), (blocks.0.hook_resid_pre, blocks.0.hook_v_input[1]), (blocks.0.hook_resid_pre, blocks.0.hook_v_input[2]), (blocks.0.hook_resid_pre, blocks.1.hook_q_input[2]), (blocks.0.hook_resid_pre, blocks.0.hook_q_input[3]), (blocks.0.hook_resid_pre, blocks.1.hook_q_input[0]), (blocks.0.hook_resid_pre, blocks.1.hook_v_input[0]), (blocks.0.hook_resid_pre, blocks.1.hook_k_input[0]), (blocks.0.hook_resid_pre, blocks.1.hook_k_input[1]), (blocks.0.hook_resid_pre, blocks.0.hook_q_input[0]), (blocks.0.hook_resid_pre, blocks.1.hook_k_input[2]), (blocks.0.hook_resid_pre, blocks.0.hook_q_input[1]), (blocks.0.hook_resid_pre, blocks.0.hook_k_input[1]), (blocks.0.attn.hook_result[1], blocks.1.hook_v_input[0]), (blocks.0.attn.hook_result[1], blocks.1.hook_k_input[2]), (blocks.0.attn.hook_result[1], blocks.1.hook_resid_post), (blocks.0.attn.hook_result[1], blocks.1.hook_mlp_in), (blocks.0.attn.hook_result[1], blocks.1.hook_q_input[0]), (blocks.0.attn.hook_result[1], blocks.1.hook_v_input[2]), (blocks.0.attn.hook_result[1], blocks.1.hook_v_input[1]), (blocks.0.attn.hook_result[1], blocks.1.hook_v_input[3]), (blocks.0.attn.hook_result[1], blocks.1.hook_q_input[1]), (blocks.0.attn.hook_result[1], blocks.0.hook_mlp_in), (blocks.0.attn.hook_result[1], blocks.1.hook_k_input[3]), (blocks.0.attn.hook_result[1], blocks.1.hook_k_input[0]), (blocks.0.attn.hook_result[1], blocks.1.hook_k_input[1]), (blocks.0.attn.hook_result[1], blocks.1.hook_q_input[2]), (blocks.1.attn.hook_result[2], blocks.1.hook_resid_post), (blocks.1.attn.hook_result[2], blocks.1.hook_mlp_in), (blocks.1.attn.hook_result[1], blocks.1.hook_resid_post), (blocks.1.attn.hook_result[1], blocks.1.hook_mlp_in), (blocks.0.attn.hook_result[3], blocks.1.hook_v_input[0]), (blocks.0.attn.hook_result[3], blocks.1.hook_q_input[0]), (blocks.0.attn.hook_result[3], blocks.1.hook_k_input[0]), (blocks.0.attn.hook_result[3], blocks.1.hook_v_input[2]), (blocks.0.attn.hook_result[3], blocks.1.hook_v_input[1]), (blocks.0.attn.hook_result[3], blocks.1.hook_resid_post), (blocks.0.attn.hook_result[3], blocks.1.hook_mlp_in), (blocks.0.attn.hook_result[3], blocks.1.hook_v_input[3]), (blocks.0.attn.hook_result[3], blocks.1.hook_q_input[3]), (blocks.0.attn.hook_result[3], blocks.0.hook_mlp_in), (blocks.1.hook_mlp_out, blocks.1.hook_resid_post), (blocks.1.attn.hook_result[3], blocks.1.hook_resid_post), (blocks.1.attn.hook_result[3], blocks.1.hook_mlp_in)]
+hl_ll_corr: {TracrHLNode(name: blocks.0.attn.hook_result,
+ label: shift_by(-1)_2,
+ classes: 0,
+ index: [:, :, 0, :]
+): {LLNode(name='blocks.0.attn.hook_result', index=[:, :, 0, :], subspace=None)}, TracrHLNode(name: blocks.0.mlp.hook_post,
+ label: sequence_map_1,
+ classes: 0,
+ index: [:]
+): {LLNode(name='blocks.0.mlp.hook_post', index=[:], subspace=None)}}
+Calculating FPR and TPR for threshold 0.0
+
+Summary:
+ - Nodes TP rate: 1.0
+ - Nodes FP rate: 1.0
+ - Edges TP rate: 1.0
+ - Edges FP rate: 1.0
+Saved result to smoke/case13_t0.0/acdc/13/interp_bench/threshold_0.0/result.txt and smoke/case13_t0.0/acdc/13/interp_bench/threshold_0.0/result.pkl
+real 6.56
+user 14.23
+sys 1.92

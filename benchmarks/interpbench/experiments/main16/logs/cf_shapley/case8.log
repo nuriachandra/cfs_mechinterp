@@ -1,0 +1,16 @@
+/Users/alina/miniconda3/envs/interpbench/bin/python /Users/alina/columbia_research/causal_mech_interp/eval_main16/scripts/shapley_run.py --case 8 --mode exact --pairing index --n-samples 1000 --threads 3
+  pairs 1000/1000 (11s)
+
+case 8 (classification, exact), 1000 pairs, v(all) = 147.6
+  GT MLP0   phi =  147.5 [ 143.7,  151.3] share =  0.9994
+     L0H2   phi =  0.1187 [ 0.1003,  0.1376] share =  0.0008
+     L1H3   phi = -0.09269 [-0.1047, -0.08118] share = -0.0006
+     MLP1   phi =  0.07687 [ 0.06407,  0.08876] share =  0.0005
+     L0H0   phi = -0.03387 [-0.03865, -0.0291] share = -0.0002
+     L1H0   phi =  0.01927 [ 0.01114,  0.02729] share =  0.0001
+     L0H3   phi =  0.009503 [ 0.009126,  0.009895] share =  0.0001
+     L1H1   phi = -0.009396 [-0.01169, -0.007041] share = -0.0001
+     L0H1   phi =  4.849e-07 [ 4.007e-07,  5.681e-07] share =  0.0000
+     L1H2   phi =  0 [ 0,  0] share =  0.0000
+pred (|share|>=0.03) = ['MLP0']; GT = ['MLP0']
+node AUROC = 1.000, top-1 = GT: True

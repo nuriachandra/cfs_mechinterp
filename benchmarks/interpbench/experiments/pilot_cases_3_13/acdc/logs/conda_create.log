@@ -1,0 +1,171 @@
+Retrieving notices: ...working... done
+Channels:
+ - conda-forge
+Platform: osx-arm64
+Collecting package metadata (repodata.json): ...working... done
+Solving environment: ...working... done
+
+## Package Plan ##
+
+  environment location: /Users/alina/miniconda3/envs/interpbench
+
+  added / updated specs:
+    - graphviz
+    - pkg-config
+    - python=3.10
+
+
+The following packages will be downloaded:
+
+    package                    |            build
+    ---------------------------|-----------------
+    adwaita-icon-theme-51.0    |           unix_0         671 KB  conda-forge
+    atk-1.0-2.38.0             |       hd03087b_2         339 KB  conda-forge
+    bzip2-1.0.8                |      h4e30115_10         122 KB  conda-forge
+    ca-certificates-2026.10.23 |       hbd8a1cb_0         127 KB  conda-forge
+    cairo-1.18.6               |       h580cee5_0         825 KB  conda-forge
+    epoxy-1.5.10               |       hc919400_2         289 KB  conda-forge
+    font-ttf-dejavu-sans-mono-2.37|       hab24e00_0         388 KB  conda-forge
+    font-ttf-inconsolata-3.000 |       h77eed37_0          94 KB  conda-forge
+    font-ttf-source-code-pro-2.038|       h77eed37_0         684 KB  conda-forge
+    font-ttf-ubuntu-0.83       |       h77eed37_3         1.5 MB  conda-forge
+    fontconfig-2.18.3          |       h81aa574_1         259 KB  conda-forge
+    fonts-conda-ecosystem-1    |                0           4 KB  conda-forge
+    fonts-conda-forge-1        |       hc364b38_1           4 KB  conda-forge
+    freetype-2.14.3            |       hce30654_2         171 KB  conda-forge
+    fribidi-1.0.18             |       hb001647_0          63 KB  conda-forge
+    gdk-pixbuf-2.44.8          |       h5867e2c_2         540 KB  conda-forge
+    glib-tools-2.90.0          |       h06d1d6c_0         198 KB  conda-forge
+    graphite2-1.3.15           |       h784d473_1          84 KB  conda-forge
+    graphviz-14.1.2            |       hec8c438_0         2.1 MB  conda-forge
+    gtk3-3.24.52               |       hc0f3e19_0         9.0 MB  conda-forge
+    gts-0.7.6                  |       he42f4ea_4         297 KB  conda-forge
+    harfbuzz-15.0.0            |       hce30654_0          11 KB  conda-forge
+    hicolor-icon-theme-0.17    |       h5ce3bf5_4          14 KB  conda-forge
+    icu-78.3                   |  py310h579977c_2        13.4 MB  conda-forge
+    lerc-4.3.0                 |       h0699d0c_0         184 KB  conda-forge
+    libcxx-23.1.5              |       h55c6f16_0         564 KB  conda-forge
+    libdeflate-1.26            |       h72bfca4_0          54 KB  conda-forge
+    libexpat-2.9.0             |       h6111c0a_0          68 KB  conda-forge
+    libffi-3.7.0               |       h47dc5ef_1          43 KB  conda-forge
+    libfreetype-2.14.3         |       hce30654_2           8 KB  conda-forge
+    libfreetype6-2.14.3        |       h2ed5691_2         333 KB  conda-forge
+    libgd-2.3.3                |      h05bcc79_12         156 KB  conda-forge
+    libglib-2.90.0             |       hccd281b_0         4.3 MB  conda-forge
+    libharfbuzz-15.0.0         |       hcda0f7c_0         1.1 MB  conda-forge
+    libharfbuzz-devel-15.0.0   |       hcda0f7c_0         1.6 MB  conda-forge
+    libiconv-1.18              |       he4c29f2_3         733 KB  conda-forge
+    libintl-0.25.1             |       hae62183_2          88 KB  conda-forge
+    libjpeg-turbo-3.2.1        |       hb001647_0         543 KB  conda-forge
+    liblzma-5.8.3              |       h8088a28_1          90 KB  conda-forge
+    libpango-1.58.2            |       hc2ac4f2_3         301 KB  conda-forge
+    libpango-devel-1.58.2      |       haa2d88b_3         209 KB  conda-forge
+    libpng-1.6.59              |       hf5e6511_0         283 KB  conda-forge
+    librsvg-2.62.4             |       hc8ac265_0         3.7 MB  conda-forge
+    libsqlite-3.54.1           |       hca69786_0         931 KB  conda-forge
+    libtiff-4.7.2              |       h87d37ca_2         371 KB  conda-forge
+    libwebp-base-1.6.0         |       h202fb40_1         288 KB  conda-forge
+    libxml2-16-2.15.4          |       heb56d2d_1         458 KB  conda-forge
+    libzlib-1.3.2              |       h8088a28_3          47 KB  conda-forge
+    ncurses-6.6                |       he64c551_1         785 KB  conda-forge
+    openssl-3.6.5              |       h55eecbc_0         3.0 MB  conda-forge
+    packaging-26.3             |     pyhc364b38_0         114 KB  conda-forge
+    pango-1.58.2               |       hc6efcc1_3          15 KB  conda-forge
+    pcre2-10.47                |       he63d830_1         832 KB  conda-forge
+    pip-26.2.1                 |     pyh8b19718_0         1.1 MB  conda-forge
+    pixman-0.46.4              |       h784d473_3         194 KB  conda-forge
+    pkg-config-0.29.2          |    he0b766d_1013         267 KB  conda-forge
+    python-3.10.22             |hac0b6dc_0_cpython        12.3 MB  conda-forge
+    readline-8.3               |       h8b90a29_1         307 KB  conda-forge
+    setuptools-84.0.0          |     pyh332efcf_0         512 KB  conda-forge
+    tk-8.6.13                  |       hbeba79b_4         3.2 MB  conda-forge
+    tzdata-2026e               |       h5d301ff_0         116 KB  conda-forge
+    wheel-0.48.0               |     pyhd8ed1ab_0          34 KB  conda-forge
+    zstd-1.5.7                 |       hf451053_7         424 KB  conda-forge
+    ------------------------------------------------------------
+                                           Total:        70.5 MB
+
+The following NEW packages will be INSTALLED:
+
+  adwaita-icon-theme conda-forge/noarch::adwaita-icon-theme-51.0-unix_0 
+  atk-1.0            conda-forge/osx-arm64::atk-1.0-2.38.0-hd03087b_2 
+  bzip2              conda-forge/osx-arm64::bzip2-1.0.8-h4e30115_10 
+  ca-certificates    conda-forge/noarch::ca-certificates-2026.10.23-hbd8a1cb_0 
+  cairo              conda-forge/osx-arm64::cairo-1.18.6-h580cee5_0 
+  epoxy              conda-forge/osx-arm64::epoxy-1.5.10-hc919400_2 
+  font-ttf-dejavu-s~ conda-forge/noarch::font-ttf-dejavu-sans-mono-2.37-hab24e00_0 
+  font-ttf-inconsol~ conda-forge/noarch::font-ttf-inconsolata-3.000-h77eed37_0 
+  font-ttf-source-c~ conda-forge/noarch::font-ttf-source-code-pro-2.038-h77eed37_0 
+  font-ttf-ubuntu    conda-forge/noarch::font-ttf-ubuntu-0.83-h77eed37_3 
+  fontconfig         conda-forge/osx-arm64::fontconfig-2.18.3-h81aa574_1 
+  fonts-conda-ecosy~ conda-forge/noarch::fonts-conda-ecosystem-1-0 
+  fonts-conda-forge  conda-forge/noarch::fonts-conda-forge-1-hc364b38_1 
+  freetype           conda-forge/osx-arm64::freetype-2.14.3-hce30654_2 
+  fribidi            conda-forge/osx-arm64::fribidi-1.0.18-hb001647_0 
+  gdk-pixbuf         conda-forge/osx-arm64::gdk-pixbuf-2.44.8-h5867e2c_2 
+  glib-tools         conda-forge/osx-arm64::glib-tools-2.90.0-h06d1d6c_0 
+  graphite2          conda-forge/osx-arm64::graphite2-1.3.15-h784d473_1 
+  graphviz           conda-forge/osx-arm64::graphviz-14.1.2-hec8c438_0 
+  gtk3               conda-forge/osx-arm64::gtk3-3.24.52-hc0f3e19_0 
+  gts                conda-forge/osx-arm64::gts-0.7.6-he42f4ea_4 
+  harfbuzz           conda-forge/osx-arm64::harfbuzz-15.0.0-hce30654_0 
+  hicolor-icon-theme conda-forge/osx-arm64::hicolor-icon-theme-0.17-h5ce3bf5_4 
+  icu                conda-forge/osx-arm64::icu-78.3-py310h579977c_2 
+  lerc               conda-forge/osx-arm64::lerc-4.3.0-h0699d0c_0 
+  libcxx             conda-forge/osx-arm64::libcxx-23.1.5-h55c6f16_0 
+  libdeflate         conda-forge/osx-arm64::libdeflate-1.26-h72bfca4_0 
+  libexpat           conda-forge/osx-arm64::libexpat-2.9.0-h6111c0a_0 
+  libffi             conda-forge/osx-arm64::libffi-3.7.0-h47dc5ef_1 
+  libfreetype        conda-forge/osx-arm64::libfreetype-2.14.3-hce30654_2 
+  libfreetype6       conda-forge/osx-arm64::libfreetype6-2.14.3-h2ed5691_2 
+  libgd              conda-forge/osx-arm64::libgd-2.3.3-h05bcc79_12 
+  libglib            conda-forge/osx-arm64::libglib-2.90.0-hccd281b_0 
+  libharfbuzz        conda-forge/osx-arm64::libharfbuzz-15.0.0-hcda0f7c_0 
+  libharfbuzz-devel  conda-forge/osx-arm64::libharfbuzz-devel-15.0.0-hcda0f7c_0 
+  libiconv           conda-forge/osx-arm64::libiconv-1.18-he4c29f2_3 
+  libintl            conda-forge/osx-arm64::libintl-0.25.1-hae62183_2 
+  libjpeg-turbo      conda-forge/osx-arm64::libjpeg-turbo-3.2.1-hb001647_0 
+  liblzma            conda-forge/osx-arm64::liblzma-5.8.3-h8088a28_1 
+  libpango           conda-forge/osx-arm64::libpango-1.58.2-hc2ac4f2_3 
+  libpango-devel     conda-forge/osx-arm64::libpango-devel-1.58.2-haa2d88b_3 
+  libpng             conda-forge/osx-arm64::libpng-1.6.59-hf5e6511_0 
+  librsvg            conda-forge/osx-arm64::librsvg-2.62.4-hc8ac265_0 
+  libsqlite          conda-forge/osx-arm64::libsqlite-3.54.1-hca69786_0 
+  libtiff            conda-forge/osx-arm64::libtiff-4.7.2-h87d37ca_2 
+  libwebp-base       conda-forge/osx-arm64::libwebp-base-1.6.0-h202fb40_1 
+  libxml2-16         conda-forge/osx-arm64::libxml2-16-2.15.4-heb56d2d_1 
+  libzlib            conda-forge/osx-arm64::libzlib-1.3.2-h8088a28_3 
+  ncurses            conda-forge/osx-arm64::ncurses-6.6-he64c551_1 
+  openssl            conda-forge/osx-arm64::openssl-3.6.5-h55eecbc_0 
+  packaging          conda-forge/noarch::packaging-26.3-pyhc364b38_0 
+  pango              conda-forge/osx-arm64::pango-1.58.2-hc6efcc1_3 
+  pcre2              conda-forge/osx-arm64::pcre2-10.47-he63d830_1 
+  pip                conda-forge/noarch::pip-26.2.1-pyh8b19718_0 
+  pixman             conda-forge/osx-arm64::pixman-0.46.4-h784d473_3 
+  pkg-config         conda-forge/osx-arm64::pkg-config-0.29.2-he0b766d_1013 
+  python             conda-forge/osx-arm64::python-3.10.22-hac0b6dc_0_cpython 
+  readline           conda-forge/osx-arm64::readline-8.3-h8b90a29_1 
+  setuptools         conda-forge/noarch::setuptools-84.0.0-pyh332efcf_0 
+  tk                 conda-forge/osx-arm64::tk-8.6.13-hbeba79b_4 
+  tzdata             conda-forge/noarch::tzdata-2026e-h5d301ff_0 
+  wheel              conda-forge/noarch::wheel-0.48.0-pyhd8ed1ab_0 
+  zstd               conda-forge/osx-arm64::zstd-1.5.7-hf451053_7 
+
+
+
+Downloading and Extracting Packages: ...working... done
+Preparing transaction: ...working... done
+Verifying transaction: ...working... done
+Executing transaction: ...working... 
+
+done
+#
+# To activate this environment, use
+#
+#     $ conda activate interpbench
+#
+# To deactivate an active environment, use
+#
+#     $ conda deactivate
+
+EXIT 0

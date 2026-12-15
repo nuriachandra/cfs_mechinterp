@@ -1,0 +1,12 @@
+n_layers=2 n_heads=4 d_model=20 d_mlp=80 act=gelu
+no patch                           KL=   0.00000  agree_with_clean_argmax=1.0000
+GT edge mlp0->resid_post           KL=   0.00000  agree_with_clean_argmax=1.0000
+non-GT edge mlp0->mlp1             KL=  45.45881  agree_with_clean_argmax=0.3951
+non-GT edge mlp1->resid_post       KL=  48.08792  agree_with_clean_argmax=0.3948
+mlp1 node resample (whole out)     KL=  48.08792  agree_with_clean_argmax=0.3948
+||d0|| mean per token: 32.91910171508789
+||unembed(d0)|| mean per token: 4.920468330383301
+||d1|| mean per token: 133.92465209960938
+||unembed(d1)|| mean per token: 80.55349731445312
+normalization_type: None
+tracr HL n_layers: 1 n_heads: 1

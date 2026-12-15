@@ -1,0 +1,57 @@
+/Users/alina/miniconda3/envs/interpbench/lib/python3.10/site-packages/huggingface_hub/file_download.py:1150: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+/Users/alina/miniconda3/envs/interpbench/lib/python3.10/site-packages/acdc/ioi/ioi_dataset.py:479: UserWarning: S2 index has been computed as the same for S and S2
+  warnings.warn("S2 index has been computed as the same for S and S2")
+Loaded pretrained model gpt2 into HookedTransformer
+model logit difference: clean prompts 3.996, corrupted prompts -0.019
+  pairs 100/100, 312300 passes (644s)
+
+100 pairs, 10 samples per component, 312300 passes, 643.9 s
+v(all) = 4.015 (NTE of patching every head and MLP); sum of phi = 3.953
+
+Top 30 heads by |phi|:
+    1 L8H10   s2 inhibition      phi =  0.378 [ 0.337,  0.413]  se_mc = 0.016
+    2 L5H5    induction          phi =  0.261 [ 0.229,  0.291]  se_mc = 0.013
+    3 L7H9    s2 inhibition      phi =  0.224 [ 0.197,  0.251]  se_mc = 0.010
+    4 L0H10   duplicate token    phi =  0.208 [ 0.178,  0.241]  se_mc = 0.012
+    5 L3H0    duplicate token    phi =  0.184 [ 0.163,  0.207]  se_mc = 0.010
+    6 L11H2   backup name mover  phi = -0.179 [-0.236, -0.123]  se_mc = 0.011
+    7 L5H9    induction          phi =  0.170 [ 0.145,  0.198]  se_mc = 0.010
+    8 L0H1    duplicate token    phi =  0.164 [ 0.130,  0.201]  se_mc = 0.014
+    9 L7H3    s2 inhibition      phi =  0.117 [ 0.096,  0.138]  se_mc = 0.007
+   10 L9H8                       phi = -0.111 [-0.135, -0.087]  se_mc = 0.005
+   11 L4H11   previous token     phi =  0.102 [ 0.087,  0.119]  se_mc = 0.007
+   12 L9H6    name mover         phi = -0.092 [-0.128, -0.053]  se_mc = 0.008
+   13 L10H2   backup name mover  phi = -0.090 [-0.129, -0.056]  se_mc = 0.007
+   14 L9H7    backup name mover  phi =  0.088 [ 0.073,  0.105]  se_mc = 0.005
+   15 L9H9    name mover         phi =  0.083 [ 0.035,  0.134]  se_mc = 0.012
+   16 L8H6    s2 inhibition      phi =  0.081 [ 0.060,  0.101]  se_mc = 0.007
+   17 L10H10  backup name mover  phi =  0.080 [ 0.054,  0.109]  se_mc = 0.006
+   18 L11H10  negative           phi = -0.072 [-0.116, -0.030]  se_mc = 0.013
+   19 L11H3                      phi =  0.055 [ 0.031,  0.082]  se_mc = 0.005
+   20 L0H9                       phi =  0.049 [ 0.034,  0.065]  se_mc = 0.004
+   21 L10H6   backup name mover  phi =  0.047 [-0.003,  0.088]  se_mc = 0.008
+   22 L11H9   backup name mover  phi =  0.044 [ 0.014,  0.075]  se_mc = 0.005
+   23 L11H6                      phi = -0.040 [-0.065, -0.016]  se_mc = 0.004
+   24 L4H3                       phi =  0.037 [ 0.027,  0.048]  se_mc = 0.003
+   25 L3H6                       phi =  0.035 [ 0.027,  0.043]  se_mc = 0.002
+   26 L9H4                       phi =  0.031 [ 0.021,  0.041]  se_mc = 0.003
+   27 L2H2    previous token     phi =  0.030 [ 0.025,  0.035]  se_mc = 0.002
+   28 L6H1                       phi =  0.030 [ 0.024,  0.036]  se_mc = 0.002
+   29 L11H11                     phi =  0.030 [ 0.017,  0.043]  se_mc = 0.003
+   30 L6H0                       phi =  0.029 [ 0.019,  0.039]  se_mc = 0.003
+
+Rank of each ground-truth head (of 144):
+  name mover         L9H9 #15, L10H0 #35, L9H6 #12
+  backup name mover  L10H10 #17, L10H6 #21, L10H2 #13, L10H1 #31, L11H2 #6, L9H7 #14, L9H0 #110, L11H9 #22
+  negative           L10H7 #37, L11H10 #18
+  s2 inhibition      L7H3 #9, L7H9 #3, L8H6 #16, L8H10 #1
+  induction          L5H5 #2, L5H8 #61, L5H9 #7, L6H9 #82
+  duplicate token    L0H1 #8, L0H10 #4, L3H0 #5
+  previous token     L2H2 #27, L4H11 #11
+
+MLPs: MLP0 0.951, MLP1 0.253, MLP2 0.184, MLP3 0.057, MLP4 0.026, MLP5 0.128, MLP6 0.052, MLP7 0.033, MLP8 0.053, MLP9 -0.003, MLP10 0.051, MLP11 -0.011
+
+head AUROC (|phi|, 26 positives of 144) = 0.923; top-26 overlap with ground truth = 19/26
+wrote /Users/alina/columbia_research/causal_mech_interp/benchmarks/ioi_gpt2_small/results/cf_shapley_m10.json
+total 646 s

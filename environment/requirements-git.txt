@@ -1,0 +1,5 @@
+# Research code at the exact commits used on the Mac. Installed with --no-deps: their dependencies are pinned in requirements.txt.
+acdc @ git+https://github.com/FlyingPumba/Automatic-Circuit-Discovery.git@78560d76a2b70010f0d55be27828b190adbb5b81
+auto-circuit @ git+https://github.com/FlyingPumba/auto-circuit.git@0b74956bbe472cf961deb8ae0ef574f725daca96
+tracr @ git+https://github.com/FlyingPumba/tracr.git@98f4910e3966805c83d80eb087c7a4e3328171c6
+iit @ git+https://github.com/cybershiptrooper/iit.git@ed44cbfa255b543bb2d4da3d193ae97c9715c4f7

@@ -1,0 +1,44 @@
+skipped cases: ['21']
+   case  pilot   method  n_gt  TP  FP  FN  TN  precision  recall       FPR  accuracy  node_auroc top_k_equals_gt
+0     3   True     ACDC     2   2   0   0   8   1.000000     1.0  0.000000       1.0    1.000000            None
+1     3   True  Shapley     2   2   0   0   8   1.000000     1.0  0.000000       1.0    1.000000            True
+2     4  False     ACDC     4   4   0   0   6   1.000000     1.0  0.000000       1.0    1.000000            None
+3     4  False  Shapley     4   4   1   0   5   0.800000     1.0  0.166667       0.9    1.000000            True
+4     8  False     ACDC     1   1   0   0   9   1.000000     1.0  0.000000       1.0    1.000000            None
+5     8  False  Shapley     1   1   0   0   9   1.000000     1.0  0.000000       1.0    1.000000            True
+6    11  False     ACDC     2   2   1   0   7   0.666667     1.0  0.125000       0.9    1.000000            None
+7    11  False  Shapley     2   2   0   0   8   1.000000     1.0  0.000000       1.0    1.000000            True
+8    13   True     ACDC     4   4   0   0   6   1.000000     1.0  0.000000       1.0    1.000000            None
+9    13   True  Shapley     4   4   0   0   6   1.000000     1.0  0.000000       1.0    1.000000            True
+10   18  False     ACDC     2   2   3   0   5   0.400000     1.0  0.375000       0.7    1.000000            None
+11   18  False  Shapley     2   2   3   0   5   0.400000     1.0  0.375000       0.7    1.000000            True
+12   19  False     ACDC     2   2   4   0   4   0.333333     1.0  0.500000       0.6    1.000000            None
+13   19  False  Shapley     2   2   1   0   7   0.666667     1.0  0.125000       0.9    1.000000            True
+14   20  False     ACDC     1   1   4   0   5   0.200000     1.0  0.444444       0.6    1.000000            None
+15   20  False  Shapley     1   1   5   0   4   0.166667     1.0  0.555556       0.5    1.000000            True
+16   26  False     ACDC     1   1   2   0   7   0.333333     1.0  0.222222       0.8    1.000000            None
+17   26  False  Shapley     1   1   0   0   9   1.000000     1.0  0.000000       1.0    1.000000            True
+18   29  False     ACDC     1   1   3   0   6   0.250000     1.0  0.333333       0.7    0.666667            None
+19   29  False  Shapley     1   1   4   0   5   0.200000     1.0  0.444444       0.6    1.000000            True
+20   33  False     ACDC     1   1   8   0   1   0.111111     1.0  0.888889       0.2    0.222222            None
+21   33  False  Shapley     1   1   5   0   4   0.166667     1.0  0.555556       0.5    1.000000            True
+22   34  False     ACDC     1   1   4   0   5   0.200000     1.0  0.444444       0.6    0.666667            None
+23   34  False  Shapley     1   1   4   0   5   0.200000     1.0  0.444444       0.6    1.000000            True
+24   35  False     ACDC     1   1   6   0   3   0.142857     1.0  0.666667       0.4    1.000000            None
+25   35  False  Shapley     1   1   0   0   9   1.000000     1.0  0.000000       1.0    1.000000            True
+26   36  False     ACDC     1   1   5   0   4   0.166667     1.0  0.555556       0.5    1.000000            None
+27   36  False  Shapley     1   1   3   0   6   0.250000     1.0  0.333333       0.7    1.000000            True
+28   37  False     ACDC     1   1   7   0   2   0.125000     1.0  0.777778       0.3    1.000000            None
+29   37  False  Shapley     1   1   0   0   9   1.000000     1.0  0.000000       1.0    1.000000            True
+
+means over all 15 evaluated:
+         accuracy  precision  recall       FPR  node_auroc
+method                                                    
+ACDC     0.686667   0.461931     1.0  0.355556    0.903704
+Shapley  0.826667   0.656667     1.0  0.200000    1.000000
+
+means over non-pilot:
+         accuracy  precision  recall       FPR  node_auroc
+method                                                    
+ACDC     0.638462   0.379151     1.0  0.410256    0.888889
+Shapley  0.800000   0.603846     1.0  0.230769    1.000000

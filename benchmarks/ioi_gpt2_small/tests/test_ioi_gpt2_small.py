@@ -1,0 +1,108 @@
+"""Tests of the IOI / GPT-2 small adapter: ACDC's data and Wang et al.'s circuit, and the logit-difference NTE."""
+import numpy as np
+import pytest
+import torch as t
+
+from benchmarks.ioi_gpt2_small import ioi_gpt2_small as ioi
+from methods.cf_shapley import cf_shapley
+
+
+@pytest.fixture(scope="module")
+def model():
+    return ioi.load_model("cpu")
+
+
+@pytest.fixture(scope="module")
+def data():
+    return ioi.get_data("validation")
+
+
+def test_ground_truth_is_wangs_26_heads():
+    gt = ioi.ground_truth_heads()
+    assert len(gt) == 26 and len(ioi.GROUND_TRUTH) == 7
+    assert {"L9H9", "L10H0", "L9H6", "L10H7", "L11H10", "L2H2", "L4H11"} <= gt
+
+
+def test_data_matches_acdc(data):
+    """100 prompts of 15 tokens, from one template; the corrupted prompt keeps the template but changes names."""
+    assert data.clean.shape == data.corrupt.shape == (100, 15)
+    assert (data.io != data.s).all()
+    assert (data.clean[:, -1] == data.clean[0, -1]).all()            # every prompt ends with the same token, " to"
+    assert not t.equal(data.clean, data.corrupt)
+    test = ioi.get_data("test")
+    assert not t.equal(test.clean, data.clean)
+
+
+def test_model_solves_ioi(model, data):
+    """GPT-2 small prefers IO over S on clean prompts; the corrupted prompts remove that preference."""
+    with t.inference_mode():
+        ld_clean = cf_shapley.logit_diff(model(data.clean), data.io, data.s)
+        ld_corrupt = cf_shapley.logit_diff(model(data.corrupt), data.io, data.s)
+    assert ld_clean.mean() > 2 and (ld_clean > 0).float().mean() > 0.9
+    assert abs(ld_corrupt.mean()) < 1
+
+
+def test_logit_diff_nte(model, data):
+    """NTE of no components is 0; NTE of every component equals LD(clean) - LD(run with all heads and MLPs patched),
+    computed with plain hooks; pair_index selects each prompt's own IO and S."""
+    x, xc, io, s = data.clean[:4], data.corrupt[:4], data.io[:4], data.s[:4]
+    players = cf_shapley.get_players(model)
+    nte_fn = cf_shapley.logit_diff_nte_fn(io, s)
+    with t.inference_mode():
+        patcher = cf_shapley.RowPatcher(model, players, x, xc, nte_fn)
+        n = len(players)
+        empty = patcher.values(t.arange(4), t.zeros(4, n, dtype=t.bool))
+        full = patcher.values(t.arange(4), t.ones(4, n, dtype=t.bool))
+        names = {name for _, name, _ in players}
+        _, cache = model.run_with_cache(xc, names_filter=lambda nm: nm in names)
+        patched = model.run_with_hooks(x, fwd_hooks=[(nm, lambda act, hook: cache[hook.name]) for nm in names])
+        expected = cf_shapley.logit_diff(model(x), io, s) - cf_shapley.logit_diff(patched, io, s)
+    assert empty.abs().max() < 1e-4
+    np.testing.assert_allclose(full.numpy(), expected.numpy(), atol=1e-3)
+
+
+def test_qkv_ground_truth(model):
+    """74 head inputs: every q, k, v of the 26 circuit heads except the 4 induction heads' queries."""
+    gt = ioi.qkv_ground_truth(model)
+    induction = set(ioi.GROUND_TRUTH["induction"])
+    expected = {f"{h}.{c}" for h in ioi.ground_truth_heads() for c in "qkv"} - {f"{h}.q" for h in induction}
+    assert gt == expected and len(gt) == 74
+
+
+def test_circuit_evaluator(model, data):
+    """Keeping everything gives the full model (KL 0); a whole head equals its three inputs; keeping nothing equals
+    patching every head input and MLP from the corrupt prompt."""
+    from benchmarks.ioi_gpt2_small.faithfulness import CircuitEvaluator
+    x, xc, io, s = data.clean[:6], data.corrupt[:6], data.io[:6], data.s[:6]
+    ev = CircuitEvaluator(model, x, xc, io, s)
+    everything = ev.evaluate(set(ev.labels))
+    assert everything["logit_diff"] == pytest.approx(float(ev.full_ld.mean()), abs=1e-4)
+    assert everything["kl"] == pytest.approx(0, abs=1e-5)
+    whole, split = ev.evaluate({"L9H9", "MLP0"}), ev.evaluate({"L9H9.q", "L9H9.k", "L9H9.v", "MLP0"})
+    assert (whole["logit_diff"], whole["kl"], whole["n_kept"]) == (split["logit_diff"], split["kl"], split["n_kept"])
+    nothing = ev.evaluate(set())
+    players = cf_shapley.get_qkv_players(model)
+    with t.inference_mode():
+        names = {name for _, name, _ in players}
+        _, cache = model.run_with_cache(xc, names_filter=lambda nm: nm in names)
+        patched = model.run_with_hooks(x, fwd_hooks=[(nm, lambda act, hook: cache[hook.name]) for nm in names])
+    assert nothing["logit_diff"] == pytest.approx(float(cf_shapley.logit_diff(patched, io, s).mean()), abs=1e-3)
+    with pytest.raises(AssertionError):
+        ev.evaluate({"L12H0"})
+
+
+def test_component_helpers_and_acdc_auc():
+    from evaluation.components import component_of, head_input_of
+    from evaluation.metrics import ranking_roc_points, roc_auc_acdc_style
+    assert head_input_of("blocks.5.hook_q_input[5]") == "L5H5.q" and component_of("blocks.5.hook_q_input[5]") == "L5H5"
+    assert head_input_of("blocks.5.attn.hook_result[5]") is None
+    assert roc_auc_acdc_style(*ranking_roc_points([3, 2, 1, 0], [1, 1, 0, 0]))[0] == 1.0
+    # Released ACDC points reproduce the published node AUCs (Table 2: 0.777 logit difference, 0.880 KL).
+    import json
+    import os
+    here = os.path.join(os.path.dirname(__file__), "..", "acdc_released")
+    for metric, expected in (("logit_diff", 0.777), ("kl_div", 0.880)):
+        r = json.load(open(os.path.join(here, f"acdc-ioi-{metric}-False-0.json")))
+        r = r["trained"]["random_ablation"]["ioi"][metric]["ACDC"]
+        pts = [(x, y) for x, y in zip(r["node_fpr"], r["node_tpr"]) if np.isfinite(x) and np.isfinite(y)]
+        assert roc_auc_acdc_style(*zip(*pts))[0] == pytest.approx(expected, abs=5e-4)

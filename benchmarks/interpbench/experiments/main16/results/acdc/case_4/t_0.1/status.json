@@ -1,0 +1,30 @@
+{
+ "case": "4",
+ "threshold": 0.1,
+ "returncode": 0,
+ "runtime_s": 6.845349073410034,
+ "status": "ok",
+ "log": "/Users/alina/columbia_research/causal_mech_interp/eval_main16/logs/acdc/acdc_case4_t0.1.log",
+ "cmd": [
+  "/Users/alina/miniconda3/envs/interpbench/bin/python",
+  "/Users/alina/columbia_research/causal_mech_interp/eval_main16/scripts/run_main.py",
+  "run",
+  "acdc",
+  "-i",
+  "4",
+  "--interp-bench",
+  "-d",
+  "cpu",
+  "-t",
+  "0.1",
+  "--torch-num-threads",
+  "4",
+  "--seed",
+  "1234",
+  "--data-size",
+  "1000",
+  "--abs-value-threshold",
+  "-o",
+  "/Users/alina/columbia_research/causal_mech_interp/eval_main16/results/acdc/case_4/t_0.1"
+ ]
+}

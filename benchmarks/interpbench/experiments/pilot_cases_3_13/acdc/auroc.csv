@@ -1,0 +1,3 @@
+case,task_type,n_thresholds_ok,n_thresholds_total,edge_auroc_pessimistic,edge_auroc_trapezoid,edge_points_removed_nonmonotone,node_auroc_pessimistic,node_auroc_trapezoid,node_points_removed_nonmonotone
+3,regression,16,16,0.9846938775510204,0.9923469387755102,0,1.0,1.0,0
+13,classification,16,16,0.6,0.7433333333333332,0,0.84375,0.890625,0

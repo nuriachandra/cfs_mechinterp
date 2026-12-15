@@ -1,0 +1,31 @@
+
+Running acdc on /Users/alina/columbia_research/causal_mech_interp/InterpBench/circuits-benchmark/circuits_benchmark/benchmark/cases/case_29.py
+Running ACDC evaluation for case 29 (interp_bench)
+Output directory: /Users/alina/columbia_research/causal_mech_interp/eval_main16/results/acdc/case_29/t_20.0/acdc/29/interp_bench/threshold_20.0
+Moving model to device:  cpu
+          | 0/1 [00:00<?, ?it/s]ACDC τ=20.0000000          | 0/1 [00:00<?, ?it/s]
+          | 0/110 [00:00<?, ?it/s][A
+Removed: 7, Left: 2, Current:'A1.1->Resid End'▊         | 9/110 [00:00<00:01, 86.15it/s][A
+Removed: 20, Left: 2, Current:'A0.1->A1.2.Q'██        | 22/110 [00:00<00:00, 110.02it/s][A
+Removed: 33, Left: 2, Current:'A0.2->A1.0.Q'███▏      | 35/110 [00:00<00:00, 118.47it/s][A
+Removed: 46, Left: 2, Current:'A0.3->A1.1.Q'████▎     | 48/110 [00:00<00:00, 120.69it/s][A
+Removed: 59, Left: 2, Current:'Resid Start->A1.3.V'█████▌    | 61/110 [00:00<00:00, 123.40it/s][A
+Removed: 72, Left: 2, Current:'A0.3->A1.1.V'██████▋   | 74/110 [00:00<00:00, 123.21it/s]       [A
+Removed: 85, Left: 2, Current:'A0.1->A1.1.V'███████▉  | 87/110 [00:00<00:00, 121.36it/s][A
+Removed: 94, Left: 6, Current:'Resid Start->A0.3.K'█████████ | 100/110 [00:00<00:00, 106.84it/s][A
+                                                                                                [AACDC τ=20.0000000██████████| 1/1 [00:01<00:00,  1.11s/it]ACDC τ=20.0000000██████████| 1/1 [00:01<00:00,  1.11s/it]
+Done running acdc: 
+[blocks.0.hook_resid_pre, blocks.0.hook_v_input[3], blocks.0.hook_k_input[3], blocks.0.hook_mlp_out, blocks.1.hook_resid_post, blocks.0.hook_q_input[0], blocks.0.attn.hook_result[0], blocks.0.hook_mlp_in, blocks.0.hook_k_input[0], blocks.0.hook_q_input[3], blocks.0.hook_v_input[1], blocks.0.attn.hook_result[3], blocks.0.hook_k_input[1], blocks.0.attn.hook_result[1], blocks.0.hook_q_input[1], blocks.0.hook_v_input[0]] [(blocks.0.hook_resid_pre, blocks.0.hook_v_input[3]), (blocks.0.hook_resid_pre, blocks.0.hook_k_input[3]), (blocks.0.hook_resid_pre, blocks.0.hook_q_input[0]), (blocks.0.hook_resid_pre, blocks.0.hook_k_input[0]), (blocks.0.hook_resid_pre, blocks.0.hook_q_input[3]), (blocks.0.hook_resid_pre, blocks.0.hook_v_input[1]), (blocks.0.hook_resid_pre, blocks.0.hook_k_input[1]), (blocks.0.hook_resid_pre, blocks.0.hook_q_input[1]), (blocks.0.hook_resid_pre, blocks.0.hook_v_input[0]), (blocks.0.hook_mlp_out, blocks.1.hook_resid_post), (blocks.0.attn.hook_result[0], blocks.0.hook_mlp_in), (blocks.0.attn.hook_result[3], blocks.0.hook_mlp_in), (blocks.0.attn.hook_result[1], blocks.0.hook_mlp_in)]
+hl_ll_corr: {TracrHLNode(name: blocks.0.mlp.hook_post,
+ label: map_1,
+ classes: 0,
+ index: [:]
+): {LLNode(name='blocks.0.mlp.hook_post', index=[:], subspace=None)}}
+Calculating FPR and TPR for threshold 20.0
+
+Summary:
+ - Nodes TP rate: 1.0
+ - Nodes FP rate: 0.3333333333333333
+ - Edges TP rate: 0.5
+ - Edges FP rate: 0.11764705882352941
+Saved result to /Users/alina/columbia_research/causal_mech_interp/eval_main16/results/acdc/case_29/t_20.0/acdc/29/interp_bench/threshold_20.0/result.txt and /Users/alina/columbia_research/causal_mech_interp/eval_main16/results/acdc/case_29/t_20.0/acdc/29/interp_bench/threshold_20.0/result.pkl

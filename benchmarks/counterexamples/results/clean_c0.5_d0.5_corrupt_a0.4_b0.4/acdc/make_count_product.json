@@ -1,0 +1,487 @@
+{
+ "case": "make_count_product",
+ "task": "classification",
+ "metric": "kl_div",
+ "n_pairs": 1000,
+ "seed": 1234,
+ "players": [
+  "L0H0",
+  "L0H1",
+  "MLP0",
+  "L1H0",
+  "L1H1",
+  "MLP1"
+ ],
+ "gt_components": [
+  "L0H0",
+  "L0H1",
+  "MLP0",
+  "MLP1"
+ ],
+ "gt_constant_components": [],
+ "gt_edges": [
+  [
+   "L0H0",
+   "MLP0"
+  ],
+  [
+   "L0H1",
+   "MLP0"
+  ],
+  [
+   "MLP0",
+   "MLP1"
+  ],
+  [
+   "MLP1",
+   "output"
+  ],
+  [
+   "embed",
+   "L0H0"
+  ],
+  [
+   "embed",
+   "L0H1"
+  ]
+ ],
+ "no_op_components": [
+  "L1H0",
+  "L1H1"
+ ],
+ "thresholds": [
+  {
+   "threshold": 0.0,
+   "predicted_nodes": [
+    "L0H0",
+    "L0H1",
+    "L1H0",
+    "L1H1",
+    "MLP0",
+    "MLP1"
+   ],
+   "confusion": {
+    "TP": 4,
+    "FP": 2,
+    "FN": 0,
+    "TN": 0,
+    "precision": 0.6666666666666666,
+    "recall": 1.0,
+    "FPR": 1.0,
+    "accuracy": 0.6666666666666666
+   },
+   "confusion_observable_gt": {
+    "TP": 4,
+    "FP": 2,
+    "FN": 0,
+    "TN": 0,
+    "precision": 0.6666666666666666,
+    "recall": 1.0,
+    "FPR": 1.0,
+    "accuracy": 0.6666666666666666
+   },
+   "runtime_s": 0.34
+  },
+  {
+   "threshold": 1e-05,
+   "predicted_nodes": [
+    "L0H0",
+    "MLP0",
+    "MLP1"
+   ],
+   "confusion": {
+    "TP": 3,
+    "FP": 0,
+    "FN": 1,
+    "TN": 2,
+    "precision": 1.0,
+    "recall": 0.75,
+    "FPR": 0.0,
+    "accuracy": 0.8333333333333334
+   },
+   "confusion_observable_gt": {
+    "TP": 3,
+    "FP": 0,
+    "FN": 1,
+    "TN": 2,
+    "precision": 1.0,
+    "recall": 0.75,
+    "FPR": 0.0,
+    "accuracy": 0.8333333333333334
+   },
+   "runtime_s": 0.36
+  },
+  {
+   "threshold": 0.0001,
+   "predicted_nodes": [
+    "L0H0",
+    "MLP0",
+    "MLP1"
+   ],
+   "confusion": {
+    "TP": 3,
+    "FP": 0,
+    "FN": 1,
+    "TN": 2,
+    "precision": 1.0,
+    "recall": 0.75,
+    "FPR": 0.0,
+    "accuracy": 0.8333333333333334
+   },
+   "confusion_observable_gt": {
+    "TP": 3,
+    "FP": 0,
+    "FN": 1,
+    "TN": 2,
+    "precision": 1.0,
+    "recall": 0.75,
+    "FPR": 0.0,
+    "accuracy": 0.8333333333333334
+   },
+   "runtime_s": 0.36
+  },
+  {
+   "threshold": 0.001,
+   "predicted_nodes": [
+    "L0H0",
+    "MLP0",
+    "MLP1"
+   ],
+   "confusion": {
+    "TP": 3,
+    "FP": 0,
+    "FN": 1,
+    "TN": 2,
+    "precision": 1.0,
+    "recall": 0.75,
+    "FPR": 0.0,
+    "accuracy": 0.8333333333333334
+   },
+   "confusion_observable_gt": {
+    "TP": 3,
+    "FP": 0,
+    "FN": 1,
+    "TN": 2,
+    "precision": 1.0,
+    "recall": 0.75,
+    "FPR": 0.0,
+    "accuracy": 0.8333333333333334
+   },
+   "runtime_s": 0.4
+  },
+  {
+   "threshold": 0.01,
+   "predicted_nodes": [
+    "L0H0",
+    "MLP0",
+    "MLP1"
+   ],
+   "confusion": {
+    "TP": 3,
+    "FP": 0,
+    "FN": 1,
+    "TN": 2,
+    "precision": 1.0,
+    "recall": 0.75,
+    "FPR": 0.0,
+    "accuracy": 0.8333333333333334
+   },
+   "confusion_observable_gt": {
+    "TP": 3,
+    "FP": 0,
+    "FN": 1,
+    "TN": 2,
+    "precision": 1.0,
+    "recall": 0.75,
+    "FPR": 0.0,
+    "accuracy": 0.8333333333333334
+   },
+   "runtime_s": 0.46
+  },
+  {
+   "threshold": 0.025,
+   "predicted_nodes": [
+    "L0H0",
+    "MLP0",
+    "MLP1"
+   ],
+   "confusion": {
+    "TP": 3,
+    "FP": 0,
+    "FN": 1,
+    "TN": 2,
+    "precision": 1.0,
+    "recall": 0.75,
+    "FPR": 0.0,
+    "accuracy": 0.8333333333333334
+   },
+   "confusion_observable_gt": {
+    "TP": 3,
+    "FP": 0,
+    "FN": 1,
+    "TN": 2,
+    "precision": 1.0,
+    "recall": 0.75,
+    "FPR": 0.0,
+    "accuracy": 0.8333333333333334
+   },
+   "runtime_s": 0.49
+  },
+  {
+   "threshold": 0.05,
+   "predicted_nodes": [
+    "L0H0",
+    "MLP0",
+    "MLP1"
+   ],
+   "confusion": {
+    "TP": 3,
+    "FP": 0,
+    "FN": 1,
+    "TN": 2,
+    "precision": 1.0,
+    "recall": 0.75,
+    "FPR": 0.0,
+    "accuracy": 0.8333333333333334
+   },
+   "confusion_observable_gt": {
+    "TP": 3,
+    "FP": 0,
+    "FN": 1,
+    "TN": 2,
+    "precision": 1.0,
+    "recall": 0.75,
+    "FPR": 0.0,
+    "accuracy": 0.8333333333333334
+   },
+   "runtime_s": 0.51
+  },
+  {
+   "threshold": 0.1,
+   "predicted_nodes": [],
+   "confusion": {
+    "TP": 0,
+    "FP": 0,
+    "FN": 4,
+    "TN": 2,
+    "precision": NaN,
+    "recall": 0.0,
+    "FPR": 0.0,
+    "accuracy": 0.3333333333333333
+   },
+   "confusion_observable_gt": {
+    "TP": 0,
+    "FP": 0,
+    "FN": 4,
+    "TN": 2,
+    "precision": NaN,
+    "recall": 0.0,
+    "FPR": 0.0,
+    "accuracy": 0.3333333333333333
+   },
+   "runtime_s": 0.54
+  },
+  {
+   "threshold": 0.2,
+   "predicted_nodes": [],
+   "confusion": {
+    "TP": 0,
+    "FP": 0,
+    "FN": 4,
+    "TN": 2,
+    "precision": NaN,
+    "recall": 0.0,
+    "FPR": 0.0,
+    "accuracy": 0.3333333333333333
+   },
+   "confusion_observable_gt": {
+    "TP": 0,
+    "FP": 0,
+    "FN": 4,
+    "TN": 2,
+    "precision": NaN,
+    "recall": 0.0,
+    "FPR": 0.0,
+    "accuracy": 0.3333333333333333
+   },
+   "runtime_s": 0.58
+  },
+  {
+   "threshold": 0.5,
+   "predicted_nodes": [],
+   "confusion": {
+    "TP": 0,
+    "FP": 0,
+    "FN": 4,
+    "TN": 2,
+    "precision": NaN,
+    "recall": 0.0,
+    "FPR": 0.0,
+    "accuracy": 0.3333333333333333
+   },
+   "confusion_observable_gt": {
+    "TP": 0,
+    "FP": 0,
+    "FN": 4,
+    "TN": 2,
+    "precision": NaN,
+    "recall": 0.0,
+    "FPR": 0.0,
+    "accuracy": 0.3333333333333333
+   },
+   "runtime_s": 0.63
+  },
+  {
+   "threshold": 0.8,
+   "predicted_nodes": [],
+   "confusion": {
+    "TP": 0,
+    "FP": 0,
+    "FN": 4,
+    "TN": 2,
+    "precision": NaN,
+    "recall": 0.0,
+    "FPR": 0.0,
+    "accuracy": 0.3333333333333333
+   },
+   "confusion_observable_gt": {
+    "TP": 0,
+    "FP": 0,
+    "FN": 4,
+    "TN": 2,
+    "precision": NaN,
+    "recall": 0.0,
+    "FPR": 0.0,
+    "accuracy": 0.3333333333333333
+   },
+   "runtime_s": 0.66
+  },
+  {
+   "threshold": 1.0,
+   "predicted_nodes": [],
+   "confusion": {
+    "TP": 0,
+    "FP": 0,
+    "FN": 4,
+    "TN": 2,
+    "precision": NaN,
+    "recall": 0.0,
+    "FPR": 0.0,
+    "accuracy": 0.3333333333333333
+   },
+   "confusion_observable_gt": {
+    "TP": 0,
+    "FP": 0,
+    "FN": 4,
+    "TN": 2,
+    "precision": NaN,
+    "recall": 0.0,
+    "FPR": 0.0,
+    "accuracy": 0.3333333333333333
+   },
+   "runtime_s": 0.72
+  },
+  {
+   "threshold": 10.0,
+   "predicted_nodes": [],
+   "confusion": {
+    "TP": 0,
+    "FP": 0,
+    "FN": 4,
+    "TN": 2,
+    "precision": NaN,
+    "recall": 0.0,
+    "FPR": 0.0,
+    "accuracy": 0.3333333333333333
+   },
+   "confusion_observable_gt": {
+    "TP": 0,
+    "FP": 0,
+    "FN": 4,
+    "TN": 2,
+    "precision": NaN,
+    "recall": 0.0,
+    "FPR": 0.0,
+    "accuracy": 0.3333333333333333
+   },
+   "runtime_s": 0.73
+  },
+  {
+   "threshold": 20.0,
+   "predicted_nodes": [],
+   "confusion": {
+    "TP": 0,
+    "FP": 0,
+    "FN": 4,
+    "TN": 2,
+    "precision": NaN,
+    "recall": 0.0,
+    "FPR": 0.0,
+    "accuracy": 0.3333333333333333
+   },
+   "confusion_observable_gt": {
+    "TP": 0,
+    "FP": 0,
+    "FN": 4,
+    "TN": 2,
+    "precision": NaN,
+    "recall": 0.0,
+    "FPR": 0.0,
+    "accuracy": 0.3333333333333333
+   },
+   "runtime_s": 0.84
+  },
+  {
+   "threshold": 50.0,
+   "predicted_nodes": [],
+   "confusion": {
+    "TP": 0,
+    "FP": 0,
+    "FN": 4,
+    "TN": 2,
+    "precision": NaN,
+    "recall": 0.0,
+    "FPR": 0.0,
+    "accuracy": 0.3333333333333333
+   },
+   "confusion_observable_gt": {
+    "TP": 0,
+    "FP": 0,
+    "FN": 4,
+    "TN": 2,
+    "precision": NaN,
+    "recall": 0.0,
+    "FPR": 0.0,
+    "accuracy": 0.3333333333333333
+   },
+   "runtime_s": 0.82
+  },
+  {
+   "threshold": 100.0,
+   "predicted_nodes": [],
+   "confusion": {
+    "TP": 0,
+    "FP": 0,
+    "FN": 4,
+    "TN": 2,
+    "precision": NaN,
+    "recall": 0.0,
+    "FPR": 0.0,
+    "accuracy": 0.3333333333333333
+   },
+   "confusion_observable_gt": {
+    "TP": 0,
+    "FP": 0,
+    "FN": 4,
+    "TN": 2,
+    "precision": NaN,
+    "recall": 0.0,
+    "FPR": 0.0,
+    "accuracy": 0.3333333333333333
+   },
+   "runtime_s": 0.89
+  }
+ ],
+ "pessimistic_node_auc": 0.75,
+ "pessimistic_node_auc_observable_gt": 0.75
+}

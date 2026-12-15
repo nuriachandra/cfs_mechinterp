@@ -1,0 +1,31 @@
+
+Running acdc on /Users/alina/columbia_research/causal_mech_interp/InterpBench/circuits-benchmark/circuits_benchmark/benchmark/cases/case_37.py
+Running ACDC evaluation for case 37 (interp_bench)
+Output directory: /Users/alina/columbia_research/causal_mech_interp/eval_main16/results/acdc/case_37/t_100.0/acdc/37/interp_bench/threshold_100.0
+Moving model to device:  cpu
+          | 0/1 [00:00<?, ?it/s]ACDC τ=100.0000000          | 0/1 [00:00<?, ?it/s]
+          | 0/110 [00:00<?, ?it/s][A
+Removed: 11, Left: 1, Current:'A1.2->MLP 1'█         | 12/110 [00:00<00:00, 118.75it/s][A
+Removed: 25, Left: 1, Current:'MLP 0->A1.1.K'██▎       | 26/110 [00:00<00:00, 127.44it/s][A
+Removed: 38, Left: 1, Current:'A0.0->A1.1.K'███▌      | 39/110 [00:00<00:00, 126.45it/s] [A
+Removed: 51, Left: 1, Current:'A0.0->A1.2.Q'████▋     | 52/110 [00:00<00:00, 125.19it/s][A
+Removed: 64, Left: 1, Current:'A0.3->A1.0.K'█████▉    | 65/110 [00:00<00:00, 124.31it/s][A
+Removed: 77, Left: 1, Current:'A0.0->A1.1.Q'███████   | 78/110 [00:00<00:00, 125.62it/s][A
+Removed: 91, Left: 1, Current:'MLP 0->A1.2.Q'████████▎ | 92/110 [00:00<00:00, 128.58it/s][A
+Removed: 104, Left: 1, Current:'Resid Start->A0.2.V'█████████▌| 105/110 [00:00<00:00, 104.62it/s][A
+                                                                                                 [AACDC τ=100.0000000██████████| 1/1 [00:01<00:00,  1.03s/it]ACDC τ=100.0000000██████████| 1/1 [00:01<00:00,  1.03s/it]
+Done running acdc: 
+[] []
+hl_ll_corr: {TracrHLNode(name: blocks.0.mlp.hook_post,
+ label: map_1,
+ classes: 0,
+ index: [:]
+): {LLNode(name='blocks.0.mlp.hook_post', index=[:], subspace=None)}}
+Calculating FPR and TPR for threshold 100.0
+
+Summary:
+ - Nodes TP rate: 0.0
+ - Nodes FP rate: 0.0
+ - Edges TP rate: 0.0
+ - Edges FP rate: 0.0
+Saved result to /Users/alina/columbia_research/causal_mech_interp/eval_main16/results/acdc/case_37/t_100.0/acdc/37/interp_bench/threshold_100.0/result.txt and /Users/alina/columbia_research/causal_mech_interp/eval_main16/results/acdc/case_37/t_100.0/acdc/37/interp_bench/threshold_100.0/result.pkl

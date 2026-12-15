@@ -1,0 +1,729 @@
+{
+ "upstream_repo": "HannesThurnherr/TracrBench",
+ "upstream_commit": "48abdd9749b568af1015bcee72ff19140063cc5e",
+ "selection": "GPT-4-turbo-2024-04-09, 20-shot prompt, best-of-5: successes on the 101 test programs",
+ "benchmark": [
+  "make_absolute",
+  "make_alternate_elements",
+  "make_apply_threshold",
+  "make_arctangent",
+  "make_binarize",
+  "make_check_divisibility",
+  "make_check_fibonacci",
+  "make_check_multiple_of_first",
+  "make_check_multiple_of_n",
+  "make_check_power_of_n",
+  "make_check_prime",
+  "make_check_square",
+  "make_clip",
+  "make_cosine",
+  "make_count_frequency",
+  "make_count_greater_than",
+  "make_count_less_than",
+  "make_count_occurrences",
+  "make_count_prime_factors",
+  "make_cube_each_element",
+  "make_cube_root",
+  "make_decrement",
+  "make_decrement_to_multiple_of_three",
+  "make_divide_by_length",
+  "make_element_double",
+  "make_element_subtract_constant",
+  "make_exponential",
+  "make_factorial",
+  "make_first_element",
+  "make_histogram",
+  "make_hyperbolic_cosine",
+  "make_hyperbolic_sine",
+  "make_hyperbolic_tangent",
+  "make_identity",
+  "make_increment",
+  "make_increment_by_index",
+  "make_increment_to_multiple_of_three",
+  "make_mask_sequence",
+  "make_multiply_by_length",
+  "make_negation",
+  "make_next_prime",
+  "make_nth_fibonacci",
+  "make_rank",
+  "make_reflect",
+  "make_remove_duplicates",
+  "make_replace_small_tokens",
+  "make_round",
+  "make_sign",
+  "make_sine",
+  "make_sorting",
+  "make_square_each_element",
+  "make_square_root",
+  "make_sum_digits",
+  "make_tangent",
+  "make_triple",
+  "make_zero_even_indices",
+  "make_zero_every_third"
+ ],
+ "test_set": {
+  "make_sum_digits": {
+   "instruction": "Make a RASP program that replaces each element with the sum of its digits. Example: [12, 34, 56] --> [3, 7, 11]",
+   "number_of_rasp_functions": 6,
+   "number_of_lines": 9,
+   "gpt4_turbo_success": true,
+   "ground_truth_function": "def fun(sequence):\n    a = [[int(j) for j in str(i)] for i in sequence]\n    return [sum(i) for i in a]\n"
+  },
+  "make_absolute": {
+   "instruction": "Make a RASP program that takes the absolute value of each element in the sequence. Example: [-1, 2, -3] --> [1, 2, 3]",
+   "number_of_rasp_functions": 3,
+   "number_of_lines": 6,
+   "gpt4_turbo_success": true,
+   "ground_truth_function": "def fun(sequence):\n    return [abs(x) for x in sequence]\n"
+  },
+  "make_first_element": {
+   "instruction": "Make a RASP program that returns the first element of the sequence. Example: [1, 2, 3] --> [1, 1, 1]",
+   "number_of_rasp_functions": 8,
+   "number_of_lines": 8,
+   "gpt4_turbo_success": true,
+   "ground_truth_function": "def fun(sequence, repeat=True):\n    if sequence:\n        first_element = sequence[0]\n        if repeat:\n            return [first_element] * len(sequence)\n        return [first_element]\n    return []  # Return an empty list if the input is an empty list\n"
+  },
+  "make_nth_fibonacci": {
+   "instruction": "Make a RASP program that replaces each element with the nth Fibonacci number. Example: [1, 2, 3] --> [1, 1, 2]",
+   "number_of_rasp_functions": 4,
+   "number_of_lines": 11,
+   "gpt4_turbo_success": true,
+   "ground_truth_function": "def fun(sequence, fib_cache={0: 0, 1: 1}):\n    def fibonacci(n):\n        if n in fib_cache:\n            return fib_cache[n]\n        fib_cache[n] = fibonacci(n - 1) + fibonacci(n - 2)\n        return fib_cache[n]\n\n    return [fibonacci(x) for x in sequence]\n"
+  },
+  "make_count_greater_than": {
+   "instruction": "Make a RASP program that replaces each element with the number of elements greater than it in the sequence. Example: [1, 3, 2, 4] --> [3, 1, 2, 0]",
+   "number_of_rasp_functions": 6,
+   "number_of_lines": 8,
+   "gpt4_turbo_success": true,
+   "ground_truth_function": "def fun(sequence):\n    return [sum(i > x for i in sequence) for x in sequence]\n"
+  },
+  "make_double_first_half": {
+   "instruction": "Make a RASP program that doubles the first half of the sequence. For uneven number of entries, round up to half. Example: [1, 2, 3, 4] --> [2, 4, 3, 4] or [1, 3, 5, 2, 7] --> [2, 6, 10, 2, 7]",
+   "number_of_rasp_functions": 10,
+   "number_of_lines": 13,
+   "gpt4_turbo_success": false
+  },
+  "make_decrement": {
+   "instruction": "Make a RASP program that decrements each element in the sequence by 1. Example: [2, 3, 4] --> [1, 2, 3]",
+   "number_of_rasp_functions": 3,
+   "number_of_lines": 4,
+   "gpt4_turbo_success": true,
+   "ground_truth_function": "def fun(sequence, decrement=1):\n    return [x - decrement for x in sequence]\n"
+  },
+  "make_count_frequency": {
+   "instruction": "Make a RASP program that counts the frequency of each unique element. Example: [1, 2, 2, 3] --> [1, 2, 2, 1]",
+   "number_of_rasp_functions": 6,
+   "number_of_lines": 9,
+   "gpt4_turbo_success": true,
+   "ground_truth_function": "def fun(sequence):\n    from collections import Counter\n    frequency = Counter(sequence)\n    return [frequency[element] for element in sequence]\n"
+  },
+  "make_increment_by_index": {
+   "instruction": "Make a RASP program that increments each element by its index. Example: [1, 1, 1, 1] --> [1, 2, 3, 4]",
+   "number_of_rasp_functions": 4,
+   "number_of_lines": 5,
+   "gpt4_turbo_success": true,
+   "ground_truth_function": "def fun(sequence):\n    return [x + i for i, x in enumerate(sequence)]\n"
+  },
+  "make_decrement_to_multiple_of_three": {
+   "instruction": "Make a RASP program that decrements each element until it becomes a multiple of 3. Example: [2, 3, 4], --> [0, 3, 3]",
+   "number_of_rasp_functions": 3,
+   "number_of_lines": 5,
+   "gpt4_turbo_success": true,
+   "ground_truth_function": "def fun(sequence):\n    return [(x - x % 3) if x % 3 != 0 else x for x in sequence]\n"
+  },
+  "make_hyperbolic_cosine": {
+   "instruction": "Make a RASP program that applies the hyperbolic cosine to each element. Example: [0, 1, 2] --> [1.0, 1.5430806348152437, 3.7621956910836314]",
+   "number_of_rasp_functions": 3,
+   "number_of_lines": 2,
+   "gpt4_turbo_success": true,
+   "ground_truth_function": "import math\n\ndef fun(sequence):\n    return [math.cosh(x) for x in sequence]\n"
+  },
+  "make_check_fibonacci": {
+   "instruction": "Make a RASP program that checks if each element is a Fibonacci number. Example: [1, 4, 5] --> [1, 0, 1]",
+   "number_of_rasp_functions": 3,
+   "number_of_lines": 12,
+   "gpt4_turbo_success": true,
+   "ground_truth_function": "def fun(sequence):\n    def is_fibonacci(n):\n        if n < 0:\n            return False\n        a, b = 0, 1\n        while b < n:\n            a, b = b, a + b\n        return b == n or n == 0\n\n    return [1 if is_fibonacci(item) else 0 for item in sequence]\n"
+  },
+  "make_square_root": {
+   "instruction": "Make a RASP program that takes the square root of each element. Example: [1, 4, 9] --> [1, 2, 3]",
+   "number_of_rasp_functions": 3,
+   "number_of_lines": 18,
+   "gpt4_turbo_success": true,
+   "ground_truth_function": "def fun(sequence):\n    return [x ** 0.5 for x in sequence]\n"
+  },
+  "make_increment_odd_indices": {
+   "instruction": "Make a RASP program that increments elements at odd indices. Example: [1, 2, 3, 4] --> [1, 3, 3, 5]",
+   "number_of_rasp_functions": 5,
+   "number_of_lines": 10,
+   "gpt4_turbo_success": false
+  },
+  "make_hyperbolic_tangent": {
+   "instruction": "Make a RASP program that applies the hyperbolic tangent to each element. Example: [0, 1, 2] --> [0.0, 0.7615941559557649, 0.9640275800758169]",
+   "number_of_rasp_functions": 3,
+   "number_of_lines": 2,
+   "gpt4_turbo_success": true,
+   "ground_truth_function": "import math\n\ndef fun(sequence):\n    return [math.tanh(x) for x in sequence]\n"
+  },
+  "make_hyperbolic_sine": {
+   "instruction": "Make a RASP program that applies the hyperbolic sine to each element. Example: [0, 1, 2] --> [0, 1.175, 3.627]",
+   "number_of_rasp_functions": 3,
+   "number_of_lines": 13,
+   "gpt4_turbo_success": true,
+   "ground_truth_function": "import math\n\ndef fun(sequence=None):\n    if sequence is None:\n        sequence = []\n    return [math.sinh(x) for x in sequence]\n"
+  },
+  "make_zero_every_third": {
+   "instruction": "Make a RASP program that sets every third element to zero. Example: [1, 2, 3, 4, 5, 6] --> [1, 2, 0, 4, 5, 0]",
+   "number_of_rasp_functions": 7,
+   "number_of_lines": 13,
+   "gpt4_turbo_success": true,
+   "ground_truth_function": "def fun(sequence, step=3):\n    for i in range(2, len(sequence), step):\n        sequence[i] = 0\n    return sequence\n"
+  },
+  "make_element_second": {
+   "instruction": "Make a RASP program that replaces each element with the second element of the sequence. If the sequence has fewer than two elements you should return [None]. Example: [1, 3, 5] --> [3, 3, 3]",
+   "number_of_rasp_functions": 8,
+   "number_of_lines": 16,
+   "gpt4_turbo_success": false
+  },
+  "make_mirror_first_half": {
+   "instruction": "Make a RASP program that mirrors the first half of the sequence to the second half. Example: [1, 2, 3, 4] --> [1, 2, 2, 1]",
+   "number_of_rasp_functions": 17,
+   "number_of_lines": 28,
+   "gpt4_turbo_success": false
+  },
+  "make_sorting": {
+   "instruction": "Make a RASP program that sorts the sequence. Example: [3, 1, 2] --> [1, 2, 3]",
+   "number_of_rasp_functions": 12,
+   "number_of_lines": 17,
+   "gpt4_turbo_success": true,
+   "ground_truth_function": "def fun(sequence, algo='bubble'):\n    def bubble_sort(arr):\n        n = len(arr)\n        for i in range(n):\n            for j in range(0, n-i-1):\n                if arr[j] > arr[j+1]:\n                    arr[j], arr[j+1] = arr[j+1], arr[j]\n        return arr\n\n    def quick_sort(arr):\n        if len(arr) <= 1:\n            return arr\n        else:\n            pivot = arr[0]\n            less, equal, greater = [], [pivot], []\n            for x in arr[1:]:\n                if x < pivot:\n                    less.append(x)\n                elif x == pivot:\n                    equal.append(x)\n                else:\n                    greater.append(x)\n            return quick_sort(less) + equal + quick_sort(greater)\n\n    sort_algorithms = {\n        'bubble': bubble_sort,\n        'quick': quick_sort\n    }\n\n    return sort_algorithms.get(algo, bubble_sort)(sequence)\n"
+  },
+  "make_increment": {
+   "instruction": "Make a RASP program that increments each element in the sequence by 1. Example: [1, 2, 3] --> [2, 3, 4]",
+   "number_of_rasp_functions": 3,
+   "number_of_lines": 3,
+   "gpt4_turbo_success": true,
+   "ground_truth_function": "def fun(sequence, inc=1):\n    return [x + inc for x in sequence]\n"
+  },
+  "make_rank": {
+   "instruction": "Make a RASP program that ranks each element according to its size. Example: [2, 3, 1] --> [2, 3, 1]",
+   "number_of_rasp_functions": 7,
+   "number_of_lines": 11,
+   "gpt4_turbo_success": true,
+   "ground_truth_function": "def fun(seq):\n    return [sum(1 for x in seq if x < i) + 1 for i in seq]\n"
+  },
+  "make_factorial": {
+   "instruction": "Make a RASP program that replaces each element with its factorial. Example: [1, 3, 5] --> [1, 6, 120]",
+   "number_of_rasp_functions": 4,
+   "number_of_lines": 21,
+   "gpt4_turbo_success": true,
+   "ground_truth_function": "import math\n\ndef fun(sequence):\n    return [math.factorial(x) for x in sequence]\n"
+  },
+  "make_count_less_than": {
+   "instruction": "Make a RASP program that replaces each element with the number of elements less than it in the sequence. Example: [4, 1, 3, 2] --> [3, 0, 2, 1]",
+   "number_of_rasp_functions": 6,
+   "number_of_lines": 8,
+   "gpt4_turbo_success": true,
+   "ground_truth_function": "def fun(sequence):\n    return [sum(i < x for i in sequence) for x in sequence]\n"
+  },
+  "make_cube_each_element": {
+   "instruction": "Make a RASP program that cubes each element in the sequence. Example: [1, 2, 3] --> [1, 8, 27]",
+   "number_of_rasp_functions": 3,
+   "number_of_lines": 8,
+   "gpt4_turbo_success": true,
+   "ground_truth_function": "def fun(sequence, power=3):\n    return [elem ** power for elem in sequence]\n"
+  },
+  "make_cube_root": {
+   "instruction": "Make a RASP program that takes the cube root of each element. Example: [1, 8, 27] --> [1, 2, 3]",
+   "number_of_rasp_functions": 3,
+   "number_of_lines": 11,
+   "gpt4_turbo_success": true,
+   "ground_truth_function": "def fun(sequence):\n    return [x ** (1/3) if x >= 0 else -(-x) ** (1/3) for x in sequence]\n"
+  },
+  "make_round": {
+   "instruction": "Make a RASP program that rounds each element to the nearest integer. Example: [0.5, 1.3, 2.7] --> [1, 1, 3]",
+   "number_of_rasp_functions": 4,
+   "number_of_lines": 8,
+   "gpt4_turbo_success": true,
+   "ground_truth_function": "def fun(sequence): \n    return [round(num) for num in sequence]\n"
+  },
+  "make_multiply_by_length": {
+   "instruction": "Make a RASP program that multiplies each element by the number of elements in the sequence. Example: [1, 2, 3] --> [3, 6, 9]",
+   "number_of_rasp_functions": 8,
+   "number_of_lines": 13,
+   "gpt4_turbo_success": true,
+   "ground_truth_function": "def fun(sequence):\n    n = len(sequence)\n    return [x * n for x in sequence]\n"
+  },
+  "make_increment_to_multiple_of_three": {
+   "instruction": "Make a RASP program that increments each element until it becomes a multiple of 3. Example: [2, 3, 4], --> [3, 3, 6]",
+   "number_of_rasp_functions": 3,
+   "number_of_lines": 5,
+   "gpt4_turbo_success": true,
+   "ground_truth_function": "def fun(sequence):\n    return [(x + (3 - x) % 3) for x in sequence]\n"
+  },
+  "make_sign": {
+   "instruction": "Make a RASP program that determines the sign of each element (positive, negative, or zero). Example: [-1, 0, 2] --> [-1, 0, 1]",
+   "number_of_rasp_functions": 3,
+   "number_of_lines": 16,
+   "gpt4_turbo_success": true,
+   "ground_truth_function": "def fun(sequence):\n    return [(0 if x == 0 else -1 if x < 0 else 1) for x in sequence]\n"
+  },
+  "make_cosine": {
+   "instruction": "Make a RASP program that applies the cosine function to each element. Example: [0, π/2, π] --> [1, 0, -1]",
+   "number_of_rasp_functions": 3,
+   "number_of_lines": 13,
+   "gpt4_turbo_success": true,
+   "ground_truth_function": "import math\n\ndef fun(sequence):\n    return [math.cos(x) for x in sequence]\n"
+  },
+  "make_divide_by_length": {
+   "instruction": "Make a RASP program that divides each element by the number of elements in the sequence. Example: [3, 6, 9] --> [1, 2, 3]",
+   "number_of_rasp_functions": 8,
+   "number_of_lines": 14,
+   "gpt4_turbo_success": true,
+   "ground_truth_function": "def fun(sequence):\n    if not sequence:  # Check for empty sequence to avoid division by zero\n        return sequence\n    length = len(sequence)\n    return [x / length for x in sequence]\n"
+  },
+  "make_negation": {
+   "instruction": "Make a RASP program that negates each element in the sequence. Example: [1, -2, 3] --> [-1, 2, -3]",
+   "number_of_rasp_functions": 3,
+   "number_of_lines": 15,
+   "gpt4_turbo_success": true,
+   "ground_truth_function": "def fun(sequence):\n    return [-x for x in sequence]\n"
+  },
+  "make_sine": {
+   "instruction": "Make a RASP program that applies the sine function to each element. Example: [0, π/2, π] --> [0, 1, 0]",
+   "number_of_rasp_functions": 3,
+   "number_of_lines": 13,
+   "gpt4_turbo_success": true,
+   "ground_truth_function": "import math\n\ndef fun(sequence):\n    return [math.sin(x) for x in sequence]\n"
+  },
+  "make_histogram": {
+   "instruction": "Make a RASP program that creates a histogram of elements. Example: [1, 2, 2, 3] --> [1, 2, 2, 1]",
+   "number_of_rasp_functions": 6,
+   "number_of_lines": 12,
+   "gpt4_turbo_success": true,
+   "ground_truth_function": "def fun(seq):\n    return [seq.count(i) for i in seq]\n"
+  },
+  "make_element_double": {
+   "instruction": "Make a RASP program that doubles each element in the sequence. Example: [1, 2, 3] --> [2, 4, 6]",
+   "number_of_rasp_functions": 3,
+   "number_of_lines": 3,
+   "gpt4_turbo_success": true,
+   "ground_truth_function": "def fun(sequence, parameter=2):\n    return [x * parameter for x in sequence]\n"
+  },
+  "make_zero_even_indices": {
+   "instruction": "Make a RASP program that sets all even indices to zero. Example: [1, 2, 3, 4] --> [0, 2, 0, 4]",
+   "number_of_rasp_functions": 6,
+   "number_of_lines": 12,
+   "gpt4_turbo_success": true,
+   "ground_truth_function": "def fun(sequence):\n    for i in range(0, len(sequence), 2):\n        sequence[i] = 0\n    return sequence\n"
+  },
+  "make_tangent": {
+   "instruction": "Make a RASP program that applies the tangent function to each element. Example: [0, π/4, π/2] --> [0, 1, ∞]",
+   "number_of_rasp_functions": 3,
+   "number_of_lines": 13,
+   "gpt4_turbo_success": true,
+   "ground_truth_function": "import math\n\ndef fun(sequence):\n    return [math.tan(x) for x in sequence]\n"
+  },
+  "make_count_occurrences": {
+   "instruction": "Make a RASP program that replaces each element with the number of times it appears in the sequence. Example: [1, 2, 2, 3] --> [1, 2, 2, 1]",
+   "number_of_rasp_functions": 6,
+   "number_of_lines": 11,
+   "gpt4_turbo_success": true,
+   "ground_truth_function": "def fun(sequence):\n    return [sequence.count(x) for x in sequence]\n"
+  },
+  "make_compute_median": {
+   "instruction": "Make a RASP program that computes the median of the sequence. Example: [1, 2, 3, 4, 5] --> [3, 3, 3, 3, 3]",
+   "number_of_rasp_functions": 35,
+   "number_of_lines": 33,
+   "gpt4_turbo_success": false
+  },
+  "make_halve_second_half": {
+   "instruction": "Make a RASP program that halves the second half of the sequence.  Note that you should divide sequences with odd number of elements into [first half of size n, second half of size n+1]. Example: [4, 4, 4, 4] --> [4, 4, 2, 2], [1, 2, 3, 4, 5] --> [1, 2, 1.5, 2.0, 2.5]",
+   "number_of_rasp_functions": 11,
+   "number_of_lines": 13,
+   "gpt4_turbo_success": false
+  },
+  "make_triple": {
+   "instruction": "Make a RASP program that triples each element in the sequence. Example: [1, 2, 3] --> [3, 6, 9]",
+   "number_of_rasp_functions": 3,
+   "number_of_lines": 9,
+   "gpt4_turbo_success": true,
+   "ground_truth_function": "def fun(seq, multiplier=3):\n    return [x * multiplier for x in seq]\n"
+  },
+  "make_arctangent": {
+   "instruction": "Make a RASP program that applies the arctangent function to each element. Example: [0, 1, ∞] --> [0, π/4, π/2]",
+   "number_of_rasp_functions": 3,
+   "number_of_lines": 5,
+   "gpt4_turbo_success": true,
+   "ground_truth_function": "import math\n\ndef fun(sequence, scale=1):\n    \"\"\"Apply arctangent to a sequence of numbers.\"\"\"\n    return [math.atan(x * scale) for x in sequence]\n"
+  },
+  "make_square_each_element": {
+   "instruction": "Make a RASP program that squares each element in the sequence. Example: [1, 2, 3] --> [1, 4, 9]",
+   "number_of_rasp_functions": 3,
+   "number_of_lines": 3,
+   "gpt4_turbo_success": true,
+   "ground_truth_function": "def fun(sequence, exponent=2):\n    return [x ** exponent for x in sequence]\n"
+  },
+  "make_check_power_of_n": {
+   "instruction": "Make a RASP program that checks if each element is a power of n (make the default for n 2). 1 and n itself, also count as power of n since they correspond to n^0 and n^1. Example: [1, 8, 2, 32, 7] --> [1, 0, 1, 1, o]",
+   "number_of_rasp_functions": 3,
+   "number_of_lines": 13,
+   "gpt4_turbo_success": true,
+   "ground_truth_function": "def pow_of_n(n, x):\n    while x>=1:\n        if x==n or x==1:\n            return 1\n        x/=n\n    return 0\n\ndef fun(seq, n=2):\n    return [pow_of_n(n, i) for i in seq]\n"
+  },
+  "make_binarize": {
+   "instruction": "Make a RASP program that binarizes elements based on a threshold (make the default threshold 3). Use >= rather than >. Example: [1, 4, 3, 2], threshold=3 --> [0, 1, 1, 0]",
+   "number_of_rasp_functions": 4,
+   "number_of_lines": 5,
+   "gpt4_turbo_success": true,
+   "ground_truth_function": "def fun(sequence, threshold=3):\n    return [int(num >= threshold) for num in sequence]\n"
+  },
+  "make_average_first_last": {
+   "instruction": "Make a RASP program that sets each element to the average of the first and last elements. Example: [1, 2, 3, 4] --> [2.5, 2.5, 2.5, 2.5]",
+   "number_of_rasp_functions": 20,
+   "number_of_lines": 18,
+   "gpt4_turbo_success": false
+  },
+  "make_check_increasing": {
+   "instruction": "Make a RASP program that checks if every element is greater than or equal to the previous one. The output should only contain all ones if every entry, that has a previous entry, meets this condition. Otherwise the output should be all 0s. Example: [1, 3, 2, 4] --> [0, 0, 0, 0] or [1, 3, 3, 5] --> [1, 1, 1, 1]",
+   "number_of_rasp_functions": 13,
+   "number_of_lines": 9,
+   "gpt4_turbo_success": false
+  },
+  "make_identity": {
+   "instruction": "Make a RASP program that returns the same sequence. Example: [1, 2, 3] --> [1, 2, 3]",
+   "number_of_rasp_functions": 3,
+   "number_of_lines": 3,
+   "gpt4_turbo_success": true,
+   "ground_truth_function": "def fun(sequence, copy=True):\n    if copy:\n        seq_copy = sequence[:]\n        return seq_copy\n    return sequence\n"
+  },
+  "make_apply_threshold": {
+   "instruction": "Make a RASP program that applies a threshold, setting elements below it to zero (make the default threshold 3). Example: [1, 4, 2], threshold=3 --> [0, 4, 0]",
+   "number_of_rasp_functions": 3,
+   "number_of_lines": 5,
+   "gpt4_turbo_success": true,
+   "ground_truth_function": "def fun(sequence, threshold=3):\n    return [x if x >= threshold else 0 for x in sequence]\n"
+  },
+  "make_replace_small_tokens": {
+   "instruction": "Make a RASP program that replaces tokens smaller than a threshold with zero (make the default threshold 2). Example: [1, 2, 3], threshold=2 --> [0, 2, 3]",
+   "number_of_rasp_functions": 3,
+   "number_of_lines": 6,
+   "gpt4_turbo_success": true,
+   "ground_truth_function": "def fun(sequence, threshold=2):\n    return [x if x >= threshold else 0 for x in sequence]\n"
+  },
+  "make_swap_odd_index": {
+   "instruction": "Make a RASP program that swaps the nth with the n+1th element if n%2==1. Note that this means that the first element will remain unchanged. The second will be swapped with the third and so on. Example: [1, 2, 3, 4, 5] --> [1, 3, 2, 5, 4]",
+   "number_of_rasp_functions": 13,
+   "number_of_lines": 6,
+   "gpt4_turbo_success": false
+  },
+  "make_check_descending": {
+   "instruction": "Make a RASP program that checks if the sequence is in descending order. Example: [4, 3, 2, 1] --> [1, 1, 1, 1]",
+   "number_of_rasp_functions": 13,
+   "number_of_lines": 7,
+   "gpt4_turbo_success": false
+  },
+  "make_rotate_left": {
+   "instruction": "Make a RASP program that rotates elements to the left by 1 position. Example: [1, 2, 3, 4] --> [2, 3, 4, 1]",
+   "number_of_rasp_functions": 12,
+   "number_of_lines": 5,
+   "gpt4_turbo_success": false
+  },
+  "make_remove_duplicates": {
+   "instruction": "Make a RASP program that removes (replaces with 0) duplicates from the sequence. The first occurrences of the duplicated numbers also have to be removed. Example: [1, 2, 2, 3] --> [1, 0, 0, 3], [4, 2, 5, 6, 2] --> [4, 0, 5, 6, 0]",
+   "number_of_rasp_functions": 12,
+   "number_of_lines": 20,
+   "gpt4_turbo_success": true,
+   "ground_truth_function": "def fun(seq):\n    return [0 if seq.count(i)>1 else i for i in seq]\n"
+  },
+  "make_scale_by_max": {
+   "instruction": "Make a RASP program that scales each element by the maximum value in the sequence. Example: [1, 2, 3] --> [0.33, 0.67, 1]",
+   "number_of_rasp_functions": 20,
+   "number_of_lines": 27,
+   "gpt4_turbo_success": false
+  },
+  "make_sum_with_next": {
+   "instruction": "Make a RASP program that replaces each element with the sum of it and the next element. For the last element you can sum it with itself. Example: [1, 2, 3, 4] --> [3, 5, 7, 8]",
+   "number_of_rasp_functions": 15,
+   "number_of_lines": 13,
+   "gpt4_turbo_success": false
+  },
+  "make_swap_elements": {
+   "instruction": "Make a RASP program that swaps two elements at specified indices (make the default indices 0 and 1). If an input sequence only has 1 element return [None]. Example: [1, 2, 3, 4], swap indices=[1, 3] --> [1, 4, 3, 2]",
+   "number_of_rasp_functions": 7,
+   "number_of_lines": 15,
+   "gpt4_turbo_success": false
+  },
+  "make_one_if_equal_to_next": {
+   "instruction": "Make a RASP program that sets elements to one if they are equal to the next element. The last element should be compared with the first. Example: [6,3,2,2,5,4,4,3,6] --> [6, 3, 1, 2, 5, 1, 4, 3, 1]",
+   "number_of_rasp_functions": 25,
+   "number_of_lines": 12,
+   "gpt4_turbo_success": false
+  },
+  "make_swap_consecutive": {
+   "instruction": "Make a RASP program that swaps every two consecutive elements. If the number of entries is odd, the last entry should stay in place. Example: [1, 2, 3, 4] --> [2, 1, 4, 3]",
+   "number_of_rasp_functions": 13,
+   "number_of_lines": 6,
+   "gpt4_turbo_success": false
+  },
+  "make_check_palindrome": {
+   "instruction": "Make a RASP program that checks if the sequence is a palindrome. Example: [1, 2, 2, 1] --> [1, 1, 1, 1]",
+   "number_of_rasp_functions": 20,
+   "number_of_lines": 7,
+   "gpt4_turbo_success": false
+  },
+  "make_next_prime": {
+   "instruction": "Make a RASP program that replaces each element with the next larger prime number. If the element is already prime, it should stay the same. Example: [2, 3, 4] --> [3, 3, 5]",
+   "number_of_rasp_functions": 2,
+   "number_of_lines": 22,
+   "gpt4_turbo_success": true,
+   "ground_truth_function": "def is_prime(num):\n    \"\"\"Check if a number is prime.\"\"\"\n    if num <= 1:\n        return False\n    for i in range(2, int(num**0.5) + 1):\n        if num % i == 0:\n            return False\n    return True\n\ndef next_prime(n):\n    \"\"\"Return the next highest prime number after n.\"\"\"\n    # Start checking from the next number\n    prime_candidate = n\n    while True:\n        if is_prime(prime_candidate):\n            return prime_candidate\n        prime_candidate += 1\n\n\ndef fun(seq):\n    return [next_prime(i) for i in seq]\n"
+  },
+  "make_mask_sequence": {
+   "instruction": "Make a RASP program that masks a sequence, replacing every element with 0 except the one at a specified index (make the default index 1). Example: [1, 2, 3], index=1 --> [0, 2, 0]",
+   "number_of_rasp_functions": 4,
+   "number_of_lines": 3,
+   "gpt4_turbo_success": true,
+   "ground_truth_function": "def fun(sequence, index = 1):\n    return [sequence[i] if i==index else 0 for i in range(len(sequence))]\n"
+  },
+  "make_wrap": {
+   "instruction": "Make a RASP program that wraps each element within a range (make the default range [2, 7]). Wrapping here means that the values are projected into the range starting from the lower bound, once they grow larger than the upper bound, they start again at the lower. Example: [1, 5, 8], range=[0, 5] --> [1, 0, 3]",
+   "number_of_rasp_functions": 3,
+   "number_of_lines": 9,
+   "gpt4_turbo_success": false
+  },
+  "make_alternate_elements": {
+   "instruction": "Make a RASP program that alternates elements with their indices. Example: [1, 2, 3, 4, 5] --> [1, 1, 3, 3, 5]",
+   "number_of_rasp_functions": 4,
+   "number_of_lines": 3,
+   "gpt4_turbo_success": true,
+   "ground_truth_function": "def fun(seq):\n    return [seq[i] if i % 2 == 0 else i for i in range(len(seq))]\n"
+  },
+  "make_check_last_two_equal": {
+   "instruction": "Make a RASP program that checks whether the last two entries of a sequence are equal. If the sequence only has one entrance, return [0]. Example: [5, 2, 4, 2] --> [0, 0, 0, 0] or [4, 7, 1, 3, 3] --> [1, 1, 1, 1, 1]",
+   "number_of_rasp_functions": 19,
+   "number_of_lines": 8,
+   "gpt4_turbo_success": false
+  },
+  "make_insert_zeros": {
+   "instruction": "Make a RASP program that inserts zeros between each element. This means that the latter half of the sequence will be cut off (no 4 and 5 in the following example). Example: [1, 2, 3, 4, 5] --> [1, 0, 2, 0, 3]",
+   "number_of_rasp_functions": 18,
+   "number_of_lines": 25,
+   "gpt4_turbo_success": false
+  },
+  "make_last_element": {
+   "instruction": "Make a RASP program that returns the last element of the sequence and pads the rest with zeros. Example: [1, 2, 3] --> [3, 0, 0]",
+   "number_of_rasp_functions": 14,
+   "number_of_lines": 11,
+   "gpt4_turbo_success": false
+  },
+  "make_difference_to_next": {
+   "instruction": "Make a RASP program that replaces each element with the difference to the next element. Example: [1, 3, 2, 4] --> [2, -1, 2, 0]",
+   "number_of_rasp_functions": 14,
+   "number_of_lines": 10,
+   "gpt4_turbo_success": false
+  },
+  "make_invert_if_sorted": {
+   "instruction": "Make a RASP program that inverts the sequence if it is sorted in ascending order, otherwise leaves it unchanged. Example: [1, 2, 3] --> [3, 2, 1]",
+   "number_of_rasp_functions": 28,
+   "number_of_lines": 11,
+   "gpt4_turbo_success": false
+  },
+  "make_logarithm": {
+   "instruction": "Make a RASP program that applies logarithm base 10 to each element. Example: [1, 10, 100] --> [0, 1, 2]",
+   "number_of_rasp_functions": 3,
+   "number_of_lines": 11,
+   "gpt4_turbo_success": false
+  },
+  "make_product_with_next": {
+   "instruction": "Make a RASP program that replaces each element with the product of it and the next element. The last element should be multiplied with itself. Example: [1, 7, 1, 5, 8] --> [7, 7, 5, 40, 64]",
+   "number_of_rasp_functions": 15,
+   "number_of_lines": 14,
+   "gpt4_turbo_success": false
+  },
+  "make_check_multiple_of_first": {
+   "instruction": "Make a RASP program that checks if each element is a multiple of the first element. Example: [2, 4, 6, 5] --> [1, 1, 1, 0]",
+   "number_of_rasp_functions": 9,
+   "number_of_lines": 4,
+   "gpt4_turbo_success": true,
+   "ground_truth_function": "def fun(sequence):\n    if not sequence:\n        return []\n    first_element = sequence[0]\n    return [int(el % first_element == 0) if first_element != 0 else 0 for el in sequence]\n"
+  },
+  "make_sum_of_last_two": {
+   "instruction": "Make a RASP program that returns the sum of the last two elements in the sequence. If the sequence only has one entry, return [None]. Example: [2, 2, 4, 2] --> [6, 6, 6, 6] or [4, 7, 3, 1, 2] --> [3, 3, 3, 3, 3]",
+   "number_of_rasp_functions": 19,
+   "number_of_lines": 8,
+   "gpt4_turbo_success": false
+  },
+  "make_pairwise_sum": {
+   "instruction": "Make a RASP program that replaces each element with the sum of it and the previous element. The first element can be left as it is. Example: [3, 8, 2, 1, 5] --> [3, 11, 10, 3, 6]",
+   "number_of_rasp_functions": 12,
+   "number_of_lines": 14,
+   "gpt4_turbo_success": false
+  },
+  "make_polynomial": {
+   "instruction": "Make a RASP program that evaluates a polynomial with sequence elements as parameters. The x is represented by the first entry, the rest are parameters for example [3,4,2,1] is equal to 4x^2+2x+1 for x =3 so 4*3^2 + 2*3 + 1 = 36 + 6 +1 = 43 represented as [43, 43, 43, 43]. Example: [1, 2, 3] --> [5, 5, 5]",
+   "number_of_rasp_functions": 16,
+   "number_of_lines": 24,
+   "gpt4_turbo_success": false
+  },
+  "make_flip_halves": {
+   "instruction": "Make a RASP program that flips the order of the first and second half of the sequence. Note that you should divide sequences with odd number of elements into [first half of size n, second half of size n+1]. Example: [1, 2, 3, 4, 5, 6, 7] --> [5, 6, 7, 4, 1, 2, 3]",
+   "number_of_rasp_functions": 14,
+   "number_of_lines": 7,
+   "gpt4_turbo_success": false
+  },
+  "make_arcsine": {
+   "instruction": "Make a RASP program that applies the arcsine function to each element. Example: [0, 0.5, 1] --> [0, π/6, π/2]",
+   "number_of_rasp_functions": 2,
+   "number_of_lines": 5,
+   "gpt4_turbo_success": false
+  },
+  "make_check_divisibility": {
+   "instruction": "Make a RASP program that checks if the sequence consists of numbers divisible by some parameter (make the default 3). Example: [3, 5, 9], parameter=3 --> [1, 0, 1]",
+   "number_of_rasp_functions": 2,
+   "number_of_lines": 4,
+   "gpt4_turbo_success": true,
+   "ground_truth_function": "def fun(seq, divisor = 3):\n    return [1 if i%3==0 else 0 for i in seq]\n"
+  },
+  "make_arccosine": {
+   "instruction": "Make a RASP program that applies the arccosine function to each element. Example: [1, 0.5, 0] --> [0, π/3, π/2]",
+   "number_of_rasp_functions": 2,
+   "number_of_lines": 5,
+   "gpt4_turbo_success": false
+  },
+  "make_check_all_equal": {
+   "instruction": "Make a RASP program that checks whether all elements are equal. Example: [2, 2, 2, 2] --> [1, 1, 1, 1] or [3, 3, 3, 1, 3] --> [0, 0, 0, 0, 0]",
+   "number_of_rasp_functions": 11,
+   "number_of_lines": 6,
+   "gpt4_turbo_success": false
+  },
+  "make_position": {
+   "instruction": "Make a RASP program that replaces each element with its position in the sequence. Example: [10, 20, 30] --> [1, 2, 3]",
+   "number_of_rasp_functions": 4,
+   "number_of_lines": 3,
+   "gpt4_turbo_success": false
+  },
+  "make_set_to_median": {
+   "instruction": "Make a RASP program that replaces each element with the median of all elements. Example: [1, 3, 5, 7] --> [4, 4, 4, 4]",
+   "number_of_rasp_functions": 30,
+   "number_of_lines": 31,
+   "gpt4_turbo_success": false
+  },
+  "make_swap_min_max": {
+   "instruction": "Make a RASP program that swaps the largest and smallest elements in the sequence. If the maximum or minimum appears more than once, both occurrences must be replaced. Example: [1, 3, 4, 2, 4] --> [4, 3, 1, 2, 1]",
+   "number_of_rasp_functions": 43,
+   "number_of_lines": 59,
+   "gpt4_turbo_success": false
+  },
+  "make_clip": {
+   "instruction": "Make a RASP program that clips each element to be within a range (make the default range [2, 7]). \"Clipping\" means that values outside of the range, are turned into the lower or upper bound, whichever is closer. Example: [1, 5, 8], range=[2, 7] --> [2, 5, 7]",
+   "number_of_rasp_functions": 12,
+   "number_of_lines": 16,
+   "gpt4_turbo_success": true,
+   "ground_truth_function": "def fun(sequence, range_min=2, range_max=7):\n    return [max(min(x, range_max), range_min) for x in sequence]\n"
+  },
+  "make_pairwise_max": {
+   "instruction": "Make a RASP program that makes each element the maximum of it and the previous element, leaving the first element as it is. Example: [8, 6, 3, 5, 5, 4] --> [8, 8, 6, 5, 5, 5]",
+   "number_of_rasp_functions": 10,
+   "number_of_lines": 16,
+   "gpt4_turbo_success": false
+  },
+  "make_check_alternating": {
+   "instruction": "Make a RASP program that checks if the sequence consists of alternating odd and even numbers. If this is not true, all the entries in the output sequence should be zero. Example: [1, 2, 3, 4] --> [1, 1, 1, 1] or [1, 2, 6, 4] --> [0, 0, 0, 0]",
+   "number_of_rasp_functions": 16,
+   "number_of_lines": 11,
+   "gpt4_turbo_success": false
+  },
+  "make_exponential": {
+   "instruction": "Make a RASP program that exponentiates each element. Example: [0, 1, 2] --> [1, 2.718, 7.389]",
+   "number_of_rasp_functions": 3,
+   "number_of_lines": 5,
+   "gpt4_turbo_success": true,
+   "ground_truth_function": "import math\n\ndef fun(sequence):\n    return [math.exp(item) for item in sequence]\n"
+  },
+  "make_interleave_reverse": {
+   "instruction": "Make a RASP program that interleaves elements with their reverse order Numbers at the odd indices should be in reverse order. Example: [0, 1, 2, 3, 4, 5] --> [0, 5, 2, 3, 4, 1], [1] --> [1], [1, 2] --> [1, 2], [1, 2, 3] --> [1, 2, 3], [1, 2, 3, 4] --> [1, 4, 3, 2], [1, 2, 3, 4, 5] --> [1, 4, 3, 2, 5], [1, 2, 3, 4, 5, 6] --> [1, 6, 3, 4, 5, 2]",
+   "number_of_rasp_functions": 12,
+   "number_of_lines": 5,
+   "gpt4_turbo_success": false
+  },
+  "make_element_divide": {
+   "instruction": "Make a RASP program that divides each element by the division of the first two elements. If either the first or second element are zero, or if the sequence has fewer than two entries, you should just return the original sequence. Example: [2, 4, 6] --> [1, 2, 3] (4/2 = 2. So every element gets divided by 2)",
+   "number_of_rasp_functions": 22,
+   "number_of_lines": 26,
+   "gpt4_turbo_success": false
+  },
+  "make_set_to_index": {
+   "instruction": "Make a RASP program that sets elements to their index value. Example: [9, 8, 7, 6] --> [0, 1, 2, 3]",
+   "number_of_rasp_functions": 4,
+   "number_of_lines": 3,
+   "gpt4_turbo_success": false
+  },
+  "make_check_multiple_of_n": {
+   "instruction": "Make a RASP program that checks if all elements are a multiple of n (set the default at 2). The output should be all 1s if this is true for all elements, otherwise all 0s. Example: [2, 4, 6] --> [1, 1, 1] or [2, 5, 6] --> [0, 0, 0]",
+   "number_of_rasp_functions": 9,
+   "number_of_lines": 6,
+   "gpt4_turbo_success": true,
+   "ground_truth_function": "def fun(sequence, n=2):\n    checks = [int(x % n == 0) for x in sequence]\n    if checks == [1]*len(sequence):\n        return checks\n    else:\n        return [0]*len(sequence)\n"
+  },
+  "make_swap_first_last": {
+   "instruction": "Make a RASP program that swaps the first and last elements of the sequence. If the sequence only has one entry, just return the original sequence. Example: [1, 2, 3, 4] --> [4, 2, 3, 1]",
+   "number_of_rasp_functions": 12,
+   "number_of_lines": 13,
+   "gpt4_turbo_success": false
+  },
+  "make_test_at_least_two_equal": {
+   "instruction": "Make a RASP program that checks whether at least two elements are equal. Example: [2, 2, 4, 2] --> [1, 1, 1, 1] or [4, 7, 3, 1, 2] --> [0, 0, 0, 0, 0]",
+   "number_of_rasp_functions": 11,
+   "number_of_lines": 5,
+   "gpt4_turbo_success": false
+  },
+  "make_reflect": {
+   "instruction": "Make a RASP program that reflects each element within a range (make the default range [2, 7]). Reflect means that the values will be projected into the the range, \"bouncing\" from the borders, until they have traveled as far in the range as they traveled outside of it. Example: [1, 5, 8], range=[2, 6] --> [2, 5, 4]",
+   "number_of_rasp_functions": 3,
+   "number_of_lines": 21,
+   "gpt4_turbo_success": true,
+   "ground_truth_function": "def reflect_into_rage(max,min, x):\n    d = max-min\n    if x> min and x<max:\n        return x\n    elif x<min:\n        delta = min-x\n        i = (delta//d)%2\n        if i == 0:\n            return min + (delta % d)\n        else:\n            return max - (delta % d)\n    else:\n        delta = x-max\n        i = (delta//d)%2\n        if i == 1:\n            return min + (delta % d)\n        else:\n            return max - (delta % d)\n\ndef fun(sequence, min_val = 2, max_val = 7):\n    return [reflect_into_rage(max_val, min_val, x) for x in sequence]\n"
+  },
+  "make_check_square": {
+   "instruction": "Make a RASP program that checks for every entry of the sequence whether it is a square number or not. Example: [1, 5, 16, 25, 3, 12] --> [1, 0, 1, 1, 0, 0]",
+   "number_of_rasp_functions": 3,
+   "number_of_lines": 3,
+   "gpt4_turbo_success": true,
+   "ground_truth_function": "def fun(seq):\n    return [1 if x**0.5 == int(x**0.5) else 0 for x in seq]\n"
+  },
+  "make_count_prime_factors": {
+   "instruction": "Make a RASP program that replaces each element with the number of prime factors it has. Example: [2, 4, 6] --> [1, 1, 2]",
+   "number_of_rasp_functions": 2,
+   "number_of_lines": 25,
+   "gpt4_turbo_success": true,
+   "ground_truth_function": "def count_prime_factors(n):\n    \"\"\"Count the distinct prime factors of a number.\"\"\"\n    count = 0\n    # Handle 2 separately to make the loop only for odd numbers\n    if n % 2 == 0:\n        count += 1\n        while n % 2 == 0:\n            n //= 2\n    # Check for odd factors\n    factor = 3\n    while factor * factor <= n:\n        if n % factor == 0:\n            count += 1\n            while n % factor == 0:\n                n //= factor\n        factor += 2\n    # If n is a prime number greater than 2\n    if n > 2:\n        count += 1\n    return count\n\ndef fun(sequence):\n    return [count_prime_factors(i) if i != 0 else 0 for i in sequence]\n"
+  },
+  "make_zero_if_less_than_previous": {
+   "instruction": "Make a RASP program that sets elements to zero if they are less than the previous element. Example: [1, 3, 2, 4] --> [1, 3, 0, 4]",
+   "number_of_rasp_functions": 8,
+   "number_of_lines": 18,
+   "gpt4_turbo_success": false
+  },
+  "make_element_subtract_constant": {
+   "instruction": "Make a RASP program that subtracts a constant from each element (make the default constant 2). Example: [1, 2, 3], constant=2 --> [-1, 0, 1]",
+   "number_of_rasp_functions": 3,
+   "number_of_lines": 5,
+   "gpt4_turbo_success": true,
+   "ground_truth_function": "def fun(sequence, constant=2):\n    return [x - constant for x in sequence]\n"
+  },
+  "make_check_prime": {
+   "instruction": "Make a RASP program that checks if each element is a prime number. Example: [2, 4, 5] --> [1, 0, 1]",
+   "number_of_rasp_functions": 3,
+   "number_of_lines": 13,
+   "gpt4_turbo_success": true,
+   "ground_truth_function": "def primecheck(n):\n    if n < 2:\n        return 0\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return 0\n    return 1\n\ndef fun(seq):\n    return [primecheck(i) for i in seq]\n"
+  },
+  "make_index_parity": {
+   "instruction": "Make a RASP program that replaces each element with the parity (0 for even, 1 for odd) of its index. Example: [5, 5, 5, 5] --> [0, 1, 0, 1]",
+   "number_of_rasp_functions": 4,
+   "number_of_lines": 3,
+   "gpt4_turbo_success": false
+  }
+ }
+}

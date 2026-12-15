@@ -1,0 +1,16 @@
+Installing dependencies from lock file
+
+Package operations: 9 installs, 0 updates, 0 removals
+
+  - Installing pygraphviz (1.13)
+  - Installing argparse-dataclass (2.0.0)
+  - Installing cloudpickle (3.0.0)
+  - Installing dataframe-image (0.2.3)
+  - Installing mlcroissant (1.0.5)
+  - Installing pytest-cov (4.1.0)
+  - Installing acdc (0.0.0 78560d7)
+  - Installing auto-circuit (0.1.0 0b74956)
+  - Installing iit (0.1.0 ed44cbf)
+
+Installing the current project: circuits-benchmark (0.1.0)
+EXIT 0

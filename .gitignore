@@ -1,0 +1,21 @@
+# Python / tools
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+*.tmp
+
+# macOS
+.DS_Store
+
+# Third-party code: cloned at pinned commits by environment/setup_server.sh
+third_party/
+
+# Caches that are re-downloaded on demand
+benchmarks/interpbench/hf_cache/
+benchmarks/tracrbench/upstream_cache/
+
+# Not part of the code (kept locally only)
+papers/
+Mechanistic Interpretability.key
+Mechanistic Interpretability alias

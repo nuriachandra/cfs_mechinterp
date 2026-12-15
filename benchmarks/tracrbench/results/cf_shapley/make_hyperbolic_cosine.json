@@ -1,0 +1,90 @@
+{
+ "case": "make_hyperbolic_cosine",
+ "task": "classification",
+ "mode": "exact",
+ "pairing": "index",
+ "n_pairs": 1000,
+ "players": [
+  "L0H0",
+  "MLP0"
+ ],
+ "gt_components": [
+  "MLP0"
+ ],
+ "gt_constant_components": [],
+ "gt_ops": {
+  "MLP0": [
+   [
+    "map_50",
+    "Map"
+   ]
+  ]
+ },
+ "gt_edges": [
+  [
+   "MLP0",
+   "output"
+  ],
+  [
+   "embed",
+   "MLP0"
+  ]
+ ],
+ "no_op_components": [
+  "L0H0"
+ ],
+ "phi": [
+  0.0,
+  0.1316760606393218
+ ],
+ "phi_ci95": [
+  [
+   0.0,
+   0.13075190853308888
+  ],
+  [
+   0.0,
+   0.13254119250457733
+  ]
+ ],
+ "share": [
+  0.0,
+  1.0
+ ],
+ "v_all": 0.1316760606393218,
+ "singleton_values": {
+  "L0H0": 0.0,
+  "MLP0": 0.1316760606393218
+ },
+ "share_threshold": 0.03,
+ "predicted_nodes": [
+  "MLP0"
+ ],
+ "confusion": {
+  "TP": 1,
+  "FP": 0,
+  "FN": 0,
+  "TN": 1,
+  "precision": 1.0,
+  "recall": 1.0,
+  "FPR": 0.0,
+  "accuracy": 1.0
+ },
+ "confusion_observable_gt": {
+  "TP": 1,
+  "FP": 0,
+  "FN": 0,
+  "TN": 1,
+  "precision": 1.0,
+  "recall": 1.0,
+  "FPR": 0.0,
+  "accuracy": 1.0
+ },
+ "node_auroc": 1.0,
+ "node_auroc_observable_gt": 1.0,
+ "top_k_equals_gt": true,
+ "top_k": [
+  "MLP0"
+ ],
+ "runtime_s": 0.0
+}
