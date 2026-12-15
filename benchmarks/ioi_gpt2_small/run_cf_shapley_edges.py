@@ -50,6 +50,14 @@ def players_for(model, a):
     return cf_shapley.get_edge_players(model, components=comps), sorted(comps)
 
 
+def settings(a, players):
+    """What every shard of one run must share: game, samples, seed, players."""
+    import hashlib
+    labels = "\n".join(p[0] for p in players)
+    return {"game": a.game, "n_samples": a.n_samples, "seed": a.seed, "top_heads": a.top_heads if a.game == "restricted" else None,
+            "n_players": len(players), "players_sha1": hashlib.sha1(labels.encode()).hexdigest()}
+
+
 def run_shards(a, shard_dir):
     model = ioi.load_model(a.device)
     players, comps = players_for(model, a)
@@ -71,7 +79,8 @@ def run_shards(a, shard_dir):
             players=players, patcher_cls=cf_shapley.EdgeRowPatcher, player_chunk=a.player_chunk, draws="device")
         d = r["deltas"]                                                       # (pairs, samples, players)
         tmp = path + ".tmp.npz"
-        np.savez(tmp, phi_pairs=d.mean(1), mean_sq=(d ** 2).mean(1),
+        np.savez(tmp, first_pair=c, last_pair=e, settings=json.dumps(settings(a, players)),
+                 phi_pairs=d.mean(1), mean_sq=(d ** 2).mean(1),
                  var_within=d.var(1, ddof=1) if a.n_samples > 1 else np.zeros_like(d[:, 0]),
                  v_all=np.full(e - c, r["v_all"]), n_passes=r["n_passes"], runtime_s=time.time() - t0)
         os.replace(tmp, path)
@@ -85,6 +94,15 @@ def combine(a, shard_dir):
     model = ioi.load_model("cpu")
     players, comps = players_for(model, a)
     shards = [np.load(f) for f in sorted(glob.glob(os.path.join(shard_dir, "shard_*.npz")))]
+    # Refuse to pool shards made with different settings, overlapping pairs, or with pairs missing.
+    want = settings(a, players)
+    for f, sh in zip(sorted(glob.glob(os.path.join(shard_dir, "shard_*.npz"))), shards):
+        got = json.loads(str(sh["settings"]))
+        assert got == want, f"{f} was made with different settings: {got} vs {want}"
+    covered = sorted(p for sh in shards for p in range(int(sh["first_pair"]), int(sh["last_pair"])))
+    assert len(covered) == len(set(covered)), "some pairs are in more than one shard"
+    lo, hi = (int(v) for v in a.pairs.split(":"))
+    assert covered == list(range(lo, hi)), f"shards cover {len(covered)} pairs, expected pairs {lo}:{hi}"
     phi_pairs = np.concatenate([s["phi_pairs"] for s in shards])
     mean_sq = np.concatenate([s["mean_sq"] for s in shards])
     var_within = np.concatenate([s["var_within"] for s in shards])
@@ -99,7 +117,7 @@ def combine(a, shard_dir):
         lo = hi = None
     score = {tuple(p[1][:4]): (i, v) for i, (p, v) in enumerate(zip(players, phi))}
     edges = edge_list(model)
-    stem = os.path.join(a.results_dir, f"cf_shapley_edges_{a.game}_m{m}")
+    stem = os.path.join(a.results_dir, f"cf_shapley_edges_{a.game}_m{m}" + (f"_top{a.top_heads}" if a.game == "restricted" else ""))
     res = {
         "method": "CF Shapley, edges as players (Monte Carlo, per-player Owen draws)", "game": a.game,
         "components": comps, "outcome": "logit difference IO - S at the last position; NTE = LD(clean) - LD(patched)",
@@ -131,7 +149,8 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--game", choices=("restricted", "full"), required=True)
     p.add_argument("--n-samples", type=int, default=10, help="Monte Carlo samples per edge per pair")
-    p.add_argument("--pairs", default=f"0:{ioi.N_EXAMPLES}", help="range of validation pairs for this process, a:b")
+    p.add_argument("--pairs", default=f"0:{ioi.N_EXAMPLES}",
+                   help="range of validation pairs: this process's share, or (with --combine) the range all shards must cover")
     p.add_argument("--shard-size", type=int, default=5, help="pairs per saved shard")
     p.add_argument("--candidates", default=os.path.join(HERE, "results", "cf_shapley_m100.json"),
                    help="whole-head CF Shapley run that picks the restricted game's heads")
@@ -145,7 +164,8 @@ def main():
     p.add_argument("--results-dir", default=os.path.join(HERE, "results"))
     a = p.parse_args()
     a.row_batch = a.row_batch or (1024 if a.device.startswith("cuda") else 64)
-    shard_dir = os.path.join(a.results_dir, "cf_shapley_edges", f"{a.game}_m{a.n_samples}")
+    name = f"{a.game}_m{a.n_samples}" + (f"_top{a.top_heads}" if a.game == "restricted" else "")
+    shard_dir = os.path.join(a.results_dir, "cf_shapley_edges", name)
     os.makedirs(shard_dir, exist_ok=True)
     t.set_grad_enabled(False)
     combine(a, shard_dir) if a.combine else run_shards(a, shard_dir)
