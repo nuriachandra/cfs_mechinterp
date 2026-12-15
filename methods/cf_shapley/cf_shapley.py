@@ -521,7 +521,9 @@ class EdgeRowPatcher:
         with self._graph_hooks_on(model), t.no_grad():
             _, cache = model.run_with_cache(x_corrupt, names_filter=lambda n: n in self.sender_names + self.qkv_names)
             self.corr = {n: cache[n] for n in self.sender_names + self.qkv_names}
-        self.clean_out = model(x)
+            # The clean reference output, in the same split-input mode as the patched runs: on GPUs the two modes
+            # differ by float rounding (~1e-5 in the logit difference), which must not leak into the NTEs.
+            self.clean_out = model(x)
         dev = self.clean_out.device
         as_idx = lambda g: (t.tensor(g[0], device=dev), t.tensor(g[1], device=dev))   # built once
         self.head_in = {k: as_idx(g) for k, g in head_in.items()}

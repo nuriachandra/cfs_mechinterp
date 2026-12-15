@@ -50,6 +50,40 @@ def players_for(model, a):
     return cf_shapley.get_edge_players(model, components=comps), sorted(comps)
 
 
+def shard_summary(deltas):
+    """What a shard saves from its sampled marginals deltas (pairs, samples, players): per pair, the mean marginal,
+    the mean squared marginal, and the variance of the marginals across samples."""
+    m = deltas.shape[1]
+    return {"phi_pairs": deltas.mean(1), "mean_sq": (deltas ** 2).mean(1),
+            "var_within": deltas.var(1, ddof=1) if m > 1 else np.zeros_like(deltas[:, 0])}
+
+
+def check_shards(shards, want, lo, hi):
+    """Refuse to pool shards made with different settings, with a pair in two shards, or not covering pairs lo:hi."""
+    for i, sh in enumerate(shards):
+        got = json.loads(str(sh["settings"]))
+        assert got == want, f"shard {i} (pairs {int(sh['first_pair'])}:{int(sh['last_pair'])}) was made with different " \
+                            f"settings: {got} vs {want}"
+    covered = sorted(p for sh in shards for p in range(int(sh["first_pair"]), int(sh["last_pair"])))
+    assert len(covered) == len(set(covered)), "some pairs are in more than one shard"
+    assert covered == list(range(lo, hi)), f"shards cover {len(covered)} pairs, expected pairs {lo}:{hi}"
+
+
+def merge_shards(shards, n_samples):
+    """phi, se_tot, se_mc and delta_var over all the shards' pairs: the same quantities compute_monte_carlo computes
+    from all the sampled marginals at once."""
+    shards = sorted(shards, key=lambda sh: int(sh["first_pair"]))
+    phi_pairs = np.concatenate([sh["phi_pairs"] for sh in shards])
+    mean_sq = np.concatenate([sh["mean_sq"] for sh in shards])
+    var_within = np.concatenate([sh["var_within"] for sh in shards])
+    n_pairs = len(phi_pairs)
+    phi = phi_pairs.mean(0)
+    return {"phi_pairs": phi_pairs, "phi": phi,
+            "se_tot": phi_pairs.std(0, ddof=1) / np.sqrt(n_pairs) if n_pairs > 1 else None,
+            "se_mc": np.sqrt(var_within.mean(0) / (n_pairs * n_samples)),
+            "delta_var": np.maximum(mean_sq.mean(0) - phi ** 2, 0)}
+
+
 def settings(a, players):
     """What every shard of one run must share: game, samples, seed, players."""
     import hashlib
@@ -79,9 +113,7 @@ def run_shards(a, shard_dir):
             players=players, patcher_cls=cf_shapley.EdgeRowPatcher, player_chunk=a.player_chunk, draws="device")
         d = r["deltas"]                                                       # (pairs, samples, players)
         tmp = path + ".tmp.npz"
-        np.savez(tmp, first_pair=c, last_pair=e, settings=json.dumps(settings(a, players)),
-                 phi_pairs=d.mean(1), mean_sq=(d ** 2).mean(1),
-                 var_within=d.var(1, ddof=1) if a.n_samples > 1 else np.zeros_like(d[:, 0]),
+        np.savez(tmp, first_pair=c, last_pair=e, settings=json.dumps(settings(a, players)), **shard_summary(d),
                  v_all=np.full(e - c, r["v_all"]), n_passes=r["n_passes"], runtime_s=time.time() - t0)
         os.replace(tmp, path)
         done = e - lo
@@ -94,21 +126,11 @@ def combine(a, shard_dir):
     model = ioi.load_model("cpu")
     players, comps = players_for(model, a)
     shards = [np.load(f) for f in sorted(glob.glob(os.path.join(shard_dir, "shard_*.npz")))]
-    # Refuse to pool shards made with different settings, overlapping pairs, or with pairs missing.
-    want = settings(a, players)
-    for f, sh in zip(sorted(glob.glob(os.path.join(shard_dir, "shard_*.npz"))), shards):
-        got = json.loads(str(sh["settings"]))
-        assert got == want, f"{f} was made with different settings: {got} vs {want}"
-    covered = sorted(p for sh in shards for p in range(int(sh["first_pair"]), int(sh["last_pair"])))
-    assert len(covered) == len(set(covered)), "some pairs are in more than one shard"
-    lo, hi = (int(v) for v in a.pairs.split(":"))
-    assert covered == list(range(lo, hi)), f"shards cover {len(covered)} pairs, expected pairs {lo}:{hi}"
-    phi_pairs = np.concatenate([s["phi_pairs"] for s in shards])
-    mean_sq = np.concatenate([s["mean_sq"] for s in shards])
-    var_within = np.concatenate([s["var_within"] for s in shards])
-    v_all = np.concatenate([s["v_all"] for s in shards])
+    check_shards(shards, settings(a, players), *(int(v) for v in a.pairs.split(":")))
+    merged = merge_shards(shards, a.n_samples)
+    phi_pairs, phi = merged["phi_pairs"], merged["phi"]
+    v_all = np.concatenate([sh["v_all"] for sh in sorted(shards, key=lambda sh: int(sh["first_pair"]))])
     n_pairs, m = len(phi_pairs), a.n_samples
-    phi = phi_pairs.mean(0)
     if a.n_bootstrap:
         rng = np.random.default_rng(a.seed)
         boot = np.stack([phi_pairs[rng.integers(0, n_pairs, n_pairs)].mean(0) for _ in range(a.n_bootstrap)])
@@ -129,9 +151,8 @@ def combine(a, shard_dir):
         "scores": [float(score[tuple(e[:4])][1]) if tuple(e[:4]) in score else 0.0 for e in edges],
         "is_player": [tuple(e[:4]) in score for e in edges],
         "player_labels": [p[0] for p in players], "phi": phi.tolist(), "phi_ci95": [lo.tolist(), hi.tolist()] if lo is not None else None,
-        "se_tot": (phi_pairs.std(0, ddof=1) / np.sqrt(n_pairs)).tolist() if n_pairs > 1 else None,
-        "se_mc": np.sqrt(var_within.mean(0) / (n_pairs * m)).tolist(),
-        "delta_var": np.maximum(mean_sq.mean(0) - phi ** 2, 0).tolist(),
+        "se_tot": merged["se_tot"].tolist() if merged["se_tot"] is not None else None,
+        "se_mc": merged["se_mc"].tolist(), "delta_var": merged["delta_var"].tolist(),
     }
     with open(stem + ".json", "w") as f:
         json.dump(res, f)
