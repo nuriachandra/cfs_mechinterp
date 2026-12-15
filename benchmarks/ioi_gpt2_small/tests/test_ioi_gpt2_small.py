@@ -131,3 +131,47 @@ def test_eap_on_ioi_matches_paper_fig10(model, data):
     assert role_mean("name mover") < 0 < role_mean("negative")
     auc = roc_auc_acdc_style(*ranking_roc_points(np.abs(r["scores"]), [k in gt for k in keys]))[0]
     assert auc > 0.8, auc
+
+
+# ---- EAP-IG on IOI (slow: 5 + 50 blended forward/backward passes per batch, about 3 min on a CPU) -----------
+
+@pytest.fixture(scope="module")
+def eap_ig_scores(model, data):
+    """EAP-IG scores (logit difference) at m = 5 and m = 50, batches of 25 pairs."""
+    from benchmarks.ioi_gpt2_small.run_eap import logit_diff_metric
+    from methods.eap import eap
+    metric = logit_diff_metric(data.io, data.s)
+    return {m: eap.edge_attribution_scores(model, data.clean, data.corrupt, metric, batch_size=25, ig_steps=m)
+            for m in (5, 50)}
+
+
+def test_eap_ig_completeness_on_ioi(model, data, eap_ig_scores):
+    """At m = 50 the scores of all edges out of the embedding sum to the mean L(x') - L(x) within 3% (observed 0.16%;
+    vs -4.02 the sum is +2.42 at m = 1, i.e. EAP, 9.6% off at m = 5, 0.25% at m = 10).
+
+    Hanna et al. 2024, Sec. 3, p. 4: "IG resolves this issue by cumulating the gradients along the straight-line path
+    from s′ to s." App. C, p. 16: "Sundararajan et al. (2017) recommends between 20 and 300 to approximate the
+    integral within 5%."
+    """
+    r = eap_ig_scores[50]
+    total = sum(s for e, s in zip(r["edges"], r["scores"]) if e.sender == "blocks.0.hook_resid_pre")
+    with t.inference_mode():
+        delta = float((cf_shapley.logit_diff(model(data.corrupt), data.io, data.s)
+                       - cf_shapley.logit_diff(model(data.clean), data.io, data.s)).mean())
+    assert delta < -3
+    assert abs(total - delta) <= 0.03 * abs(delta), (total, delta)
+
+
+def test_eap_ig_converges_on_ioi(eap_ig_scores):
+    """m = 5 ranks the edges almost as m = 50 does: Spearman over all 32,923 signed scores >= 0.98 and >= 95% of the
+    top 200 by |score| shared. Thresholds frozen from one calibration run (CPU, batch 25): Spearman 0.991, overlap
+    0.975 (m = 1, i.e. EAP: 0.835, 0.76; m = 2: 0.970, 0.94; m = 10: 0.998, 0.99).
+
+    Hanna et al. 2024, App. C, p. 16: "Our results (Figure 7) indicate that few steps are needed to attain high
+    faithfulness." "All circuits found with m > 2 have similar, high, faithfulness across tasks."
+    """
+    from scipy.stats import spearmanr
+    s5, s50 = eap_ig_scores[5]["scores"], eap_ig_scores[50]["scores"]
+    assert spearmanr(s5, s50).correlation >= 0.98
+    top = lambda s: set(np.argsort(-np.abs(s))[:200])
+    assert len(top(s5) & top(s50)) >= 0.95 * 200

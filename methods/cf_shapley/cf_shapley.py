@@ -304,8 +304,29 @@ def compute_group_ntes(patcher, pair_indices, groups, row_batch):
         for r in range(0, len(groups), row_batch)])
 
 
+def _device_marginal_ntes(patcher, p, ids, n, n_samples, row_batch, gen):
+    """NTEs of n_samples random groups S of the other players, and of S with the player added, for each player in
+    `ids`, all on input pair p; groups drawn on the model's device (q ~ Unif[0,1], each other player in S with
+    probability q). Returns (v(S), v(S ∪ {i})) as float64 numpy arrays, player-major."""
+    dev = patcher.clean_out.device
+    c, ids_t = len(ids), t.tensor(list(ids), device=dev)
+    q = t.rand(c, n_samples, 1, generator=gen, device=dev)
+    without = t.rand(c, n_samples, n, generator=gen, device=dev) < q
+    rows = t.arange(c, device=dev)
+    without[rows, :, ids_t] = False
+    with_i = without.clone()
+    with_i[rows, :, ids_t] = True
+
+    def run(masks):
+        masks = masks.view(-1, n)
+        return np.concatenate([patcher.values(t.full((len(masks[r:r + row_batch]),), p), masks[r:r + row_batch])
+                               .cpu().double().numpy() for r in range(0, len(masks), row_batch)])
+    return run(without), run(with_i)
+
+
 def compute_monte_carlo(model, clean, corrupt, categorical: bool, n_samples=100, pair_batch=256, row_batch=8192,
-                        n_bootstrap=1000, seed=0, verbose=True, nte_fn=None, players=None):
+                        n_bootstrap=1000, seed=0, verbose=True, nte_fn=None, players=None, patcher_cls=None,
+                        player_chunk=None, draws="numpy"):
     r"""Monte Carlo estimate of L3 Shapley values of every head and MLP, for the pairs (clean[i], corrupt[i]).
 
     Uses Owen's multilinear form of the Shapley value:
@@ -319,17 +340,24 @@ def compute_monte_carlo(model, clean, corrupt, categorical: bool, n_samples=100,
       phi         (n,) Shapley value estimate: mean marginal over samples and pairs
       phi_pairs   (P, n) per-pair estimates: mean over that pair's samples
       deltas      (P, n_samples, n) every sampled marginal
-      phi_ci95    95% bootstrap interval, resampling pairs
+      phi_ci95    95% bootstrap interval, resampling pairs (None when n_bootstrap = 0)
       se_tot      (n,) standard error from pairs and coalition sampling together
       se_mc       (n,) standard error from coalition sampling alone
       delta_var   (n,) Var[Delta_i] over coalitions and pairs: mean squared marginal minus phi^2
       v_all       NTE of all components together, averaged over pairs (the sum phi should approach)
       players, n_pairs, n_samples, n_passes, runtime_s
     nte_fn: NTE function (see default_nte_fn); defaults to output_difference, required for categorical outputs.
-    players: the components to score (default get_players: every head and MLP; get_qkv_players splits heads).
+    players: the components to score (default get_players: every head and MLP; get_qkv_players splits heads;
+    get_edge_players for edges, with patcher_cls=EdgeRowPatcher).
+    patcher_cls: how a group is patched (default RowPatcher: whole components; EdgeRowPatcher: edges).
+    player_chunk: players whose groups are drawn and run together (memory; results do not depend on it).
+    draws: "numpy" (default) draws the groups on the CPU; "device" draws them on the model's device (same per-player
+    scheme, different random numbers; for games with very many players, where CPU drawing dominates).
     """
     players = players or get_players(model)
+    patcher_cls = patcher_cls or RowPatcher
     n, n_pairs = len(players), len(clean)
+    player_chunk = player_chunk or max(1, row_batch // (2 * n_samples))
     rng = np.random.default_rng(seed)
     start = time.time()
 
@@ -338,25 +366,34 @@ def compute_monte_carlo(model, clean, corrupt, categorical: bool, n_samples=100,
     n_passes = 0
     with t.inference_mode():
         for c0 in range(0, n_pairs, pair_batch):
-            patcher = RowPatcher(model, players, clean[c0:c0 + pair_batch], corrupt[c0:c0 + pair_batch],
-                                 nte_fn or default_nte_fn(categorical), first_pair=c0)
+            patcher = patcher_cls(model, players, clean[c0:c0 + pair_batch], corrupt[c0:c0 + pair_batch],
+                                  nte_fn or default_nte_fn(categorical), first_pair=c0)
             k = len(patcher.x)
             n_passes += 2 * k                           # the corrupt-input cache and the clean output
+            if draws == "device" and c0 == 0:
+                gen = t.Generator(device=patcher.clean_out.device)
+                gen.manual_seed(seed)
 
             # Patching no components must leave the output unchanged.
             assert patcher.values(t.arange(k), t.zeros(k, n, dtype=t.bool)).abs().max() < 1e-6
 
-            # without[p, i, s]: a random group of the components other than i, for pair p and sample s.
-            # with_i[p, i, s]: the same group with component i added.
-            without = np.array([[sample_coalitions(n, i, n_samples, rng) for i in range(n)] for _ in range(k)])
-            with_i = without | np.eye(n, dtype=bool)[None, :, None, :]
-
-            # Compute the NTE of every group on its own pair. Component i's marginal in sample s is v(S ∪ {i}) - v(S).
-            # The groups are flattened into one list; pair_indices[g] is the input pair group g is run on.
-            pair_indices = np.repeat(np.arange(k), n * n_samples)
-            v_without = compute_group_ntes(patcher, pair_indices, without.reshape(-1, n), row_batch)
-            v_with = compute_group_ntes(patcher, pair_indices, with_i.reshape(-1, n), row_batch)
-            deltas[c0:c0 + k] = (v_with - v_without).reshape(k, n, n_samples).transpose(0, 2, 1)
+            # For each pair p and component i: n_samples random groups S of the other components (without), and the
+            # same groups with i added (with_i). i's marginal in sample s is v(S ∪ {i}) - v(S). Drawn pair by pair,
+            # a chunk of components at a time (same random draws in the same order as drawing them all at once).
+            for p in range(k):
+                for i0 in range(0, n, player_chunk):
+                    ids = range(i0, min(i0 + player_chunk, n))
+                    if draws == "device":
+                        v_without, v_with = _device_marginal_ntes(patcher, p, ids, n, n_samples, row_batch, gen)
+                    else:
+                        without = np.array([sample_coalitions(n, i, n_samples, rng) for i in ids])   # (chunk, s, n)
+                        with_i = without.copy()
+                        for j, i in enumerate(ids):
+                            with_i[j, :, i] = True
+                        pair_indices = np.full(len(ids) * n_samples, p)
+                        v_without = compute_group_ntes(patcher, pair_indices, without.reshape(-1, n), row_batch)
+                        v_with = compute_group_ntes(patcher, pair_indices, with_i.reshape(-1, n), row_batch)
+                    deltas[c0 + p, :, i0:i0 + len(ids)] = (v_with - v_without).reshape(len(ids), n_samples).T
 
             # The NTE of all components together, for v_all.
             v_all[c0:c0 + k] = compute_group_ntes(patcher, np.arange(k), np.ones((k, n), dtype=bool), row_batch)
@@ -373,14 +410,17 @@ def compute_monte_carlo(model, clean, corrupt, categorical: bool, n_samples=100,
     se_mc = (np.sqrt(deltas.var(1, ddof=1).mean(0) / (n_pairs * n_samples)) if n_samples > 1
              else np.full(n, np.nan))
 
-    boot = np.stack([phi_pairs[rng.integers(0, n_pairs, n_pairs)].mean(0) for _ in range(n_bootstrap)])
-    lo, hi = np.percentile(boot, [2.5, 97.5], axis=0)
+    if n_bootstrap:
+        boot = np.stack([phi_pairs[rng.integers(0, n_pairs, n_pairs)].mean(0) for _ in range(n_bootstrap)])
+        lo, hi = np.percentile(boot, [2.5, 97.5], axis=0)
+    else:                                       # no bootstrap interval requested
+        lo = hi = None
     return {
         "players": [label for label, _, _ in players],
         "phi": phi,
         "phi_pairs": phi_pairs,
         "deltas": deltas,
-        "phi_ci95": (lo, hi),
+        "phi_ci95": (lo, hi) if lo is not None else None,
         "se_tot": se_tot,
         "se_mc": se_mc,
         "delta_var": np.maximum((deltas ** 2).mean((0, 1)) - phi ** 2, 0.0),
@@ -390,3 +430,177 @@ def compute_monte_carlo(model, clean, corrupt, categorical: bool, n_samples=100,
         "n_passes": n_passes,
         "runtime_s": round(time.time() - start, 1),
     }
+
+
+# ---------------------------------------------------------------------------------------------------------
+# Edges as players (ACDC's q/k/v-split graph, as in methods/eap)
+# ---------------------------------------------------------------------------------------------------------
+
+def _component_label(name, index):
+    """Short label of an edge end: emb, out, L{l}H{h}, L{l}H{h}.q/.k/.v (an input or a q/k/v), MLP{l}."""
+    if name == "blocks.0.hook_resid_pre":
+        return "emb"
+    if name.endswith("hook_resid_post"):
+        return "out"
+    layer = name.split(".")[1]
+    if "mlp" in name:
+        return f"MLP{layer}"
+    if name.endswith(("hook_q_input", "hook_k_input", "hook_v_input")):
+        return f"L{layer}H{index[2]}.{name.split('hook_')[1][0]}"
+    if name.endswith(("hook_q", "hook_k", "hook_v")):
+        return f"L{layer}H{index[2]}.{name[-1]}"
+    return f"L{layer}H{index[2]}"
+
+
+def get_edge_players(model, components=None):
+    """Edges of ACDC's q/k/v-split graph as players: (label, edge, None), edge = methods.eap.eap.Edge.
+    components: optional set of heads (L{l}H{h}) and MLPs (MLP{l}); then only edges between them, the embedding and
+    the final residual stream, and those heads' internal q/k/v edges, are players (the restricted game)."""
+    from methods.eap.eap import edge_list
+    players = []
+    for e in edge_list(model):
+        s, r = _component_label(e.sender, e.sender_index), _component_label(e.receiver, e.receiver_index)
+        if components is not None:
+            s_comp, r_comp = s.split(".")[0], r.split(".")[0]
+            if not ((s_comp == "emb" or s_comp in components) and (r_comp == "out" or r_comp in components)):
+                continue
+        label = f"{s}->{r}" if e.kind == "addition" else f"{s}_input->{r}"
+        players.append((label, e, None))
+    return players
+
+
+class EdgeRowPatcher:
+    """Like RowPatcher, with edges as players: row r runs clean input x[rows[r]], and every edge in masks[r] carries
+    its sender's output on corrupt input x_corrupt[rows[r]] (a head's internal edge: that q/k/v on x'); every other
+    edge carries the sender's output on the current run. Edges that are not players are never patched."""
+
+    def __init__(self, model, players, x, x_corrupt, nte_fn, first_pair=0):
+        """players: from get_edge_players. nte_fn: NTE function (see default_nte_fn); x[0] is pair `first_pair`."""
+        from methods.eap.eap import _graph_hooks_on
+        self.model, self.players, self.x, self.nte_fn, self.first_pair = model, players, x, nte_fn, first_pair
+        self._graph_hooks_on = _graph_hooks_on
+        cfg = model.cfg
+        self.H = cfg.n_heads
+        # Senders with at least one edge in the game, in forward order (only these are tracked).
+        used = {(e.sender, e.sender_index[2] if len(e.sender_index) == 3 else None)
+                for _, e, _ in players if e.kind == "addition"}
+        order = [("blocks.0.hook_resid_pre", None)]
+        for layer in range(cfg.n_layers):
+            order += [(f"blocks.{layer}.attn.hook_result", h) for h in range(cfg.n_heads)]
+            if not cfg.attn_only:
+                order.append((f"blocks.{layer}.hook_mlp_out", None))
+        self.senders = [snd for snd in order if snd in used]
+        pos = {snd: i for i, snd in enumerate(self.senders)}
+        self.heads_of = {}                                  # hook_result name -> heads of that layer in the game
+        for name, h in self.senders:
+            if h is not None:
+                self.heads_of.setdefault(name, []).append(h)
+        # Where each player's mask goes: per receiving input, (player ids, sender slot or slot * heads + head).
+        head_in, mlp_in, post, internal = {}, {}, ([], []), {}
+        for pid, (_, e, _) in enumerate(players):
+            layer = int(e.receiver.split(".")[1])
+            if e.kind == "internal":
+                g = internal.setdefault((layer, e.receiver[-1]), ([], []))
+                g[0].append(pid)
+                g[1].append(e.receiver_index[2])
+                continue
+            slot = pos[(e.sender, e.sender_index[2] if len(e.sender_index) == 3 else None)]
+            if e.receiver.endswith("_input"):
+                g = head_in.setdefault((layer, e.receiver.split("hook_")[1][0]), ([], []))
+                g[0].append(pid)
+                g[1].append(slot * cfg.n_heads + e.receiver_index[2])
+            elif e.receiver.endswith("hook_mlp_in"):
+                g = mlp_in.setdefault(layer, ([], []))
+                g[0].append(pid)
+                g[1].append(slot)
+            else:
+                post[0].append(pid)
+                post[1].append(slot)
+        self.sender_names = sorted({n for n, _ in self.senders})
+        self.qkv_names = sorted({f"blocks.{l}.attn.hook_{x_}" for l, x_ in internal})
+        with self._graph_hooks_on(model), t.no_grad():
+            _, cache = model.run_with_cache(x_corrupt, names_filter=lambda n: n in self.sender_names + self.qkv_names)
+            self.corr = {n: cache[n] for n in self.sender_names + self.qkv_names}
+        self.clean_out = model(x)
+        dev = self.clean_out.device
+        as_idx = lambda g: (t.tensor(g[0], device=dev), t.tensor(g[1], device=dev))   # built once
+        self.head_in = {k: as_idx(g) for k, g in head_in.items()}
+        self.mlp_in = {k: as_idx(g) for k, g in mlp_in.items()}
+        self.post = as_idx(post) if post[0] else None
+        self.internal = {k: as_idx(g) for k, g in internal.items()}
+
+    def values(self, rows, masks):
+        """NTE (Eq. 5) for every row r: row r's clean output vs its output with the edges in masks[r] patched."""
+        cfg, model, H = self.model.cfg, self.model, self.H
+        dev = self.clean_out.device
+        rows_d, masks = rows.to(dev), masks.to(dev)
+        n_rows, n_s = len(rows), len(self.senders)
+
+        def scatter(idx, width):
+            m = t.zeros(n_rows, width, device=dev)
+            m[:, idx[1]] = masks[:, idx[0]].float()
+            return m
+
+        head_in = {k: scatter(g, n_s * H).view(n_rows, n_s, H) for k, g in self.head_in.items()}
+        mlp_in = {k: scatter(g, n_s) for k, g in self.mlp_in.items()}
+        post = scatter(self.post, n_s) if self.post is not None else None
+        internal = {k: scatter(g, H) for k, g in self.internal.items()}
+        # Rows from one pair share its corrupted activations (broadcast, no copy); otherwise gather per row.
+        if bool((rows_d == rows_d[0]).all()):
+            corr = {n: v[rows_d[0]][None] for n, v in self.corr.items()}
+        else:
+            corr = {n: v[rows_d] for n, v in self.corr.items()}
+        buf = [None]                                         # live - corrupted output of each sender, forward order
+        filled = [0]
+
+        def put(d):
+            if buf[0] is None:
+                buf[0] = t.empty((n_s,) + tuple(d.shape), dtype=d.dtype, device=dev)
+            buf[0][filled[0]] = d
+            filled[0] += 1
+
+        def on_sender(act, hook):
+            if hook.name.endswith("hook_result"):
+                for h in self.heads_of.get(hook.name, []):
+                    put(act[:, :, h] - corr[hook.name][:, :, h])
+            else:
+                put(act - corr[hook.name])
+            return act
+
+        def on_head_input(act, hook):
+            key = (int(hook.name.split(".")[1]), hook.name.split("hook_")[1][0])
+            n = filled[0]
+            if key not in head_in or n == 0:
+                return act
+            return act - t.einsum("srpd,rsh->rphd", buf[0][:n], head_in[key][:, :n].to(act.dtype))
+
+        def on_mlp_in(act, hook):
+            layer = int(hook.name.split(".")[1])
+            n = filled[0]
+            if layer not in mlp_in or n == 0:
+                return act
+            return act - t.einsum("srpd,rs->rpd", buf[0][:n], mlp_in[layer][:, :n].to(act.dtype))
+
+        def on_post(act, hook):
+            n = filled[0]
+            if post is None or n == 0:
+                return act
+            return act - t.einsum("srpd,rs->rpd", buf[0][:n], post[:, :n].to(act.dtype))
+
+        def on_qkv(act, hook):
+            m = internal[(int(hook.name.split(".")[1]), hook.name[-1])].to(act.dtype)[:, None, :, None]
+            return act + m * (corr[hook.name] - act)
+
+        hooks = []
+        for name in self.sender_names:
+            hooks.append((name, on_sender))
+        for layer in range(cfg.n_layers):
+            hooks += [(f"blocks.{layer}.hook_{x_}_input", on_head_input) for x_ in "qkv"
+                      if (layer, x_) in head_in]
+            hooks += [(f"blocks.{layer}.attn.hook_{x_}", on_qkv) for x_ in "qkv" if (layer, x_) in internal]
+            if layer in mlp_in:
+                hooks.append((f"blocks.{layer}.hook_mlp_in", on_mlp_in))
+        hooks.append((f"blocks.{cfg.n_layers - 1}.hook_resid_post", on_post))
+        with self._graph_hooks_on(model):
+            out = model.run_with_hooks(self.x[rows.to(self.x.device)], fwd_hooks=hooks)
+        return self.nte_fn(out, self.clean_out[rows_d], rows + self.first_pair)
