@@ -1360,3 +1360,568 @@ We moved to  blocks.4.hook_q_input[:, :, 6]
 We moved to  blocks.4.hook_q_input[:, :, 5]
 But it's bad
 We moved to  blocks.4.hook_q_input[:, :, 4]
+We moved to  blocks.4.hook_q_input[:, :, 3]
+But it's bad
+We moved to  blocks.4.hook_q_input[:, :, 2]
+But it's bad
+We moved to  blocks.4.hook_q_input[:, :, 1]
+But it's bad
+We moved to  blocks.4.hook_q_input[:, :, 0]
+But it's bad
+We moved to  blocks.3.hook_mlp_out[:]
+We moved to  blocks.3.hook_mlp_in[:]
+We moved to  blocks.3.attn.hook_result[:, :, 11]
+But it's bad
+We moved to  blocks.3.attn.hook_result[:, :, 10]
+We moved to  blocks.3.attn.hook_result[:, :, 9]
+But it's bad
+We moved to  blocks.3.attn.hook_result[:, :, 8]
+But it's bad
+We moved to  blocks.3.attn.hook_result[:, :, 7]
+We moved to  blocks.3.attn.hook_result[:, :, 6]
+We moved to  blocks.3.attn.hook_result[:, :, 5]
+But it's bad
+We moved to  blocks.3.attn.hook_result[:, :, 4]
+We moved to  blocks.3.attn.hook_result[:, :, 3]
+But it's bad
+We moved to  blocks.3.attn.hook_result[:, :, 2]
+But it's bad
+We moved to  blocks.3.attn.hook_result[:, :, 1]
+But it's bad
+We moved to  blocks.3.attn.hook_result[:, :, 0]
+We moved to  blocks.3.attn.hook_v[:, :, 11]
+But it's bad
+We moved to  blocks.3.attn.hook_v[:, :, 10]
+We moved to  blocks.3.attn.hook_v[:, :, 9]
+But it's bad
+We moved to  blocks.3.attn.hook_v[:, :, 8]
+But it's bad
+We moved to  blocks.3.attn.hook_v[:, :, 7]
+We moved to  blocks.3.attn.hook_v[:, :, 6]
+We moved to  blocks.3.attn.hook_v[:, :, 5]
+But it's bad
+We moved to  blocks.3.attn.hook_v[:, :, 4]
+We moved to  blocks.3.attn.hook_v[:, :, 3]
+But it's bad
+We moved to  blocks.3.attn.hook_v[:, :, 2]
+But it's bad
+We moved to  blocks.3.attn.hook_v[:, :, 1]
+But it's bad
+We moved to  blocks.3.attn.hook_v[:, :, 0]
+We moved to  blocks.3.attn.hook_k[:, :, 11]
+But it's bad
+We moved to  blocks.3.attn.hook_k[:, :, 10]
+We moved to  blocks.3.attn.hook_k[:, :, 9]
+But it's bad
+We moved to  blocks.3.attn.hook_k[:, :, 8]
+But it's bad
+We moved to  blocks.3.attn.hook_k[:, :, 7]
+We moved to  blocks.3.attn.hook_k[:, :, 6]
+We moved to  blocks.3.attn.hook_k[:, :, 5]
+But it's bad
+We moved to  blocks.3.attn.hook_k[:, :, 4]
+We moved to  blocks.3.attn.hook_k[:, :, 3]
+But it's bad
+We moved to  blocks.3.attn.hook_k[:, :, 2]
+But it's bad
+We moved to  blocks.3.attn.hook_k[:, :, 1]
+But it's bad
+We moved to  blocks.3.attn.hook_k[:, :, 0]
+We moved to  blocks.3.attn.hook_q[:, :, 11]
+But it's bad
+We moved to  blocks.3.attn.hook_q[:, :, 10]
+We moved to  blocks.3.attn.hook_q[:, :, 9]
+But it's bad
+We moved to  blocks.3.attn.hook_q[:, :, 8]
+But it's bad
+We moved to  blocks.3.attn.hook_q[:, :, 7]
+We moved to  blocks.3.attn.hook_q[:, :, 6]
+We moved to  blocks.3.attn.hook_q[:, :, 5]
+But it's bad
+We moved to  blocks.3.attn.hook_q[:, :, 4]
+We moved to  blocks.3.attn.hook_q[:, :, 3]
+But it's bad
+We moved to  blocks.3.attn.hook_q[:, :, 2]
+But it's bad
+We moved to  blocks.3.attn.hook_q[:, :, 1]
+But it's bad
+We moved to  blocks.3.attn.hook_q[:, :, 0]
+We moved to  blocks.3.hook_v_input[:, :, 11]
+But it's bad
+We moved to  blocks.3.hook_v_input[:, :, 10]
+But it's bad
+We moved to  blocks.3.hook_v_input[:, :, 9]
+But it's bad
+We moved to  blocks.3.hook_v_input[:, :, 8]
+But it's bad
+We moved to  blocks.3.hook_v_input[:, :, 7]
+We moved to  blocks.3.hook_v_input[:, :, 6]
+We moved to  blocks.3.hook_v_input[:, :, 5]
+But it's bad
+We moved to  blocks.3.hook_v_input[:, :, 4]
+We moved to  blocks.3.hook_v_input[:, :, 3]
+But it's bad
+We moved to  blocks.3.hook_v_input[:, :, 2]
+But it's bad
+We moved to  blocks.3.hook_v_input[:, :, 1]
+But it's bad
+We moved to  blocks.3.hook_v_input[:, :, 0]
+But it's bad
+We moved to  blocks.3.hook_k_input[:, :, 11]
+But it's bad
+We moved to  blocks.3.hook_k_input[:, :, 10]
+But it's bad
+We moved to  blocks.3.hook_k_input[:, :, 9]
+But it's bad
+We moved to  blocks.3.hook_k_input[:, :, 8]
+But it's bad
+We moved to  blocks.3.hook_k_input[:, :, 7]
+But it's bad
+We moved to  blocks.3.hook_k_input[:, :, 6]
+But it's bad
+We moved to  blocks.3.hook_k_input[:, :, 5]
+But it's bad
+We moved to  blocks.3.hook_k_input[:, :, 4]
+We moved to  blocks.3.hook_k_input[:, :, 3]
+But it's bad
+We moved to  blocks.3.hook_k_input[:, :, 2]
+But it's bad
+We moved to  blocks.3.hook_k_input[:, :, 1]
+But it's bad
+We moved to  blocks.3.hook_k_input[:, :, 0]
+We moved to  blocks.3.hook_q_input[:, :, 11]
+But it's bad
+We moved to  blocks.3.hook_q_input[:, :, 10]
+But it's bad
+We moved to  blocks.3.hook_q_input[:, :, 9]
+But it's bad
+We moved to  blocks.3.hook_q_input[:, :, 8]
+But it's bad
+We moved to  blocks.3.hook_q_input[:, :, 7]
+But it's bad
+We moved to  blocks.3.hook_q_input[:, :, 6]
+But it's bad
+We moved to  blocks.3.hook_q_input[:, :, 5]
+But it's bad
+We moved to  blocks.3.hook_q_input[:, :, 4]
+We moved to  blocks.3.hook_q_input[:, :, 3]
+But it's bad
+We moved to  blocks.3.hook_q_input[:, :, 2]
+But it's bad
+We moved to  blocks.3.hook_q_input[:, :, 1]
+But it's bad
+We moved to  blocks.3.hook_q_input[:, :, 0]
+We moved to  blocks.2.hook_mlp_out[:]
+We moved to  blocks.2.hook_mlp_in[:]
+We moved to  blocks.2.attn.hook_result[:, :, 11]
+But it's bad
+We moved to  blocks.2.attn.hook_result[:, :, 10]
+But it's bad
+We moved to  blocks.2.attn.hook_result[:, :, 9]
+We moved to  blocks.2.attn.hook_result[:, :, 8]
+But it's bad
+We moved to  blocks.2.attn.hook_result[:, :, 7]
+We moved to  blocks.2.attn.hook_result[:, :, 6]
+But it's bad
+We moved to  blocks.2.attn.hook_result[:, :, 5]
+But it's bad
+We moved to  blocks.2.attn.hook_result[:, :, 4]
+But it's bad
+We moved to  blocks.2.attn.hook_result[:, :, 3]
+But it's bad
+We moved to  blocks.2.attn.hook_result[:, :, 2]
+We moved to  blocks.2.attn.hook_result[:, :, 1]
+But it's bad
+We moved to  blocks.2.attn.hook_result[:, :, 0]
+But it's bad
+We moved to  blocks.2.attn.hook_v[:, :, 11]
+But it's bad
+We moved to  blocks.2.attn.hook_v[:, :, 10]
+But it's bad
+We moved to  blocks.2.attn.hook_v[:, :, 9]
+We moved to  blocks.2.attn.hook_v[:, :, 8]
+But it's bad
+We moved to  blocks.2.attn.hook_v[:, :, 7]
+We moved to  blocks.2.attn.hook_v[:, :, 6]
+But it's bad
+We moved to  blocks.2.attn.hook_v[:, :, 5]
+But it's bad
+We moved to  blocks.2.attn.hook_v[:, :, 4]
+But it's bad
+We moved to  blocks.2.attn.hook_v[:, :, 3]
+But it's bad
+We moved to  blocks.2.attn.hook_v[:, :, 2]
+We moved to  blocks.2.attn.hook_v[:, :, 1]
+But it's bad
+We moved to  blocks.2.attn.hook_v[:, :, 0]
+But it's bad
+We moved to  blocks.2.attn.hook_k[:, :, 11]
+But it's bad
+We moved to  blocks.2.attn.hook_k[:, :, 10]
+But it's bad
+We moved to  blocks.2.attn.hook_k[:, :, 9]
+We moved to  blocks.2.attn.hook_k[:, :, 8]
+But it's bad
+We moved to  blocks.2.attn.hook_k[:, :, 7]
+We moved to  blocks.2.attn.hook_k[:, :, 6]
+But it's bad
+We moved to  blocks.2.attn.hook_k[:, :, 5]
+But it's bad
+We moved to  blocks.2.attn.hook_k[:, :, 4]
+But it's bad
+We moved to  blocks.2.attn.hook_k[:, :, 3]
+But it's bad
+We moved to  blocks.2.attn.hook_k[:, :, 2]
+We moved to  blocks.2.attn.hook_k[:, :, 1]
+But it's bad
+We moved to  blocks.2.attn.hook_k[:, :, 0]
+But it's bad
+We moved to  blocks.2.attn.hook_q[:, :, 11]
+But it's bad
+We moved to  blocks.2.attn.hook_q[:, :, 10]
+But it's bad
+We moved to  blocks.2.attn.hook_q[:, :, 9]
+We moved to  blocks.2.attn.hook_q[:, :, 8]
+But it's bad
+We moved to  blocks.2.attn.hook_q[:, :, 7]
+We moved to  blocks.2.attn.hook_q[:, :, 6]
+But it's bad
+We moved to  blocks.2.attn.hook_q[:, :, 5]
+But it's bad
+We moved to  blocks.2.attn.hook_q[:, :, 4]
+But it's bad
+We moved to  blocks.2.attn.hook_q[:, :, 3]
+But it's bad
+We moved to  blocks.2.attn.hook_q[:, :, 2]
+We moved to  blocks.2.attn.hook_q[:, :, 1]
+But it's bad
+We moved to  blocks.2.attn.hook_q[:, :, 0]
+But it's bad
+We moved to  blocks.2.hook_v_input[:, :, 11]
+But it's bad
+We moved to  blocks.2.hook_v_input[:, :, 10]
+But it's bad
+We moved to  blocks.2.hook_v_input[:, :, 9]
+We moved to  blocks.2.hook_v_input[:, :, 8]
+But it's bad
+We moved to  blocks.2.hook_v_input[:, :, 7]
+We moved to  blocks.2.hook_v_input[:, :, 6]
+But it's bad
+We moved to  blocks.2.hook_v_input[:, :, 5]
+But it's bad
+We moved to  blocks.2.hook_v_input[:, :, 4]
+But it's bad
+We moved to  blocks.2.hook_v_input[:, :, 3]
+But it's bad
+We moved to  blocks.2.hook_v_input[:, :, 2]
+We moved to  blocks.2.hook_v_input[:, :, 1]
+But it's bad
+We moved to  blocks.2.hook_v_input[:, :, 0]
+But it's bad
+We moved to  blocks.2.hook_k_input[:, :, 11]
+But it's bad
+We moved to  blocks.2.hook_k_input[:, :, 10]
+But it's bad
+We moved to  blocks.2.hook_k_input[:, :, 9]
+We moved to  blocks.2.hook_k_input[:, :, 8]
+But it's bad
+We moved to  blocks.2.hook_k_input[:, :, 7]
+But it's bad
+We moved to  blocks.2.hook_k_input[:, :, 6]
+But it's bad
+We moved to  blocks.2.hook_k_input[:, :, 5]
+But it's bad
+We moved to  blocks.2.hook_k_input[:, :, 4]
+But it's bad
+We moved to  blocks.2.hook_k_input[:, :, 3]
+But it's bad
+We moved to  blocks.2.hook_k_input[:, :, 2]
+But it's bad
+We moved to  blocks.2.hook_k_input[:, :, 1]
+But it's bad
+We moved to  blocks.2.hook_k_input[:, :, 0]
+But it's bad
+We moved to  blocks.2.hook_q_input[:, :, 11]
+But it's bad
+We moved to  blocks.2.hook_q_input[:, :, 10]
+But it's bad
+We moved to  blocks.2.hook_q_input[:, :, 9]
+We moved to  blocks.2.hook_q_input[:, :, 8]
+But it's bad
+We moved to  blocks.2.hook_q_input[:, :, 7]
+But it's bad
+We moved to  blocks.2.hook_q_input[:, :, 6]
+But it's bad
+We moved to  blocks.2.hook_q_input[:, :, 5]
+But it's bad
+We moved to  blocks.2.hook_q_input[:, :, 4]
+But it's bad
+We moved to  blocks.2.hook_q_input[:, :, 3]
+But it's bad
+We moved to  blocks.2.hook_q_input[:, :, 2]
+We moved to  blocks.2.hook_q_input[:, :, 1]
+But it's bad
+We moved to  blocks.2.hook_q_input[:, :, 0]
+But it's bad
+We moved to  blocks.1.hook_mlp_out[:]
+We moved to  blocks.1.hook_mlp_in[:]
+We moved to  blocks.1.attn.hook_result[:, :, 11]
+We moved to  blocks.1.attn.hook_result[:, :, 10]
+But it's bad
+We moved to  blocks.1.attn.hook_result[:, :, 9]
+We moved to  blocks.1.attn.hook_result[:, :, 8]
+We moved to  blocks.1.attn.hook_result[:, :, 7]
+We moved to  blocks.1.attn.hook_result[:, :, 6]
+But it's bad
+We moved to  blocks.1.attn.hook_result[:, :, 5]
+We moved to  blocks.1.attn.hook_result[:, :, 4]
+But it's bad
+We moved to  blocks.1.attn.hook_result[:, :, 3]
+We moved to  blocks.1.attn.hook_result[:, :, 2]
+But it's bad
+We moved to  blocks.1.attn.hook_result[:, :, 1]
+But it's bad
+We moved to  blocks.1.attn.hook_result[:, :, 0]
+We moved to  blocks.1.attn.hook_v[:, :, 11]
+We moved to  blocks.1.attn.hook_v[:, :, 10]
+But it's bad
+We moved to  blocks.1.attn.hook_v[:, :, 9]
+We moved to  blocks.1.attn.hook_v[:, :, 8]
+We moved to  blocks.1.attn.hook_v[:, :, 7]
+We moved to  blocks.1.attn.hook_v[:, :, 6]
+But it's bad
+We moved to  blocks.1.attn.hook_v[:, :, 5]
+We moved to  blocks.1.attn.hook_v[:, :, 4]
+But it's bad
+We moved to  blocks.1.attn.hook_v[:, :, 3]
+We moved to  blocks.1.attn.hook_v[:, :, 2]
+But it's bad
+We moved to  blocks.1.attn.hook_v[:, :, 1]
+But it's bad
+We moved to  blocks.1.attn.hook_v[:, :, 0]
+We moved to  blocks.1.attn.hook_k[:, :, 11]
+We moved to  blocks.1.attn.hook_k[:, :, 10]
+But it's bad
+We moved to  blocks.1.attn.hook_k[:, :, 9]
+We moved to  blocks.1.attn.hook_k[:, :, 8]
+We moved to  blocks.1.attn.hook_k[:, :, 7]
+We moved to  blocks.1.attn.hook_k[:, :, 6]
+But it's bad
+We moved to  blocks.1.attn.hook_k[:, :, 5]
+We moved to  blocks.1.attn.hook_k[:, :, 4]
+But it's bad
+We moved to  blocks.1.attn.hook_k[:, :, 3]
+We moved to  blocks.1.attn.hook_k[:, :, 2]
+But it's bad
+We moved to  blocks.1.attn.hook_k[:, :, 1]
+But it's bad
+We moved to  blocks.1.attn.hook_k[:, :, 0]
+We moved to  blocks.1.attn.hook_q[:, :, 11]
+We moved to  blocks.1.attn.hook_q[:, :, 10]
+But it's bad
+We moved to  blocks.1.attn.hook_q[:, :, 9]
+We moved to  blocks.1.attn.hook_q[:, :, 8]
+We moved to  blocks.1.attn.hook_q[:, :, 7]
+We moved to  blocks.1.attn.hook_q[:, :, 6]
+But it's bad
+We moved to  blocks.1.attn.hook_q[:, :, 5]
+We moved to  blocks.1.attn.hook_q[:, :, 4]
+But it's bad
+We moved to  blocks.1.attn.hook_q[:, :, 3]
+We moved to  blocks.1.attn.hook_q[:, :, 2]
+But it's bad
+We moved to  blocks.1.attn.hook_q[:, :, 1]
+But it's bad
+We moved to  blocks.1.attn.hook_q[:, :, 0]
+We moved to  blocks.1.hook_v_input[:, :, 11]
+But it's bad
+We moved to  blocks.1.hook_v_input[:, :, 10]
+But it's bad
+We moved to  blocks.1.hook_v_input[:, :, 9]
+But it's bad
+We moved to  blocks.1.hook_v_input[:, :, 8]
+But it's bad
+We moved to  blocks.1.hook_v_input[:, :, 7]
+But it's bad
+We moved to  blocks.1.hook_v_input[:, :, 6]
+But it's bad
+We moved to  blocks.1.hook_v_input[:, :, 5]
+But it's bad
+We moved to  blocks.1.hook_v_input[:, :, 4]
+But it's bad
+We moved to  blocks.1.hook_v_input[:, :, 3]
+But it's bad
+We moved to  blocks.1.hook_v_input[:, :, 2]
+But it's bad
+We moved to  blocks.1.hook_v_input[:, :, 1]
+But it's bad
+We moved to  blocks.1.hook_v_input[:, :, 0]
+We moved to  blocks.1.hook_k_input[:, :, 11]
+We moved to  blocks.1.hook_k_input[:, :, 10]
+But it's bad
+We moved to  blocks.1.hook_k_input[:, :, 9]
+But it's bad
+We moved to  blocks.1.hook_k_input[:, :, 8]
+But it's bad
+We moved to  blocks.1.hook_k_input[:, :, 7]
+We moved to  blocks.1.hook_k_input[:, :, 6]
+But it's bad
+We moved to  blocks.1.hook_k_input[:, :, 5]
+But it's bad
+We moved to  blocks.1.hook_k_input[:, :, 4]
+But it's bad
+We moved to  blocks.1.hook_k_input[:, :, 3]
+But it's bad
+We moved to  blocks.1.hook_k_input[:, :, 2]
+But it's bad
+We moved to  blocks.1.hook_k_input[:, :, 1]
+But it's bad
+We moved to  blocks.1.hook_k_input[:, :, 0]
+But it's bad
+We moved to  blocks.1.hook_q_input[:, :, 11]
+We moved to  blocks.1.hook_q_input[:, :, 10]
+But it's bad
+We moved to  blocks.1.hook_q_input[:, :, 9]
+We moved to  blocks.1.hook_q_input[:, :, 8]
+We moved to  blocks.1.hook_q_input[:, :, 7]
+We moved to  blocks.1.hook_q_input[:, :, 6]
+But it's bad
+We moved to  blocks.1.hook_q_input[:, :, 5]
+We moved to  blocks.1.hook_q_input[:, :, 4]
+But it's bad
+We moved to  blocks.1.hook_q_input[:, :, 3]
+But it's bad
+We moved to  blocks.1.hook_q_input[:, :, 2]
+But it's bad
+We moved to  blocks.1.hook_q_input[:, :, 1]
+But it's bad
+We moved to  blocks.1.hook_q_input[:, :, 0]
+We moved to  blocks.0.hook_mlp_out[:]
+We moved to  blocks.0.hook_mlp_in[:]
+We moved to  blocks.0.attn.hook_result[:, :, 11]
+We moved to  blocks.0.attn.hook_result[:, :, 10]
+We moved to  blocks.0.attn.hook_result[:, :, 9]
+We moved to  blocks.0.attn.hook_result[:, :, 8]
+But it's bad
+We moved to  blocks.0.attn.hook_result[:, :, 7]
+But it's bad
+We moved to  blocks.0.attn.hook_result[:, :, 6]
+We moved to  blocks.0.attn.hook_result[:, :, 5]
+We moved to  blocks.0.attn.hook_result[:, :, 4]
+We moved to  blocks.0.attn.hook_result[:, :, 3]
+We moved to  blocks.0.attn.hook_result[:, :, 2]
+But it's bad
+We moved to  blocks.0.attn.hook_result[:, :, 1]
+We moved to  blocks.0.attn.hook_result[:, :, 0]
+But it's bad
+We moved to  blocks.0.attn.hook_v[:, :, 11]
+We moved to  blocks.0.attn.hook_v[:, :, 10]
+We moved to  blocks.0.attn.hook_v[:, :, 9]
+We moved to  blocks.0.attn.hook_v[:, :, 8]
+But it's bad
+We moved to  blocks.0.attn.hook_v[:, :, 7]
+But it's bad
+We moved to  blocks.0.attn.hook_v[:, :, 6]
+We moved to  blocks.0.attn.hook_v[:, :, 5]
+We moved to  blocks.0.attn.hook_v[:, :, 4]
+We moved to  blocks.0.attn.hook_v[:, :, 3]
+We moved to  blocks.0.attn.hook_v[:, :, 2]
+But it's bad
+We moved to  blocks.0.attn.hook_v[:, :, 1]
+We moved to  blocks.0.attn.hook_v[:, :, 0]
+But it's bad
+We moved to  blocks.0.attn.hook_k[:, :, 11]
+We moved to  blocks.0.attn.hook_k[:, :, 10]
+We moved to  blocks.0.attn.hook_k[:, :, 9]
+We moved to  blocks.0.attn.hook_k[:, :, 8]
+But it's bad
+We moved to  blocks.0.attn.hook_k[:, :, 7]
+But it's bad
+We moved to  blocks.0.attn.hook_k[:, :, 6]
+We moved to  blocks.0.attn.hook_k[:, :, 5]
+We moved to  blocks.0.attn.hook_k[:, :, 4]
+We moved to  blocks.0.attn.hook_k[:, :, 3]
+We moved to  blocks.0.attn.hook_k[:, :, 2]
+But it's bad
+We moved to  blocks.0.attn.hook_k[:, :, 1]
+We moved to  blocks.0.attn.hook_k[:, :, 0]
+But it's bad
+We moved to  blocks.0.attn.hook_q[:, :, 11]
+We moved to  blocks.0.attn.hook_q[:, :, 10]
+We moved to  blocks.0.attn.hook_q[:, :, 9]
+We moved to  blocks.0.attn.hook_q[:, :, 8]
+But it's bad
+We moved to  blocks.0.attn.hook_q[:, :, 7]
+But it's bad
+We moved to  blocks.0.attn.hook_q[:, :, 6]
+We moved to  blocks.0.attn.hook_q[:, :, 5]
+We moved to  blocks.0.attn.hook_q[:, :, 4]
+We moved to  blocks.0.attn.hook_q[:, :, 3]
+We moved to  blocks.0.attn.hook_q[:, :, 2]
+But it's bad
+We moved to  blocks.0.attn.hook_q[:, :, 1]
+We moved to  blocks.0.attn.hook_q[:, :, 0]
+But it's bad
+We moved to  blocks.0.hook_v_input[:, :, 11]
+We moved to  blocks.0.hook_v_input[:, :, 10]
+But it's bad
+We moved to  blocks.0.hook_v_input[:, :, 9]
+But it's bad
+We moved to  blocks.0.hook_v_input[:, :, 8]
+But it's bad
+We moved to  blocks.0.hook_v_input[:, :, 7]
+But it's bad
+We moved to  blocks.0.hook_v_input[:, :, 6]
+But it's bad
+We moved to  blocks.0.hook_v_input[:, :, 5]
+We moved to  blocks.0.hook_v_input[:, :, 4]
+We moved to  blocks.0.hook_v_input[:, :, 3]
+We moved to  blocks.0.hook_v_input[:, :, 2]
+But it's bad
+We moved to  blocks.0.hook_v_input[:, :, 1]
+We moved to  blocks.0.hook_v_input[:, :, 0]
+But it's bad
+We moved to  blocks.0.hook_k_input[:, :, 11]
+But it's bad
+We moved to  blocks.0.hook_k_input[:, :, 10]
+We moved to  blocks.0.hook_k_input[:, :, 9]
+We moved to  blocks.0.hook_k_input[:, :, 8]
+But it's bad
+We moved to  blocks.0.hook_k_input[:, :, 7]
+But it's bad
+We moved to  blocks.0.hook_k_input[:, :, 6]
+But it's bad
+We moved to  blocks.0.hook_k_input[:, :, 5]
+We moved to  blocks.0.hook_k_input[:, :, 4]
+We moved to  blocks.0.hook_k_input[:, :, 3]
+But it's bad
+We moved to  blocks.0.hook_k_input[:, :, 2]
+But it's bad
+We moved to  blocks.0.hook_k_input[:, :, 1]
+But it's bad
+We moved to  blocks.0.hook_k_input[:, :, 0]
+But it's bad
+We moved to  blocks.0.hook_q_input[:, :, 11]
+But it's bad
+We moved to  blocks.0.hook_q_input[:, :, 10]
+We moved to  blocks.0.hook_q_input[:, :, 9]
+We moved to  blocks.0.hook_q_input[:, :, 8]
+But it's bad
+We moved to  blocks.0.hook_q_input[:, :, 7]
+But it's bad
+We moved to  blocks.0.hook_q_input[:, :, 6]
+But it's bad
+We moved to  blocks.0.hook_q_input[:, :, 5]
+We moved to  blocks.0.hook_q_input[:, :, 4]
+We moved to  blocks.0.hook_q_input[:, :, 3]
+But it's bad
+We moved to  blocks.0.hook_q_input[:, :, 2]
+But it's bad
+We moved to  blocks.0.hook_q_input[:, :, 1]
+We moved to  blocks.0.hook_q_input[:, :, 0]
+But it's bad
+We moved to  blocks.0.hook_resid_pre[:]
+/home/nchand/miniconda3/envs/interpbench/lib/python3.10/site-packages/acdc/TLACDCExperiment.py:897: UserWarning: Finished iterating
+  warnings.warn("Finished iterating")
+We moved to  None
+logit_diff threshold 0.0251: 595 edges, 68 heads, node TPR 0.770 FPR 0.220, 15530 metric evals, 3664 s
