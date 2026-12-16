@@ -1,0 +1,17 @@
+nohup: ignoring input
+/home/nchand/miniconda3/envs/interpbench/lib/python3.10/site-packages/huggingface_hub/file_download.py:1150: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+Loaded pretrained model gpt2 into HookedTransformer
+/home/nchand/miniconda3/envs/interpbench/lib/python3.10/site-packages/acdc/ioi/ioi_dataset.py:479: UserWarning: S2 index has been computed as the same for S and S2
+  warnings.warn("S2 index has been computed as the same for S and S2")
+full game: 32923 edge players; pairs 50:100 in shards of 5
+  pairs 50:55 done in 1115 s (3292315 passes); 5/50 pairs, about 10034 s left
+  pairs 55:60 done in 1086 s (3292315 passes); 10/50 pairs, about 8803 s left
+  pairs 60:65 done in 1088 s (3292315 passes); 15/50 pairs, about 7673 s left
+  pairs 65:70 done in 1090 s (3292315 passes); 20/50 pairs, about 6567 s left
+  pairs 70:75 done in 1089 s (3292315 passes); 25/50 pairs, about 5467 s left
+  pairs 75:80 done in 1089 s (3292315 passes); 30/50 pairs, about 4371 s left
+  pairs 80:85 done in 1089 s (3292315 passes); 35/50 pairs, about 3277 s left
+  pairs 85:90 done in 1090 s (3292315 passes); 40/50 pairs, about 2184 s left
+  pairs 90:95 done in 1089 s (3292315 passes); 45/50 pairs, about 1092 s left
+  pairs 95:100 done in 1089 s (3292315 passes); 50/50 pairs, about 0 s left
